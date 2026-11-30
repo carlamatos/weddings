@@ -8,9 +8,12 @@ import { RESERVED_SLUGS } from './reserved-slugs';
 // Manager) and app/ui/cookie-banner.tsx.
 //
 // Google Consent Mode v2: in Quebec (Law 25), the EU/EEA, the UK and
-// Switzerland, analytics and ad storage stay off until the visitor accepts;
-// elsewhere they're on, and Reject turns them off. Google applies the
-// region rule from the visitor's location.
+// Switzerland, analytics and advertising storage stay off until the visitor
+// agrees; elsewhere they're on until the visitor turns them off (Reject
+// optional, or a switch in Customize). Google applies the region rule from
+// the visitor's location; the banner asks /api/consent-region for the same
+// answer, so its switches show what's really on. With storage off, Google's
+// tags only send cookieless signals, from which Google estimates conversions.
 //
 // Guests' pages (hosts' event pages, /i/ invitation links and hosts' own
 // domains) load no Google tags and show no banner: guests didn't sign up for
@@ -19,17 +22,27 @@ import { RESERVED_SLUGS } from './reserved-slugs';
 // hold hosts' details (a search for an email).
 
 export const CONSENT_COOKIE = 'mg_consent';
-export type ConsentChoice = 'all' | 'none';
+// The visitor's choice, per kind of optional cookie: analytics (Google
+// Analytics) and advertising (Google Ads, the Pinterest tag). Saved as
+// "a1-d0" (analytics on, advertising off); the first version saved "all" or
+// "none", still read.
+export type ConsentChoice = { analytics: boolean; ads: boolean };
 export const CONSENT_MAX_AGE = 60 * 60 * 24 * 365; // a year
 export const CONSENT_SETTINGS_EVENT = 'mygala:cookie-settings';
 
-// ISO 3166 codes where tracking waits for "Accept".
+// ISO 3166 codes where optional cookies wait for the visitor's yes.
 export const OPT_IN_REGIONS = [
   // EU
   'AT', 'BE', 'BG', 'HR', 'CY', 'CZ', 'DK', 'EE', 'FI', 'FR', 'DE', 'GR', 'HU', 'IE', 'IT', 'LV', 'LT', 'LU', 'MT', 'NL', 'PL', 'PT', 'RO', 'SK', 'SI', 'ES', 'SE',
   // EEA, UK, Switzerland, Quebec
   'IS', 'LI', 'NO', 'GB', 'CH', 'CA-QC',
 ];
+
+// country: two letters; region: the province or state (Vercel's "QC").
+export function isOptInRegion(country: string, region: string): boolean {
+  const c = country.toUpperCase();
+  return OPT_IN_REGIONS.includes(c) || OPT_IN_REGIONS.includes(`${c}-${region.toUpperCase()}`);
+}
 
 // The first part of every MyGala page's address (the rest are hosts' pages),
 // except /i/, the invitation links, which guests open.
@@ -65,8 +78,9 @@ window.gtag=function(){dataLayer.push(arguments);};
 var D=${denied},G=${granted};
 gtag('consent','default',Object.assign({wait_for_update:500,region:${JSON.stringify(OPT_IN_REGIONS)}},D));
 gtag('consent','default',G);
-var m=document.cookie.match(/(?:^|; )${CONSENT_COOKIE}=(all|none)/);
-if(m)gtag('consent','update',m[1]==='all'?G:D);
+var m=document.cookie.match(/(?:^|; )${CONSENT_COOKIE}=([a-z0-9-]+)/);
+if(m){var v=m[1],a=v==='all'||/a1/.test(v),d=v==='all'||/d1/.test(v);
+gtag('consent','update',{analytics_storage:a?'granted':'denied',ad_storage:d?'granted':'denied',ad_user_data:d?'granted':'denied',ad_personalization:d?'granted':'denied'});}
 gtag('set','ads_data_redaction',true);
 var h=location.hostname,f=(location.pathname.split('/')[1]||'').toLowerCase();
 var own=${OWN_HOST.toString()}.test(h);
@@ -87,13 +101,19 @@ else addEventListener('load',function(){('requestIdleCallback' in window)?reques
 export function saveConsent(choice: ConsentChoice) {
   const host = window.location.hostname;
   const domain = /(^|\.)mygala\.ca$/.test(host) ? '; domain=.mygala.ca' : '';
-  document.cookie = `${CONSENT_COOKIE}=${choice}; path=/; max-age=${CONSENT_MAX_AGE}; SameSite=Lax${location.protocol === 'https:' ? '; Secure' : ''}${domain}`;
-  const on = choice === 'all' ? 'granted' : 'denied';
+  const value = `a${choice.analytics ? 1 : 0}-d${choice.ads ? 1 : 0}`;
+  document.cookie = `${CONSENT_COOKIE}=${value}; path=/; max-age=${CONSENT_MAX_AGE}; SameSite=Lax${location.protocol === 'https:' ? '; Secure' : ''}${domain}`;
+  const a = choice.analytics ? 'granted' : 'denied';
+  const d = choice.ads ? 'granted' : 'denied';
   const w = window as unknown as { gtag?: (...args: unknown[]) => void };
-  w.gtag?.('consent', 'update', { ad_storage: on, ad_user_data: on, ad_personalization: on, analytics_storage: on });
+  w.gtag?.('consent', 'update', { analytics_storage: a, ad_storage: d, ad_user_data: d, ad_personalization: d });
 }
 
 export function savedConsent(): ConsentChoice | null {
-  const m = document.cookie.match(new RegExp(`(?:^|; )${CONSENT_COOKIE}=(all|none)`));
-  return m ? (m[1] as ConsentChoice) : null;
+  const m = document.cookie.match(new RegExp(`(?:^|; )${CONSENT_COOKIE}=([a-z0-9-]+)`));
+  if (!m) return null;
+  const v = m[1];
+  if (v === 'all') return { analytics: true, ads: true };
+  if (v === 'none') return { analytics: false, ads: false };
+  return { analytics: /a1/.test(v), ads: /d1/.test(v) };
 }
