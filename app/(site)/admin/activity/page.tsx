@@ -17,6 +17,8 @@ import { identifyInvitationDesign } from '@/app/lib/admin-invitation-designs';
 import { fetchSharingWeeks, SHARE_MIN_VISITORS, SHARE_WINDOW_DAYS, type SharingWeek } from '@/app/lib/admin-sharing';
 import { alertError, c, table, tableWrap, td, th } from '@/app/ui/admin/styles';
 import Pagination, { parseOffset } from '@/app/ui/admin/pagination';
+import AdminSearch from '@/app/ui/admin/search';
+import { ADMIN_SEARCH_MAX, pageSearchTerm } from '@/app/lib/admin-data';
 
 export const metadata: Metadata = { title: 'Activity' };
 export const dynamic = 'force-dynamic';
@@ -107,7 +109,7 @@ type ThemePageRow = { theme: string; slug: string | null; status: string; recent
 
 const HOSTS_PER_PAGE = 10;
 
-export default async function AdminActivityPage({ searchParams }: { searchParams: Promise<{ sort?: string; dir?: string; offset?: string }> }) {
+export default async function AdminActivityPage({ searchParams }: { searchParams: Promise<{ sort?: string; dir?: string; offset?: string; q?: string }> }) {
   // Checked here as well as in the layout: a layout's check doesn't re-run
   // on every navigation (Next's partial rendering), and this page reads
   // private data. Without full admin access (2FA included) the layout shows
@@ -116,6 +118,8 @@ export default async function AdminActivityPage({ searchParams }: { searchParams
   const sp = await searchParams;
   const sort: HostSort = sp.sort && sp.sort in HOST_SORTS ? (sp.sort as HostSort) : 'last';
   const dir: 'asc' | 'desc' = sp.dir === 'asc' ? 'asc' : 'desc';
+  // The Hosts table's search: email, name, event name or page address.
+  const q = (typeof sp.q === 'string' ? sp.q : '').trim().slice(0, ADMIN_SEARCH_MAX);
   let hosts: HostRow[] = [];
   let runs: CronRunRow[] = [];
   let pages: { month: string; event_type: string | null; goal: string | null; purpose: string | null; upgraded: boolean; email: string }[] = [];
@@ -224,7 +228,9 @@ export default async function AdminActivityPage({ searchParams }: { searchParams
     const shared = completeWeeks.reduce((n, w) => n + w.shared, 0), confirmed = completeWeeks.reduce((n, w) => n + w.confirmed, 0);
     return confirmed ? { shared, confirmed, rate: Math.round((shared / confirmed) * 1000) / 10 } : null;
   })() : null;
-  const sortedHosts = [...hosts].sort((a, b) => {
+  const term = pageSearchTerm(q).toLowerCase();
+  const found = (u: HostRow) => !term || [u.email, u.name, u.slug, u.heading?.replace(/\s+/g, ' ')].some((f) => f?.toLowerCase().includes(term));
+  const sortedHosts = hosts.filter(found).sort((a, b) => {
     const x = HOST_SORTS[sort](a), y = HOST_SORTS[sort](b);
     if (x === null || y === null) return x === y ? 0 : x === null ? 1 : -1;
     return dir === 'desc' ? y - x : x - y;
@@ -281,6 +287,7 @@ export default async function AdminActivityPage({ searchParams }: { searchParams
       </div>
 
       <h2 style={{ fontSize: 16, margin: '0 0 10px' }}>Hosts</h2>
+      <AdminSearch path="/admin/activity" value={q} placeholder="Email, name, event name or page URL" params={{ sort, dir }} />
       {sortedHosts.length > 0 && (
         <p style={{ margin: '0 0 10px', fontSize: 13, color: c.soft }}>
           {hostOffset + 1}–{Math.min(hostOffset + HOSTS_PER_PAGE, sortedHosts.length)} of {sortedHosts.length} hosts
@@ -294,7 +301,7 @@ export default async function AdminActivityPage({ searchParams }: { searchParams
               {([['event', 'Event date'], ['made', 'Page made'], ['last', 'Last visit'], ['visits', 'Dashboard visits'], ['views', 'Guest visits'], ['followup', 'Emails'], ['plus', 'Live Party']] as const).map(([key, label]) => (
                 <th key={key} style={{ ...th, whiteSpace: 'nowrap' }}>
                   <Link
-                    href={`/admin/activity?sort=${key}&dir=${sort === key ? (dir === 'desc' ? 'asc' : 'desc') : key === 'event' ? 'asc' : 'desc'}`}
+                    href={`/admin/activity?sort=${key}&dir=${sort === key ? (dir === 'desc' ? 'asc' : 'desc') : key === 'event' ? 'asc' : 'desc'}${q ? `&q=${encodeURIComponent(q)}` : ''}`}
                     style={{ color: 'inherit', textDecoration: 'none' }}
                     title={`Sort by ${label.toLowerCase()}`}
                   >
@@ -381,13 +388,13 @@ export default async function AdminActivityPage({ searchParams }: { searchParams
                 </td>
               </tr>
             ))}
-            {!hosts.length && !error && (
-              <tr><td style={{ ...td, textAlign: 'center', color: c.muted }} colSpan={10}>No hosts yet.</td></tr>
+            {!sortedHosts.length && !error && (
+              <tr><td style={{ ...td, textAlign: 'center', color: c.muted }} colSpan={10}>{q ? <>No hosts match &ldquo;{q}&rdquo;.</> : 'No hosts yet.'}</td></tr>
             )}
           </tbody>
         </table>
       </div>
-      <Pagination path="/admin/activity" params={{ sort, dir }} offset={hostOffset} hasMore={hostOffset + HOSTS_PER_PAGE < sortedHosts.length} pageSize={HOSTS_PER_PAGE} />
+      <Pagination path="/admin/activity" params={q ? { sort, dir, q } : { sort, dir }} offset={hostOffset} hasMore={hostOffset + HOSTS_PER_PAGE < sortedHosts.length} pageSize={HOSTS_PER_PAGE} />
 
       <div style={{ marginBottom: 28 }} />
 

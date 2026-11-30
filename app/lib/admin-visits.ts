@@ -1,14 +1,25 @@
 import { sql } from '@vercel/postgres';
 import { ensurePageViewsTable } from './page-views';
 import { ensureBreakdownTable, type BreakdownKind } from './visit-sources';
+import { pageSearchTerm, searchPattern } from './admin-data';
 
 // Admin → Visits: guests' visits to event pages from MyGala's own counts
 // (app/lib/page-views.ts, app/lib/visit-sources.ts), over the last N days
-// (Pacific), in total and per page. Super admins' own pages are left out,
-// like the other admin numbers. Server only.
+// (Pacific), today or yesterday, in total and per page, and a year of daily
+// totals for the chart. Super admins' own pages are left out, like the other
+// admin numbers. Server only.
 
-export const VISIT_PERIODS = [7, 30, 90] as const;
+// days: how many days the period covers; skip: how many of the latest days
+// it leaves out (yesterday: one day, skipping today).
+export const VISIT_PERIODS = [
+  { key: 'today', label: 'Today', days: 1, skip: 0 },
+  { key: 'yesterday', label: 'Yesterday', days: 1, skip: 1 },
+  { key: '7', label: 'Last 7 days', days: 7, skip: 0 },
+  { key: '30', label: 'Last 30 days', days: 30, skip: 0 },
+  { key: '90', label: 'Last 90 days', days: 90, skip: 0 },
+] as const;
 export type VisitPeriod = (typeof VISIT_PERIODS)[number];
+export const visitPeriod = (key: string | undefined): VisitPeriod => VISIT_PERIODS.find((p) => p.key === key) ?? VISIT_PERIODS[3];
 
 export type Breakdown = { value: string; visitors: number }[];
 export type VisitTotals = { views: number; visitors: number; people: number; pages: number };
@@ -27,15 +38,22 @@ export type VisitsReport = {
 const adminEmails = () => (process.env.SUPER_ADMIN_EMAILS ?? '').split(',').map((e) => e.trim().toLowerCase()).filter(Boolean);
 const PAGE_LIMIT = 60;
 
-export async function fetchVisitsReport(days: VisitPeriod): Promise<VisitsReport> {
+const TODAY = `(NOW() AT TIME ZONE 'America/Vancouver')::date`;
+
+// search: the "Event pages" table's search (owner email, event name, its
+// address or custom domain, as on Admin → Pages); the totals, sources,
+// countries and devices are always for every page.
+export async function fetchVisitsReport(period: VisitPeriod, search = ''): Promise<VisitsReport> {
   await Promise.all([ensurePageViewsTable(), ensureBreakdownTable()]);
   const admins = adminEmails();
-  // The pages counted: not a super admin's.
+  const { days, skip } = period;
+  // The pages counted: not a super admin's, in the period.
   const scope = `
     JOIN user_page p ON p.id = v.user_page_id
     JOIN users u ON u.id = p.user_id
-    WHERE v.day > (NOW() AT TIME ZONE 'America/Vancouver')::date - $1::int
+    WHERE v.day > ${TODAY} - ($1::int + ${skip}) AND v.day <= ${TODAY} - ${skip}
       AND NOT (lower(u.email) = ANY($2::text[]))`;
+  const pattern = searchPattern(pageSearchTerm(search));
   const [totals, breakdown, since, pages] = await Promise.all([
     sql.query<VisitTotals>(`
       SELECT COALESCE(SUM(v.views), 0)::int AS views, COALESCE(SUM(v.visitors), 0)::int AS visitors,
@@ -50,15 +68,17 @@ export async function fetchVisitsReport(days: VisitPeriod): Promise<VisitsReport
       SELECT p.id, p.heading, p.slug, u.email, COALESCE(p.status, 'active') AS status,
              SUM(v.views)::int AS views, SUM(v.visitors)::int AS visitors, SUM(COALESCE(v.people, v.visitors))::int AS people
       FROM page_view_days v ${scope}
+        AND ($3::text = '' OR u.email ILIKE $3 OR p.user_email ILIKE $3 OR p.slug ILIKE $3 OR p.custom_domain ILIKE $3
+             OR regexp_replace(COALESCE(p.heading, ''), '\\s+', ' ', 'g') ILIKE $3)
       GROUP BY p.id, p.heading, p.slug, u.email, p.status
-      ORDER BY visitors DESC, views DESC LIMIT ${PAGE_LIMIT}`, [days, admins]),
+      ORDER BY visitors DESC, views DESC LIMIT ${PAGE_LIMIT}`, [days, admins, pattern]),
   ]);
 
   const ids = pages.rows.map((r) => r.id);
   const perPage = ids.length
     ? (await sql.query<{ id: number; kind: BreakdownKind; value: string; visitors: number }>(`
         SELECT user_page_id AS id, kind, value, SUM(visitors)::int AS visitors FROM page_view_breakdown
-        WHERE user_page_id = ANY($1::int[]) AND day > (NOW() AT TIME ZONE 'America/Vancouver')::date - $2::int
+        WHERE user_page_id = ANY($1::int[]) AND day > ${TODAY} - ($2::int + ${skip}) AND day <= ${TODAY} - ${skip}
         GROUP BY user_page_id, kind, value ORDER BY visitors DESC`, [ids, days])).rows
     : [];
   const pick = (rows: { kind: BreakdownKind; value: string; visitors: number }[], kind: BreakdownKind): Breakdown =>
@@ -75,4 +95,24 @@ export async function fetchVisitsReport(days: VisitPeriod): Promise<VisitsReport
       return { ...p, sources: pick(mine, 'source'), countries: pick(mine, 'country'), devices: pick(mine, 'device') };
     }),
   };
+}
+
+// The chart: visitors and views on each of the last 365 days (Pacific),
+// every page but super admins', oldest first, days without visits as 0.
+// since: the first day MyGala counted visits at all (earlier days are blank,
+// not zero).
+export type DailyVisits = { day: string; visitors: number; views: number };
+export async function fetchDailyVisits(): Promise<{ since: string | null; days: DailyVisits[] }> {
+  await ensurePageViewsTable();
+  const [daily, since] = await Promise.all([
+    sql.query<DailyVisits>(`
+      SELECT to_char(d.day, 'YYYY-MM-DD') AS day, COALESCE(SUM(v.visitors), 0)::int AS visitors, COALESCE(SUM(v.views), 0)::int AS views
+      FROM generate_series(${TODAY} - 364, ${TODAY}, interval '1 day') AS d(day)
+      LEFT JOIN (
+        page_view_days v JOIN user_page p ON p.id = v.user_page_id JOIN users u ON u.id = p.user_id AND NOT (lower(u.email) = ANY($1::text[]))
+      ) ON v.day = d.day::date
+      GROUP BY d.day ORDER BY d.day`, [adminEmails()]),
+    sql`SELECT to_char(MIN(day), 'YYYY-MM-DD') AS d FROM page_view_days`,
+  ]);
+  return { since: since.rows[0]?.d ?? null, days: daily.rows };
 }

@@ -4,9 +4,12 @@ import { buttonBase, c } from './styles';
 
 // Search box for an admin table: a plain GET form, so the results page can be
 // bookmarked and paginated (the term travels as ?q=).
-export default function AdminSearch({ path, value, placeholder }: { path: string; value: string; placeholder: string }) {
+// params: the page's other settings (a sort, a period), kept by Search and Clear.
+export default function AdminSearch({ path, value, placeholder, params = {} }: { path: string; value: string; placeholder: string; params?: Record<string, string> }) {
+  const clear = new URLSearchParams(params).toString();
   return (
     <form method="get" action={path} role="search" style={{ display: 'flex', gap: 8, alignItems: 'center', flexWrap: 'wrap', marginBottom: 16 }}>
+      {Object.entries(params).map(([k, v]) => <input key={k} type="hidden" name={k} value={v} />)}
       <input
         type="search"
         name="q"
@@ -17,7 +20,7 @@ export default function AdminSearch({ path, value, placeholder }: { path: string
         style={searchInput}
       />
       <button type="submit" style={{ ...buttonBase, padding: '8px 16px', background: c.ink, color: '#fff' }}>Search</button>
-      {value && <Link href={path} style={{ fontSize: 12, color: c.soft }}>Clear</Link>}
+      {value && <Link href={clear ? `${path}?${clear}` : path} style={{ fontSize: 12, color: c.soft }}>Clear</Link>}
     </form>
   );
 }
