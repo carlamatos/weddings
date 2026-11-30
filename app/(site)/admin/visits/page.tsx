@@ -1,9 +1,12 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { getSuperAdmin } from '@/app/lib/admin';
-import { fetchVisitsReport, VISIT_PERIODS, type Breakdown, type VisitPeriod, type VisitsReport } from '@/app/lib/admin-visits';
+import { fetchDailyVisits, fetchVisitsReport, visitPeriod, VISIT_PERIODS, type Breakdown, type DailyVisits, type VisitsReport } from '@/app/lib/admin-visits';
+import { ADMIN_SEARCH_MAX } from '@/app/lib/admin-data';
 import { NO_REFERRER } from '@/app/lib/visit-sources';
 import { alertError, c, table, tableWrap, td, th } from '@/app/ui/admin/styles';
+import AdminSearch from '@/app/ui/admin/search';
+import VisitsChart from '@/app/ui/admin/visits-chart';
 
 export const metadata: Metadata = { title: 'Visits' };
 
@@ -12,7 +15,8 @@ export const dynamic = 'force-dynamic';
 
 // Guests' visits to event pages, from MyGala's own counts (no cookies, no
 // Google): how many, where they came from, which country and on what device
-// (app/lib/admin-visits.ts).
+// (app/lib/admin-visits.ts), with a chart of visitors over time and a search
+// of the event pages table.
 
 const countryName = (code: string) => {
   if (code === '??') return 'Unknown';
@@ -24,16 +28,19 @@ const sum = (b: Breakdown) => b.reduce((n, r) => n + r.visitors, 0);
 const pct = (n: number, total: number) => (total ? Math.round((n / total) * 100) : 0);
 const longDay = (d: string) => new Date(`${d}T12:00:00Z`).toLocaleDateString('en-CA', { month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
 
-export default async function AdminVisitsPage({ searchParams }: { searchParams: Promise<{ d?: string }> }) {
+export default async function AdminVisitsPage({ searchParams }: { searchParams: Promise<{ d?: string; q?: string }> }) {
   // Checked here as well as in the layout (see the other admin pages).
   if (!(await getSuperAdmin())) return null;
-  const d = Number((await searchParams).d);
-  const days: VisitPeriod = (VISIT_PERIODS as readonly number[]).includes(d) ? (d as VisitPeriod) : 30;
+  const sp = await searchParams;
+  const period = visitPeriod(sp.d);
+  const q = (typeof sp.q === 'string' ? sp.q : '').trim().slice(0, ADMIN_SEARCH_MAX);
+  const periodText = period.days === 1 ? period.label.toLowerCase() : `the ${period.label.toLowerCase()}`;
 
   let report: VisitsReport | null = null;
+  let daily: { since: string | null; days: DailyVisits[] } | null = null;
   let error: string | null = null;
   try {
-    report = await fetchVisitsReport(days);
+    [report, daily] = await Promise.all([fetchVisitsReport(period, q), fetchDailyVisits()]);
   } catch (e) {
     error = e instanceof Error ? e.message : 'unknown error';
   }
@@ -49,12 +56,14 @@ export default async function AdminVisitsPage({ searchParams }: { searchParams: 
         link was opened.
       </p>
 
-      <nav style={{ display: 'flex', gap: 6, marginBottom: 18 }} aria-label="Period">
+      {daily && <VisitsChart days={daily.days} since={daily.since} />}
+
+      <nav style={{ display: 'flex', gap: 6, marginBottom: 18, flexWrap: 'wrap' }} aria-label="Period">
         {VISIT_PERIODS.map((p) => (
-          <Link key={p} href={`/admin/visits?d=${p}`} style={{
-            padding: '6px 14px', borderRadius: 999, fontSize: 13, fontWeight: 600, textDecoration: 'none',
-            border: `1px solid ${p === days ? c.accent : c.line}`, background: p === days ? c.accent : '#fff', color: p === days ? '#fff' : c.ink,
-          }}>Last {p} days</Link>
+          <Link key={p.key} href={`/admin/visits?d=${p.key}${q ? `&q=${encodeURIComponent(q)}` : ''}`} aria-current={p.key === period.key ? 'page' : undefined} style={{
+            padding: '6px 14px', borderRadius: 999, fontSize: 13, fontWeight: 600, textDecoration: 'none', whiteSpace: 'nowrap',
+            border: `1px solid ${p.key === period.key ? c.accent : c.line}`, background: p.key === period.key ? c.accent : '#fff', color: p.key === period.key ? '#fff' : c.ink,
+          }}>{p.label}</Link>
         ))}
       </nav>
 
@@ -81,6 +90,7 @@ export default async function AdminVisitsPage({ searchParams }: { searchParams: 
           </div>
 
           <h2 style={{ fontSize: 16, margin: '0 0 10px' }}>Event pages, most visited first</h2>
+          <AdminSearch path="/admin/visits" value={q} placeholder="Owner email, event name or page URL" params={{ d: period.key }} />
           <div style={tableWrap}>
             <table style={table}>
               <thead>
@@ -96,7 +106,7 @@ export default async function AdminVisitsPage({ searchParams }: { searchParams: 
               </thead>
               <tbody>
                 {report.pages.length === 0 && (
-                  <tr><td style={{ ...td, color: c.muted }} colSpan={7}>No guest visits in the last {days} days.</td></tr>
+                  <tr><td style={{ ...td, color: c.muted }} colSpan={7}>{q ? <>No visited event pages match &ldquo;{q}&rdquo; {periodText}.</> : <>No guest visits {periodText}.</>}</td></tr>
                 )}
                 {report.pages.map((p) => {
                   const counted = sum(p.devices);
