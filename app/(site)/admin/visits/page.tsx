@@ -1,12 +1,13 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { getSuperAdmin } from '@/app/lib/admin';
-import { fetchDailyVisits, fetchVisitsReport, visitPeriod, VISIT_PERIODS, type Breakdown, type DailyVisits, type VisitsReport } from '@/app/lib/admin-visits';
+import { fetchDailyVisits, fetchVisitsReport, visitPeriod, VISIT_PAGES_PER_PAGE, VISIT_PERIODS, type Breakdown, type DailyVisits, type VisitsReport } from '@/app/lib/admin-visits';
 import { ADMIN_SEARCH_MAX } from '@/app/lib/admin-data';
 import { NO_REFERRER } from '@/app/lib/visit-sources';
 import { alertError, c, table, tableWrap, td, th } from '@/app/ui/admin/styles';
 import AdminSearch from '@/app/ui/admin/search';
 import VisitsChart from '@/app/ui/admin/visits-chart';
+import Pagination, { parseOffset } from '@/app/ui/admin/pagination';
 
 export const metadata: Metadata = { title: 'Visits' };
 
@@ -28,19 +29,25 @@ const sum = (b: Breakdown) => b.reduce((n, r) => n + r.visitors, 0);
 const pct = (n: number, total: number) => (total ? Math.round((n / total) * 100) : 0);
 const longDay = (d: string) => new Date(`${d}T12:00:00Z`).toLocaleDateString('en-CA', { month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
 
-export default async function AdminVisitsPage({ searchParams }: { searchParams: Promise<{ d?: string; q?: string }> }) {
+export default async function AdminVisitsPage({ searchParams }: { searchParams: Promise<{ d?: string; q?: string; offset?: string }> }) {
   // Checked here as well as in the layout (see the other admin pages).
   if (!(await getSuperAdmin())) return null;
   const sp = await searchParams;
   const period = visitPeriod(sp.d);
   const q = (typeof sp.q === 'string' ? sp.q : '').trim().slice(0, ADMIN_SEARCH_MAX);
+  let offset = Math.floor(parseOffset(sp.offset) / VISIT_PAGES_PER_PAGE) * VISIT_PAGES_PER_PAGE;
   const periodText = period.days === 1 ? period.label.toLowerCase() : `the ${period.label.toLowerCase()}`;
 
   let report: VisitsReport | null = null;
   let daily: { since: string | null; days: DailyVisits[] } | null = null;
   let error: string | null = null;
   try {
-    [report, daily] = await Promise.all([fetchVisitsReport(period, q), fetchDailyVisits()]);
+    [report, daily] = await Promise.all([fetchVisitsReport(period, q, offset), fetchDailyVisits()]);
+    // An offset past the end (an old link, a shorter period): the last page.
+    if (!report.pages.length && offset > 0 && report.pageCount) {
+      offset = Math.floor((report.pageCount - 1) / VISIT_PAGES_PER_PAGE) * VISIT_PAGES_PER_PAGE;
+      report = await fetchVisitsReport(period, q, offset);
+    }
   } catch (e) {
     error = e instanceof Error ? e.message : 'unknown error';
   }
@@ -91,6 +98,11 @@ export default async function AdminVisitsPage({ searchParams }: { searchParams: 
 
           <h2 style={{ fontSize: 16, margin: '0 0 10px' }}>Event pages, most visited first</h2>
           <AdminSearch path="/admin/visits" value={q} placeholder="Owner email, event name or page URL" params={{ d: period.key }} />
+          {report.pageCount > 0 && (
+            <p style={{ margin: '0 0 10px', fontSize: 13, color: c.soft }}>
+              {offset + 1}–{Math.min(offset + VISIT_PAGES_PER_PAGE, report.pageCount)} of {report.pageCount} event page{report.pageCount === 1 ? '' : 's'}
+            </p>
+          )}
           <div style={tableWrap}>
             <table style={table}>
               <thead>
@@ -130,6 +142,8 @@ export default async function AdminVisitsPage({ searchParams }: { searchParams: 
               </tbody>
             </table>
           </div>
+          <Pagination path="/admin/visits" params={q ? { d: period.key, q } : { d: period.key }} offset={offset}
+            hasMore={offset + VISIT_PAGES_PER_PAGE < report.pageCount} pageSize={VISIT_PAGES_PER_PAGE} />
         </>
       )}
     </>

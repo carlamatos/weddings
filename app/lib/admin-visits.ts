@@ -33,17 +33,19 @@ export type VisitsReport = {
   sources: Breakdown; countries: Breakdown; devices: Breakdown;
   breakdownSince: string | null; // first day sources, countries and devices were counted
   pages: PageVisits[];
+  pageCount: number; // event pages matching the search, across every page of the table
 };
 
 const adminEmails = () => (process.env.SUPER_ADMIN_EMAILS ?? '').split(',').map((e) => e.trim().toLowerCase()).filter(Boolean);
-const PAGE_LIMIT = 60;
+export const VISIT_PAGES_PER_PAGE = 20;
 
 const TODAY = `(NOW() AT TIME ZONE 'America/Vancouver')::date`;
 
 // search: the "Event pages" table's search (owner email, event name, its
 // address or custom domain, as on Admin → Pages); the totals, sources,
 // countries and devices are always for every page.
-export async function fetchVisitsReport(period: VisitPeriod, search = ''): Promise<VisitsReport> {
+// offset: where this page of the event pages table starts.
+export async function fetchVisitsReport(period: VisitPeriod, search = '', offset = 0): Promise<VisitsReport> {
   await Promise.all([ensurePageViewsTable(), ensureBreakdownTable()]);
   const admins = adminEmails();
   const { days, skip } = period;
@@ -64,14 +66,14 @@ export async function fetchVisitsReport(period: VisitPeriod, search = ''): Promi
       FROM page_view_breakdown v ${scope}
       GROUP BY v.kind, v.value ORDER BY visitors DESC`, [days, admins]),
     sql`SELECT to_char(MIN(day), 'YYYY-MM-DD') AS d FROM page_view_breakdown`,
-    sql.query<Omit<PageVisits, 'sources' | 'countries' | 'devices'>>(`
-      SELECT p.id, p.heading, p.slug, u.email, COALESCE(p.status, 'active') AS status,
+    sql.query<Omit<PageVisits, 'sources' | 'countries' | 'devices'> & { total: number }>(`
+      SELECT p.id, p.heading, p.slug, u.email, COALESCE(p.status, 'active') AS status, (COUNT(*) OVER ())::int AS total,
              SUM(v.views)::int AS views, SUM(v.visitors)::int AS visitors, SUM(COALESCE(v.people, v.visitors))::int AS people
       FROM page_view_days v ${scope}
         AND ($3::text = '' OR u.email ILIKE $3 OR p.user_email ILIKE $3 OR p.slug ILIKE $3 OR p.custom_domain ILIKE $3
              OR regexp_replace(COALESCE(p.heading, ''), '\\s+', ' ', 'g') ILIKE $3)
       GROUP BY p.id, p.heading, p.slug, u.email, p.status
-      ORDER BY visitors DESC, views DESC LIMIT ${PAGE_LIMIT}`, [days, admins, pattern]),
+      ORDER BY visitors DESC, views DESC, p.id LIMIT ${VISIT_PAGES_PER_PAGE} OFFSET $4`, [days, admins, pattern, Math.max(0, Math.floor(offset))]),
   ]);
 
   const ids = pages.rows.map((r) => r.id);
@@ -90,6 +92,7 @@ export async function fetchVisitsReport(period: VisitPeriod, search = ''): Promi
     countries: pick(breakdown.rows, 'country'),
     devices: pick(breakdown.rows, 'device'),
     breakdownSince: since.rows[0]?.d ?? null,
+    pageCount: pages.rows[0]?.total ?? 0,
     pages: pages.rows.map((p) => {
       const mine = perPage.filter((r) => r.id === p.id);
       return { ...p, sources: pick(mine, 'source'), countries: pick(mine, 'country'), devices: pick(mine, 'device') };
