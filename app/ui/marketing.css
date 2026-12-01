@@ -473,6 +473,46 @@
 @media (prefers-reduced-motion: reduce) {
   .marketing-page .hero-wall-col { animation: none; }
 }
+/* Pop dancing in the banner (app/ui/marketing/hero-mascot.tsx), just under
+   the line below the buttons, in the banner's bottom space (the negative
+   margins keep the banner the same height); in December with a small
+   greeting under its feet. Its own SVG animates it, and holds still under
+   reduced motion. */
+.marketing-page .hero-pop { position: relative; z-index: 2; width: 112px; margin: -40px auto -90px; }
+/* with the greeting: Pop sits a little higher, the greeting a little lower */
+.marketing-page .hero-pop.has-greeting { width: auto; margin-top: -48px; margin-bottom: -111px; }
+.marketing-page .hero-mascot { display: block; width: 112px; height: auto; max-width: none; margin: 0 auto; pointer-events: none; filter: drop-shadow(0 10px 14px rgba(36, 31, 43, 0.14)); }
+.marketing-page .hero-greeting { font-family: var(--font-display); font-size: 18px; line-height: 1.2; color: var(--rose); margin: 8px 0 0; text-align: center; letter-spacing: 0.2px; }
+@media (max-width: 1180px) {
+  .marketing-page .hero-pop { margin-bottom: -80px; }
+  .marketing-page .hero-pop.has-greeting { margin-bottom: -102px; }
+  .marketing-page .hero-mascot { width: 104px; }
+}
+@media (max-width: 760px) {
+  /* phones: a smaller banner bottom (84px) */
+  .marketing-page .hero-pop { margin: -34px auto -62px; }
+  .marketing-page .hero-pop.has-greeting { margin-top: -42px; margin-bottom: -79px; }
+  .marketing-page .hero-mascot { width: 92px; }
+  .marketing-page .hero-greeting { font-size: 16px; margin-top: 6px; }
+}
+/* December: snow drifting down over the banner, above the wash, under the text. */
+.marketing-page .hero-snow { position: absolute; inset: 0; z-index: 1; overflow: hidden; pointer-events: none; }
+.marketing-page .hero-snow i {
+  position: absolute;
+  top: -12px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #fff 45%, rgba(170, 200, 232, 0.9) 100%);
+  box-shadow: 0 0 6px rgba(141, 182, 224, 0.55);
+  opacity: 0.9;
+  animation: hero-snow linear infinite;
+}
+@keyframes hero-snow {
+  from { transform: translate(0, 0); }
+  to { transform: translate(var(--drift, 20px), 1000px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .marketing-page .hero-snow { display: none; }
+}
 @media (max-width: 760px) {
   .marketing-page .hero { padding: 64px 22px 84px; }
   .marketing-page .hero-wall { grid-template-columns: repeat(3, 1fr); gap: 12px; inset: -8% -18%; }

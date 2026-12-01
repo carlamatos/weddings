@@ -4,6 +4,7 @@ import { ArrowRightIcon } from '@heroicons/react/20/solid';
 import { ES_HOME, ES_VIDEOS, esMetadata, esVideoReady } from '@/app/lib/marketing/es';
 import { faqPageJsonLd, organizationJsonLd, videoObjectJsonLd, webPageJsonLd } from '@/app/lib/marketing/seo';
 import HeroThemeWall from '@/app/ui/marketing/hero-theme-wall';
+import HeroSnow, { HeroMascot } from '@/app/ui/marketing/hero-mascot';
 import { JsonLd } from '@/app/ui/marketing/json-ld';
 import SpanishShell from '@/app/ui/marketing/es/spanish-shell';
 import { EsFaq, EsFinalCta, EsPricing, EsThemeCards, EsVideo, registerHref } from '@/app/ui/marketing/es/es-blocks';
@@ -12,6 +13,9 @@ import { NEW_YEARS_SPOTLIGHT_ES } from '@/app/lib/marketing/occasion-spotlight';
 
 // MyGala in Spanish: the homepage's overall picture, with the Spanish video.
 const PATH = '/es';
+
+// Rebuilt hourly: the banner's Christmas look (hero-mascot.tsx) follows the date.
+export const revalidate = 3600;
 
 export function generateMetadata(): Metadata {
   return esMetadata(ES_HOME.seo, PATH);
@@ -37,6 +41,7 @@ export default function SpanishHome() {
       <div className="hero">
         <HeroThemeWall />
         <div className="hero-wash" />
+        <HeroSnow />
         <p className="hero-eyebrow hero-badge"><span className="hero-badge-free">Gratis</span><span>Páginas para bodas, cumpleaños, quinceañeras y toda celebración</span></p>
         <p className="hero-tagline">Una página tan especial como tu celebración.</p>
         <h1 className="hero-headline">Organiza tu evento en minutos.</h1>
@@ -59,6 +64,7 @@ export default function SpanishHome() {
           </Link>
         </div>
         <p className="hero-note"><span>Gratis para empezar</span> · <span>Sin tarjeta de crédito</span> · <span>Sin saber de diseño</span></p>
+        <HeroMascot lang="es" />
       </div>
 
       {/* Fiestas de Año Nuevo (/es/fiesta-de-ano-nuevo), as on the English home page. */}

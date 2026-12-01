@@ -98,6 +98,15 @@ export async function POST(request: Request) {
     WHERE NOT EXISTS (SELECT 1 FROM event_themes WHERE slug = 'forest')
   `;
 
+  // Sprinkles theme (Celebrations category, key 'birthdays').
+  await sql`
+    INSERT INTO event_themes (name, description, slug)
+    SELECT 'Sprinkles',
+           'Strawberry, sunshine, mint, sky and grape on cream with sprinkles, set in Fredoka, Caveat and Nunito. The RSVP card sits right in the banner beside the party: a taped-on photo, a starburst date sticker, the time and place. Then where and when with the map, scattered polaroid photos, scalloped frosting edges, confetti and balloons. Birthdays for every age.',
+           'sprinkles'
+    WHERE NOT EXISTS (SELECT 1 FROM event_themes WHERE slug = 'sprinkles')
+  `;
+
   // Western theme (Weddings category, key 'wedding').
   await sql`
     INSERT INTO event_themes (name, description, slug)

@@ -7,7 +7,7 @@
 // the words beside it say what it means.
 export type MascotPose =
   | 'bubbly' | 'bubbly-wave' | 'bubbly-think' | 'bubbly-sleep'
-  | 'pop' | 'pop-ready' | 'pop-oops'
+  | 'pop' | 'pop-ready' | 'pop-oops' | 'pop-dance' | 'pop-dance-christmas'
   | 'glo' | 'glo-this-way' | 'glo-lost' | 'glo-sleep';
 
 // Each character's drawing is 240 wide; its height (the SVG's viewBox).

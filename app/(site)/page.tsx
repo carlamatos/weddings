@@ -16,6 +16,7 @@ import { getEventType } from '@/app/lib/marketing/events';
 import SiteFooter from '@/app/ui/marketing/site-footer';
 import { FreeToolsStrip } from '@/app/ui/marketing/free-tools-strip';
 import HeroThemeWall from '@/app/ui/marketing/hero-theme-wall';
+import HeroSnow, { HeroMascot } from '@/app/ui/marketing/hero-mascot';
 import { HomeVideo } from '@/app/ui/marketing/home-video';
 import type { Video } from '@/app/lib/marketing/types';
 import { Rich } from '@/app/ui/marketing/rich';
@@ -74,6 +75,7 @@ export default async function Page() {
       <div className="hero">
         <HeroThemeWall />
         <div className="hero-wash" />
+        <HeroSnow />
         <p className="hero-eyebrow hero-badge"><span className="hero-badge-free">Free</span><span>Event websites for weddings, birthdays &amp; every celebration</span></p>
         <p className="hero-tagline">A page as considered as the celebration itself.</p>
         <h1 className="hero-headline">Set up your event in minutes.</h1>
@@ -98,6 +100,7 @@ export default async function Page() {
           </Link>
         </div>
         <p className="hero-note"><span>Free to start</span> · <span>No credit card</span> · <span>No design skills needed</span></p>
+        <HeroMascot />
 
       </div>
 
@@ -155,6 +158,13 @@ export default async function Page() {
             <div className="theme-category" id="theme-birthdays" data-category="birthdays">
               <h3 className="theme-category-title reveal">Celebrations</h3>
               <div className="theme-grid">
+                <a href="/themes/sprinkles" target="_blank" rel="noopener noreferrer" className="theme-card reveal" style={{ textDecoration: 'none' }}>
+                  <ThemePagePicture slug="sprinkles" />
+                  <div className="theme-info">
+                    <p className="theme-name">Sprinkles</p>
+                    <p className="theme-desc">Strawberry, sunshine, mint and sky on cream with sprinkles, confetti and balloons. Guests RSVP right in the banner — fun for birthdays at every age, from 1 to 100.</p>
+                  </div>
+                </a>
                 <a href="/themes/alegria" target="_blank" rel="noopener noreferrer" className="theme-card reveal" style={{ textDecoration: 'none' }}>
                   <ThemePagePicture slug="alegria" />
                   <div className="theme-info">

@@ -53,6 +53,9 @@ export const THEME_CARDS: ThemeCard[] = [
   { slug: 'fun-party', name: 'Fun Party', category: 'birthdays', bg: '#1A0B2E',
     desc: 'Hot pink, cyan, and neon yellow on a graffiti backdrop. Bold and rebellious — built for sweet 16s and quinceañeras that want to stand out.',
     sample: { heading: 'The Big Sweet 16', eventDate: '2027-08-08', city: 'Miami', country: 'FL' } },
+  { slug: 'sprinkles', name: 'Sprinkles', category: 'birthdays', bg: '#FFF8EC',
+    desc: 'Strawberry, sunshine, mint and sky on cream with sprinkles, confetti and balloons. Guests RSVP right in the banner — fun for birthdays at every age, from 1 to 100.',
+    sample: { heading: 'Birthday Party', eventDate: '2027-05-15', city: 'Calgary', country: 'AB' } },
   { slug: 'balloons', name: 'Balloons', category: 'birthdays', bg: 'linear-gradient(135deg, #FFFDF6 0%, #EAF4FF 100%)',
     desc: 'Bright red, blue, and gold with floating balloons and confetti. Fun and festive — built for birthday parties and kids’ celebrations.',
     sample: { heading: 'Birthday Bash', eventDate: '2026-11-14', city: 'Austin', country: 'TX' } },
@@ -127,7 +130,7 @@ export function themeCardsFor(category: EventCategory): ThemeCard[] {
 // The celebration pages' themes (/party-celebrations, /design-your-party-invitation),
 // in their order: birthdays, baby showers, Halloween, Christmas, then New Year's Eve and Fireworks.
 export const CELEBRATION_THEMES = [
-  'balloons', 'fun-party', 'alegria',
+  'sprinkles', 'balloons', 'fun-party', 'alegria',
   'baby-shower-girl', 'baby-shower-neutral', 'baby-shower-boy',
   'halloween-party', 'dia-de-los-muertos',
   'christmas-party', 'white-christmas', 'merry', 'gnomes',

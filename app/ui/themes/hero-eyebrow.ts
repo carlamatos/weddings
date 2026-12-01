@@ -27,6 +27,7 @@ export const HERO_EYEBROWS: Record<string, { en: string; fr: string; es: string 
   'nature': { en: 'Together with their families', fr: 'Avec leurs familles', es: 'Junto a sus familias' },
   'new-years-eve': { en: "You're invited", fr: 'Vous êtes invités', es: 'Estás invitado' },
   'nexus': { en: "You're invited", fr: 'Vous êtes invités', es: 'Estás invitado' },
+  'sprinkles': { en: 'Let’s party!', fr: 'On fait la fête !', es: '¡A celebrar!' },
   'quiet-coastal': { en: 'together with their families', fr: 'avec leurs familles', es: 'junto a sus familias' },
   'simple': { en: 'You’re invited', fr: 'Vous êtes invités', es: 'Estás invitado' },
   'summit': { en: "You're invited", fr: 'Vous êtes invités', es: 'Estás invitado' },
