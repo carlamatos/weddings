@@ -1,0 +1,395 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -20 240 280" role="img" aria-labelledby="t">
+  <title id="t">Pop, MyGala’s party popper, dancing with maracas in a Santa hat</title>
+  <defs>
+    <linearGradient id="cone" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#9A4634"/>
+      <stop offset="0.28" stop-color="#D8786A"/>
+      <stop offset="0.5" stop-color="#C0604F"/>
+      <stop offset="0.8" stop-color="#8E3B2C"/>
+      <stop offset="1" stop-color="#6A281D"/>
+    </linearGradient>
+    <!-- light from the upper left, laid over the cone and its bands: a cylinder -->
+    <linearGradient id="roundness" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#000" stop-opacity=".18"/>
+      <stop offset="0.14" stop-color="#FFF" stop-opacity=".06"/>
+      <stop offset="0.3" stop-color="#FFF" stop-opacity=".3"/>
+      <stop offset="0.46" stop-color="#FFF" stop-opacity="0"/>
+      <stop offset="0.75" stop-color="#000" stop-opacity=".18"/>
+      <stop offset="1" stop-color="#000" stop-opacity=".42"/>
+    </linearGradient>
+    <linearGradient id="underRim" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#2A0E08" stop-opacity=".55"/>
+      <stop offset="1" stop-color="#2A0E08" stop-opacity="0"/>
+    </linearGradient>
+    <radialGradient id="shine" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#FFF" stop-opacity=".75"/>
+      <stop offset="1" stop-color="#FFF" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#FFF0C4"/>
+      <stop offset="0.45" stop-color="#EAC27E"/>
+      <stop offset="1" stop-color="#B57E33"/>
+    </linearGradient>
+    <linearGradient id="rimLip" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#C99245"/>
+      <stop offset="1" stop-color="#7E5420"/>
+    </linearGradient>
+    <radialGradient id="mouthOfCone" cx="50%" cy="70%" r="65%">
+      <stop offset="0" stop-color="#1E0905"/>
+      <stop offset="0.7" stop-color="#4A1C14"/>
+      <stop offset="1" stop-color="#7A3326"/>
+    </radialGradient>
+    <radialGradient id="cheek" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#FFA898" stop-opacity=".9"/>
+      <stop offset="1" stop-color="#FFA898" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="eye" cx="40%" cy="35%" r="70%">
+      <stop offset="0" stop-color="#5A342A"/>
+      <stop offset="1" stop-color="#160705"/>
+    </radialGradient>
+    <radialGradient id="hand" cx="35%" cy="32%" r="70%">
+      <stop offset="0" stop-color="#FFF6DC"/>
+      <stop offset="0.5" stop-color="#EDC886"/>
+      <stop offset="1" stop-color="#A9762E"/>
+    </radialGradient>
+    <linearGradient id="shoe" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#5A5A66"/>
+      <stop offset="0.45" stop-color="#1D1D24"/>
+      <stop offset="1" stop-color="#050507"/>
+    </linearGradient>
+    <linearGradient id="sock" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#C9D2DE"/>
+      <stop offset="0.4" stop-color="#FFFFFF"/>
+      <stop offset="1" stop-color="#AEB8C6"/>
+    </linearGradient>
+    <radialGradient id="floor" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#3B2416" stop-opacity=".42"/>
+      <stop offset="1" stop-color="#3B2416" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="santa" cx="32%" cy="30%" r="80%">
+      <stop offset="0" stop-color="#FF7A7E"/>
+      <stop offset="0.45" stop-color="#D9303A"/>
+      <stop offset="1" stop-color="#861720"/>
+    </radialGradient>
+    <radialGradient id="fur" cx="38%" cy="32%" r="70%">
+      <stop offset="0" stop-color="#FFFFFF"/>
+      <stop offset="0.7" stop-color="#EEF2F7"/>
+      <stop offset="1" stop-color="#BCC7D6"/>
+    </radialGradient>
+    <radialGradient id="berry" cx="35%" cy="30%" r="70%">
+      <stop offset="0" stop-color="#FF8A8F"/>
+      <stop offset="1" stop-color="#A3121F"/>
+    </radialGradient>
+    <linearGradient id="leaf" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#5CC97A"/>
+      <stop offset="1" stop-color="#1E6E39"/>
+    </linearGradient>
+    <clipPath id="coneClip"><path d="M74 108 L166 108 L128 226 Q120 236 112 226 Z"/></clipPath>
+    <g id="note"><ellipse cx="0" cy="0" rx="5.5" ry="4.2" transform="rotate(-20)"/><path d="M4.6 -1.8 V-20 Q11 -17 13 -11" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></g>
+    <g id="flake" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M0 -8 V8 M-7 -4 L7 4 M-7 4 L7 -4"/><path d="M-2.5 -6 L0 -4 L2.5 -6 M-2.5 6 L0 4 L2.5 6" stroke-width="1.5"/></g>
+    <radialGradient id="maracaA" cx="35%" cy="30%" r="75%">
+      <stop offset="0" stop-color="#FFF3CF"/>
+      <stop offset="0.45" stop-color="#EDB862"/>
+      <stop offset="1" stop-color="#A26A1F"/>
+    </radialGradient>
+    <radialGradient id="maracaB" cx="35%" cy="30%" r="75%">
+      <stop offset="0" stop-color="#FFC7BC"/>
+      <stop offset="0.45" stop-color="#DD7563"/>
+      <stop offset="1" stop-color="#8E3526"/>
+    </radialGradient>
+    <radialGradient id="maracaRed" cx="35%" cy="30%" r="75%">
+      <stop offset="0" stop-color="#FF9A9D"/>
+      <stop offset="0.45" stop-color="#DE313C"/>
+      <stop offset="1" stop-color="#7C121A"/>
+    </radialGradient>
+    <radialGradient id="maracaGreen" cx="35%" cy="30%" r="75%">
+      <stop offset="0" stop-color="#A6EDB8"/>
+      <stop offset="0.45" stop-color="#36A85A"/>
+      <stop offset="1" stop-color="#145C2C"/>
+    </radialGradient>
+    <clipPath id="bandClip"><path d="M68 108 C 68 92, 172 92, 172 108 C 172 123, 68 123, 68 108 Z"/></clipPath>
+  </defs>
+  <style>
+    .dance { animation: dance 2.667s cubic-bezier(.45, 0, .55, 1) infinite; transform-origin: 120px 236px; }
+    .shadow { animation: shadow 1.333s cubic-bezier(.45, 0, .55, 1) infinite; transform-origin: 120px 254px; }
+    .arm-l { animation: pump-l 1.333s ease-in-out infinite; transform-origin: 86px 152px; }
+    .arm-r { animation: pump-r 1.333s ease-in-out infinite; transform-origin: 154px 152px; }
+    .shake { animation: shake 0.333s ease-in-out infinite alternate; }
+    .arm-l .shake { transform-origin: 58px 118px; }
+    .arm-r .shake { transform-origin: 182px 118px; }
+    .thigh-l { animation: thigh-l 1.333s cubic-bezier(.45, 0, .55, 1) infinite; transform-origin: 112px 210px; }
+    .shin-l { animation: shin-l 1.333s cubic-bezier(.45, 0, .55, 1) infinite; transform-origin: 107px 227px; }
+    .thigh-r { animation: thigh-r 1.333s cubic-bezier(.45, 0, .55, 1) infinite; transform-origin: 128px 210px; }
+    .shin-r { animation: shin-r 1.333s cubic-bezier(.45, 0, .55, 1) infinite; transform-origin: 133px 227px; }
+    /* the gentle turn, in time with the sway */
+    .orbit-l { animation: arm-orbit-l 2.667s linear infinite; transform-origin: 86px 152px; }
+    .orbit-r { animation: arm-orbit-r 2.667s linear infinite; transform-origin: 154px 152px; }
+    .face { animation: face 2.667s linear infinite; transform-origin: 121px 162px; }
+    .stripes { animation: stripes 2.667s linear infinite; }
+    .legs { animation: legs 2.667s linear infinite; transform-origin: 120px 230px; }
+    .puffs { animation: puffs 2.667s linear infinite; }
+    .holly { animation: holly 2.667s linear infinite; transform-origin: 90px 104px; }
+    .burst { animation: burst 2.667s ease-out infinite; transform-origin: 120px 104px; }
+    .eyes { animation: blink 4s infinite; transform-origin: 120px 150px; }
+    .note { opacity: 0; animation: note 2.667s ease-out infinite; }
+    .note.n2 { animation-delay: -0.933s; }
+    .note.n3 { animation-delay: -1.8s; }
+    .pom { animation: pom 1.333s ease-in-out infinite; transform-origin: 166px 48px; }
+    .snow { animation: snow 4s linear infinite; }
+    .snow.s2 { animation-delay: -1s; } .snow.s3 { animation-delay: -2s; } .snow.s4 { animation-delay: -3s; } .snow.s5 { animation-delay: -.5s; } .snow.s6 { animation-delay: -2.5s; }
+    /* feet on the floor: the body sways and dips on each beat, the knees bend */
+    @keyframes dance {
+      0%, 100% { transform: rotate(-9deg) translateY(0) }
+      25% { transform: rotate(0deg) translateY(8px) scale(1.02, .98) }
+      50% { transform: rotate(9deg) translateY(0) }
+      75% { transform: rotate(0deg) translateY(8px) scale(1.02, .98) }
+    }
+    @keyframes shadow { 0%, 50%, 100% { transform: scaleX(1) } 25%, 75% { transform: scaleX(1.06) } }
+    /* the arms pump a little less wide than the first version's, so the maracas stay in the picture */
+    @keyframes pump-l { 0%, 100% { transform: rotate(0deg) } 50% { transform: rotate(44deg) } }
+    @keyframes pump-r { 0%, 100% { transform: rotate(-44deg) } 50% { transform: rotate(8deg) } }
+    @keyframes shake { from { transform: rotate(-14deg) } to { transform: rotate(14deg) } }
+    /* a knee bend per dip: the thigh turns out at the hip as the hip drops,
+       the shin folds back at the knee, so the foot stays where it is */
+    @keyframes thigh-l { 0%, 100% { transform: translateY(0) rotate(0deg) } 50% { transform: translateY(8px) rotate(42.83deg) } }
+    @keyframes shin-l { 0%, 100% { transform: rotate(0deg) } 50% { transform: rotate(-76.37deg) } }
+    @keyframes thigh-r { 0%, 100% { transform: translateY(0) rotate(0deg) } 50% { transform: translateY(8px) rotate(-42.83deg) } }
+    @keyframes shin-r { 0%, 100% { transform: rotate(0deg) } 50% { transform: rotate(76.37deg) } }
+    @keyframes burst { 0%, 8% { transform: scale(.4); opacity: 0 } 18% { opacity: 1 } 45% { transform: scale(1) } 80% { opacity: 1 } 100% { transform: scale(1.06) translateY(6px); opacity: 0 } }
+    @keyframes face {
+      0% { transform: translateX(-6.45px) scaleX(0.978); opacity: 1 }
+      8.33% { transform: translateX(-5.59px) scaleX(0.984); opacity: 1 }
+      16.67% { transform: translateX(-3.24px) scaleX(0.995); opacity: 1 }
+      25% { transform: translateX(-0.00px) scaleX(1.000); opacity: 1 }
+      33.33% { transform: translateX(3.24px) scaleX(0.995); opacity: 1 }
+      41.67% { transform: translateX(5.59px) scaleX(0.984); opacity: 1 }
+      50% { transform: translateX(6.45px) scaleX(0.978); opacity: 1 }
+      58.33% { transform: translateX(5.59px) scaleX(0.984); opacity: 1 }
+      66.67% { transform: translateX(3.24px) scaleX(0.995); opacity: 1 }
+      75% { transform: translateX(0.00px) scaleX(1.000); opacity: 1 }
+      83.33% { transform: translateX(-3.24px) scaleX(0.995); opacity: 1 }
+      91.67% { transform: translateX(-5.59px) scaleX(0.984); opacity: 1 }
+      100% { transform: translateX(-6.45px) scaleX(0.978); opacity: 1 }
+    }
+    @keyframes arm-orbit-l {
+      0% { transform: translateX(0.74px) scaleX(0.978) }
+      8.33% { transform: translateX(0.56px) scaleX(0.984) }
+      16.67% { transform: translateX(0.19px) scaleX(0.995) }
+      25% { transform: translateX(0.00px) scaleX(1.000) }
+      33.33% { transform: translateX(0.19px) scaleX(0.995) }
+      41.67% { transform: translateX(0.56px) scaleX(0.984) }
+      50% { transform: translateX(0.74px) scaleX(0.978) }
+      58.33% { transform: translateX(0.56px) scaleX(0.984) }
+      66.67% { transform: translateX(0.19px) scaleX(0.995) }
+      75% { transform: translateX(0.00px) scaleX(1.000) }
+      83.33% { transform: translateX(0.19px) scaleX(0.995) }
+      91.67% { transform: translateX(0.56px) scaleX(0.984) }
+      100% { transform: translateX(0.74px) scaleX(0.978) }
+    }
+    @keyframes arm-orbit-r {
+      0% { transform: translateX(-0.74px) scaleX(0.978) }
+      8.33% { transform: translateX(-0.56px) scaleX(0.984) }
+      16.67% { transform: translateX(-0.19px) scaleX(0.995) }
+      25% { transform: translateX(-0.00px) scaleX(1.000) }
+      33.33% { transform: translateX(-0.19px) scaleX(0.995) }
+      41.67% { transform: translateX(-0.56px) scaleX(0.984) }
+      50% { transform: translateX(-0.74px) scaleX(0.978) }
+      58.33% { transform: translateX(-0.56px) scaleX(0.984) }
+      66.67% { transform: translateX(-0.19px) scaleX(0.995) }
+      75% { transform: translateX(-0.00px) scaleX(1.000) }
+      83.33% { transform: translateX(-0.19px) scaleX(0.995) }
+      91.67% { transform: translateX(-0.56px) scaleX(0.984) }
+      100% { transform: translateX(-0.74px) scaleX(0.978) }
+    }
+    @keyframes legs {
+      0% { transform: scaleX(0.978) }
+      8.33% { transform: scaleX(0.984) }
+      16.67% { transform: scaleX(0.995) }
+      25% { transform: scaleX(1.000) }
+      33.33% { transform: scaleX(0.995) }
+      41.67% { transform: scaleX(0.984) }
+      50% { transform: scaleX(0.978) }
+      58.33% { transform: scaleX(0.984) }
+      66.67% { transform: scaleX(0.995) }
+      75% { transform: scaleX(1.000) }
+      83.33% { transform: scaleX(0.995) }
+      91.67% { transform: scaleX(0.984) }
+      100% { transform: scaleX(0.978) }
+    }
+    @keyframes puffs {
+      0% { transform: translateX(-0.50px) }
+      8.33% { transform: translateX(-0.43px) }
+      16.67% { transform: translateX(-0.25px) }
+      25% { transform: translateX(-0.00px) }
+      33.33% { transform: translateX(0.25px) }
+      41.67% { transform: translateX(0.43px) }
+      50% { transform: translateX(0.50px) }
+      58.33% { transform: translateX(0.43px) }
+      66.67% { transform: translateX(0.25px) }
+      75% { transform: translateX(0.00px) }
+      83.33% { transform: translateX(-0.25px) }
+      91.67% { transform: translateX(-0.43px) }
+      100% { transform: translateX(-0.50px) }
+    }
+    @keyframes holly {
+      0% { transform: translateX(-6.60px) scaleX(0.606); opacity: 1 }
+      8.33% { transform: translateX(-5.80px) scaleX(0.628); opacity: 1 }
+      16.67% { transform: translateX(-3.48px) scaleX(0.686); opacity: 1 }
+      25% { transform: translateX(0.00px) scaleX(0.758); opacity: 1 }
+      33.33% { transform: translateX(3.81px) scaleX(0.822); opacity: 1 }
+      41.67% { transform: translateX(6.78px) scaleX(0.863); opacity: 1 }
+      50% { transform: translateX(7.91px) scaleX(0.877); opacity: 1 }
+      58.33% { transform: translateX(6.78px) scaleX(0.863); opacity: 1 }
+      66.67% { transform: translateX(3.81px) scaleX(0.822); opacity: 1 }
+      75% { transform: translateX(0.00px) scaleX(0.758); opacity: 1 }
+      83.33% { transform: translateX(-3.48px) scaleX(0.686); opacity: 1 }
+      91.67% { transform: translateX(-5.80px) scaleX(0.628); opacity: 1 }
+      100% { transform: translateX(-6.60px) scaleX(0.606); opacity: 1 }
+    }
+    @keyframes stripes {
+      0% { transform: translateY(-1.33px) }
+      8.33% { transform: translateY(-1.15px) }
+      16.67% { transform: translateY(-0.67px) }
+      25% { transform: translateY(-0.00px) }
+      33.33% { transform: translateY(0.67px) }
+      41.67% { transform: translateY(1.15px) }
+      50% { transform: translateY(1.33px) }
+      58.33% { transform: translateY(1.15px) }
+      66.67% { transform: translateY(0.67px) }
+      75% { transform: translateY(0.00px) }
+      83.33% { transform: translateY(-0.67px) }
+      91.67% { transform: translateY(-1.15px) }
+      100% { transform: translateY(-1.33px) }
+    }
+    @keyframes blink { 0%, 46%, 52%, 100% { transform: scaleY(1) } 49% { transform: scaleY(.1) } }
+    @keyframes note { 0% { opacity: 0; transform: translate(0, 0) rotate(0deg) } 15% { opacity: 1 } 80% { opacity: 1 } 100% { opacity: 0; transform: translate(var(--dx, 10px), -46px) rotate(var(--rot, 14deg)) } }
+    @keyframes pom { 0%, 100% { transform: rotate(-6deg) } 50% { transform: rotate(10deg) } }
+    @keyframes snow { 0% { transform: translate(0, -24px) rotate(0deg); opacity: 0 } 12% { opacity: 1 } 85% { opacity: 1 } 100% { transform: translate(8px, 236px) rotate(160deg); opacity: 0 } }
+    @media (prefers-reduced-motion: reduce) { * { animation: none !important } .note { opacity: 1 } .snow { opacity: 1 } }
+  </style>
+
+  <!-- snowflakes and red and green confetti drifting down -->
+  <g opacity=".95">
+    <use class="snow" href="#flake" x="26" y="20" color="#8DB6E0"/>
+    <use class="snow s2" href="#flake" x="214" y="10" color="#A9C8E8"/>
+    <use class="snow s3" href="#flake" x="56" y="0" color="#8DB6E0"/>
+    <use class="snow s4" href="#flake" x="196" y="40" color="#A9C8E8"/>
+    <rect class="snow s5" x="14" y="30" width="9" height="4" rx="2" fill="#E5484D"/>
+    <rect class="snow s6" x="222" y="24" width="9" height="4" rx="2" fill="#3BA55C"/>
+  </g>
+  <!-- music notes floating up -->
+  <use class="note" href="#note" x="30" y="96" fill="#B6584A" color="#B6584A" style="--dx: -12px; --rot: -16deg"/>
+  <use class="note n2" href="#note" x="208" y="112" fill="#C08A3E" color="#C08A3E" style="--dx: 12px"/>
+  <use class="note n3" href="#note" x="214" y="60" fill="#8FB39A" color="#8FB39A" style="--dx: 8px; --rot: 20deg"/>
+
+  <ellipse class="shadow" cx="120" cy="254" rx="46" ry="8" fill="url(#floor)"/>
+
+  <!-- legs: the feet stay on the floor while the body dips; they turn with it -->
+  <g class="legs">
+    <g class="leg">
+      <g class="thigh-l">
+        <path d="M112 210 L107 227" stroke="#7A2E22" stroke-width="7.5" stroke-linecap="round"/><path d="M110.6 211 L105.6 226" stroke="#C4675A" stroke-width="2.4" stroke-linecap="round" opacity=".8"/>
+        <g class="shin-l">
+          <path d="M107 227 L102 244" stroke="#7A2E22" stroke-width="7.5" stroke-linecap="round"/><path d="M105.6 228 L100.6 243" stroke="#C4675A" stroke-width="2.4" stroke-linecap="round" opacity=".8"/>
+          <circle cx="107" cy="227" r="3.9" fill="#8E3B2C"/>
+        </g>
+      </g>
+      <ellipse cx="96" cy="248" rx="11.5" ry="6" fill="url(#shoe)"/>
+      <ellipse cx="93" cy="245.6" rx="4.5" ry="1.6" fill="#FFFFFF" opacity=".55"/>
+    </g>
+    <g class="leg">
+      <g class="thigh-r">
+        <path d="M128 210 L133 227" stroke="#7A2E22" stroke-width="7.5" stroke-linecap="round"/><path d="M126.6 211 L131.6 226" stroke="#C4675A" stroke-width="2.4" stroke-linecap="round" opacity=".8"/>
+        <g class="shin-r">
+          <path d="M133 227 L138 244" stroke="#7A2E22" stroke-width="7.5" stroke-linecap="round"/><path d="M131.6 228 L136.6 243" stroke="#C4675A" stroke-width="2.4" stroke-linecap="round" opacity=".8"/>
+          <circle cx="133" cy="227" r="3.9" fill="#8E3B2C"/>
+        </g>
+      </g>
+      <ellipse cx="144" cy="248" rx="11.5" ry="6" fill="url(#shoe)"/>
+      <ellipse cx="147" cy="245.6" rx="4.5" ry="1.6" fill="#FFFFFF" opacity=".55"/>
+    </g>
+  </g>
+
+  <g class="dance">
+
+    <!-- the left arm, behind the cone -->
+    <g class="orbit-l">
+      <g class="arm-l">
+        <path d="M86 152 Q66 140 58 118" fill="none" stroke="#7A2E22" stroke-width="8" stroke-linecap="round"/>
+        <path d="M86 152 Q66 140 58 118" fill="none" stroke="#C4675A" stroke-width="2.6" stroke-linecap="round" opacity=".75" transform="translate(-1.6 -1.2)"/>
+        <g class="shake">
+          <path d="M58 116 L53 99" stroke="#6B4423" stroke-width="3.6" stroke-linecap="round"/>
+          <ellipse cx="50" cy="88" rx="9.5" ry="12" transform="rotate(-18 50 88)" fill="url(#maracaRed)"/>
+          <path d="M43 85 Q50 80 57 86 M43 93 Q50 88 57 94" fill="none" stroke="#FFFFFF" stroke-opacity=".55" stroke-width="1.8" stroke-linecap="round" transform="rotate(-18 50 88)"/>
+          <ellipse cx="47" cy="83" rx="2.6" ry="3.6" fill="#FFFFFF" opacity=".75" transform="rotate(-18 50 88)"/>
+        </g>
+        <circle cx="58" cy="118" r="7.5" fill="url(#hand)"/>
+        <circle cx="55.6" cy="115.4" r="2" fill="#FFFFFF" opacity=".8"/>
+      </g>
+    </g>
+
+    <!-- the cone: its outline and light stay put as it turns; what's painted on it moves round -->
+    <path d="M74 108 L166 108 L128 226 Q120 236 112 226 Z" fill="url(#cone)"/>
+    <g clip-path="url(#coneClip)">
+      <g class="stripes">
+        <path d="M60 48 L180 32 L180 42 L60 60 Z M60 88 L180 72 L180 82 L60 100 Z M60 128 L180 112 L180 122 L60 140 Z M60 168 L180 152 L180 162 L60 180 Z M60 208 L180 192 L180 202 L60 220 Z M60 248 L180 232 L180 242 L60 260 Z" fill="url(#gold)"/>
+        <path d="M60 60 L180 42 L180 44 L60 62 Z M60 100 L180 82 L180 84 L60 102 Z M60 140 L180 122 L180 124 L60 142 Z M60 180 L180 162 L180 164 L60 182 Z M60 220 L180 202 L180 204 L60 222 Z M60 260 L180 242 L180 244 L60 262 Z" fill="#6A3F12" opacity=".35"/>
+      </g>
+      <g class="face">
+        <g fill="#F7D99C"><circle cx="98" cy="196" r="2.4"/><circle cx="146" cy="138" r="2.4"/><circle cx="110" cy="210" r="2.2"/><circle cx="134" cy="198" r="2.2"/></g>
+        <ellipse cx="96" cy="172" rx="10" ry="7" fill="url(#cheek)"/>
+        <ellipse cx="144" cy="172" rx="10" ry="7" fill="url(#cheek)"/>
+        <g class="eyes">
+          <ellipse cx="106" cy="150" rx="7.5" ry="9.5" fill="url(#eye)"/>
+          <ellipse cx="134" cy="150" rx="7.5" ry="9.5" fill="url(#eye)"/>
+          <circle cx="108.5" cy="146" r="3.2" fill="#FFFFFF"/><circle cx="104" cy="154" r="1.5" fill="#FFFFFF"/>
+          <circle cx="136.5" cy="146" r="3.2" fill="#FFFFFF"/><circle cx="132" cy="154" r="1.5" fill="#FFFFFF"/>
+        </g>
+        <path d="M106 165 Q120 190 134 165 Q120 171 106 165 Z" fill="#3B1A14"/>
+        <path d="M112 176 Q120 184 128 176 Q120 173 112 176 Z" fill="#EE8370"/>
+      </g>
+      <rect x="60" y="100" width="120" height="140" fill="url(#roundness)"/>
+      <rect x="60" y="106" width="120" height="22" fill="url(#underRim)"/>
+      <ellipse cx="94" cy="150" rx="7" ry="34" transform="rotate(-17 94 150)" fill="url(#shine)"/>
+    </g>
+    <!-- the rim: a thick gold lip, the open mouth inside -->
+    <ellipse cx="120" cy="111" rx="48" ry="13" fill="url(#rimLip)"/>
+    <ellipse cx="120" cy="107" rx="48" ry="12" fill="url(#gold)"/>
+    <ellipse cx="120" cy="106.5" rx="40" ry="8.5" fill="url(#mouthOfCone)"/>
+    <path d="M82 101 Q120 92 158 101" fill="none" stroke="#FFF6DC" stroke-width="2" stroke-linecap="round" opacity=".8"/>
+    <!-- Santa hat, one piece -->
+    <g class="hat">
+      <path d="M76 106 C 80 80, 96 58, 114 50 C 128 38, 152 32, 167 42 C 173 46, 173 54, 166 56 C 155 51, 143 55, 138 64 C 149 76, 158 92, 164 106 Z" fill="url(#santa)"/>
+      <path d="M89 100 C 93 80, 103 64, 116 55 C 128 46, 144 40, 158 42" fill="none" stroke="#FFFFFF" stroke-opacity=".3" stroke-width="5" stroke-linecap="round"/>
+      <path d="M140 66 C 150 78, 157 92, 160 104" fill="none" stroke="#5A0C12" stroke-opacity=".32" stroke-width="6" stroke-linecap="round"/>
+      <path d="M138 64 C 143 57, 152 53, 162 55" fill="none" stroke="#5A0C12" stroke-opacity=".28" stroke-width="3" stroke-linecap="round"/>
+      <g class="pom"><circle cx="169" cy="52" r="11.5" fill="url(#fur)"/><circle cx="165" cy="48" r="3.5" fill="#FFFFFF" opacity=".9"/></g>
+      <!-- the fur band and its rolling puffs -->
+      <path d="M70 108 C 70 93, 170 93, 170 108 C 170 121, 70 121, 70 108 Z" fill="url(#fur)"/>
+      <g clip-path="url(#bandClip)"><g class="puffs" fill="url(#fur)"><circle cx="45" cy="109.0" r="6.4"/><circle cx="60" cy="109.0" r="6.4"/><circle cx="75" cy="112.0" r="6.4"/><circle cx="90" cy="113.9" r="6.4"/><circle cx="105" cy="114.7" r="6.4"/><circle cx="120" cy="115.0" r="6.4"/><circle cx="135" cy="114.7" r="6.4"/><circle cx="150" cy="113.9" r="6.4"/><circle cx="165" cy="112.0" r="6.4"/><circle cx="180" cy="109.0" r="6.4"/><circle cx="195" cy="109.0" r="6.4"/></g></g>
+      <path d="M70 108 C 70 93, 170 93, 170 108" fill="none" stroke="#FFFFFF" stroke-opacity=".7" stroke-width="2"/>
+      <!-- holly -->
+      <g class="holly">
+        <path d="M86 102 c -6 -8 -14 -6 -18 -10 c 2 6 -2 10 4 14 c 4 2 10 -2 14 -4 z" fill="url(#leaf)"/>
+        <path d="M90 102 c 2 -10 10 -14 12 -20 c 2 8 8 8 6 16 c -2 4 -10 4 -18 4 z" fill="url(#leaf)"/>
+        <circle cx="88" cy="104" r="4.2" fill="url(#berry)"/><circle cx="95" cy="107.5" r="3.8" fill="url(#berry)"/><circle cx="84" cy="108.5" r="3.6" fill="url(#berry)"/>
+      </g>
+    </g>
+
+    <!-- the right arm, in front -->
+    <g class="orbit-r">
+      <g class="arm-r">
+        <path d="M154 152 Q174 140 182 118" fill="none" stroke="#7A2E22" stroke-width="8" stroke-linecap="round"/>
+        <path d="M154 152 Q174 140 182 118" fill="none" stroke="#C4675A" stroke-width="2.6" stroke-linecap="round" opacity=".75" transform="translate(-1.6 -1.2)"/>
+        <g class="shake">
+          <path d="M182 116 L187 99" stroke="#6B4423" stroke-width="3.6" stroke-linecap="round"/>
+          <ellipse cx="190" cy="88" rx="9.5" ry="12" transform="rotate(18 190 88)" fill="url(#maracaGreen)"/>
+          <path d="M183 85 Q190 80 197 86 M183 93 Q190 88 197 94" fill="none" stroke="#FFFFFF" stroke-opacity=".55" stroke-width="1.8" stroke-linecap="round" transform="rotate(18 190 88)"/>
+          <ellipse cx="187" cy="83" rx="2.6" ry="3.6" fill="#FFFFFF" opacity=".75" transform="rotate(18 190 88)"/>
+        </g>
+        <circle cx="182" cy="118" r="7.5" fill="url(#hand)"/>
+        <circle cx="179.6" cy="115.4" r="2" fill="#FFFFFF" opacity=".8"/>
+      </g>
+    </g>
+  </g>
+</svg>
