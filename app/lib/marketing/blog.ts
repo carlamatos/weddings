@@ -48,6 +48,7 @@ export type BlogPost = {
 };
 
 const WEDDINGS = '/events/weddings';
+const CELEBRATIONS = '/events/celebrations';
 
 // The free planning tools, so each tool's page links to the others.
 export const FREE_TOOLS = [
@@ -67,6 +68,179 @@ function MORE_TOOLS(except: string): ArticleSection {
 }
 
 export const BLOG_POSTS: BlogPost[] = [
+  {
+    slug: 'how-to-plan-a-birthday-party-in-canada',
+    seo: {
+      title: 'How to Plan a Birthday Party in Canada (Checklist)',
+      description:
+        'How to plan a birthday party in Canada: a 6-week checklist, a simple budget, toonie parties, allergies, and where to buy cheap party supplies.',
+      keywords: ['how to plan a birthday party', 'birthday party checklist', 'birthday party planning checklist', 'where to buy party supplies in Canada', 'cheap birthday party supplies Canada', 'party supplies Canada', 'kids birthday party', 'toonie party', 'birthday party budget', 'birthday invitations'],
+    },
+    eyebrow: 'Birthday planning',
+    title: 'How to plan a birthday party in Canada',
+    lead:
+      'A great birthday party is mostly about timing: book the space early, invite at the right moment, order the cake on time and buy supplies where they cost the least. This guide walks you through all of it, from six weeks out to the last candle, with Canadian tips most party guides leave out.',
+    summary: 'A 6-week birthday checklist, a simple budget, toonie parties, allergies, and where to buy party supplies in Canada for less.',
+    cardImage: '/images/themes/balloons/celebration-1.jpeg',
+    cardAlt: 'Children in party hats around a birthday table with cake and balloons',
+    published: '2026-12-01',
+    readMinutes: 9,
+    sections: [
+      {
+        blocks: [
+          { type: 'p', text: 'Whether it’s a first birthday, a sleepover, a sweet 16 or a 70th with the whole family (see more [party and celebration ideas](/party-celebrations)), the steps are the same. Start at the top of the checklist and work down; if you have less time, move through the early steps faster rather than skipping them.' },
+        ],
+      },
+      {
+        heading: 'The birthday party checklist',
+        id: 'checklist',
+        blocks: [
+          { type: 'h3', text: '6 weeks before' },
+          {
+            type: 'checklist',
+            items: [
+              'Set your budget and a rough guest count',
+              'Pick a date and a start and end time; for young children, 1½ to 2 hours is plenty',
+              'Book the venue or party room, especially for weekends, holidays and the winter months',
+              'Choose a theme, if you want one',
+              'Book any entertainer, bouncy castle or activity that needs a reservation',
+            ],
+          },
+          { type: 'h3', text: '3 to 4 weeks before' },
+          {
+            type: 'checklist',
+            items: [
+              `Send invitations with an RSVP date about a week before the party; a free [birthday page](${CELEBRATIONS}) collects replies for you`,
+              'Ask about allergies and dietary needs on the RSVP',
+              'Start buying non-perishable supplies: tableware, decorations, favours',
+              'Order helium balloons, if you want them (see the helium tip below)',
+            ],
+          },
+          { type: 'h3', text: '1 week before' },
+          {
+            type: 'checklist',
+            items: [
+              'Order the cake (Costco needs at least a day’s notice; bakeries often want more)',
+              'Follow up with guests who haven’t replied',
+              'Plan the food and write a shopping list for the final headcount',
+              'Plan the schedule: arrival, activity, food, cake, gifts or games, goodbye',
+              'Ask a friend or family member to help on the day',
+            ],
+          },
+          { type: 'h3', text: 'The day before and the day of' },
+          {
+            type: 'checklist',
+            items: [
+              'Buy fresh food, ice and drinks',
+              'Fill the loot bags and set up decorations the night before',
+              'Charge your phone or camera; pack candles, a lighter and a cake knife',
+              'Put out a garbage bag and a recycling bag before guests arrive',
+              'Send a reminder with the address, parking and what to bring',
+            ],
+          },
+          { type: 'image', src: '/images/themes/balloons/celebration-5.jpeg', alt: 'A grandmother and family gathered round a boy as he blows out the candles on his birthday cake', caption: 'The same steps work for a first birthday or a 70th.' },
+        ],
+      },
+      {
+        heading: 'Guests and invitations',
+        id: 'invitations',
+        blocks: [
+          { type: 'p', text: '**How many to invite.** For young children, a popular rule of thumb is the child’s age plus one: five guests for a four-year-old. It keeps the party calm and the budget small. For a whole-class party, check whether the school asks you to invite everyone if invitations are handed out there.' },
+          { type: 'p', text: '**When to send invitations.** Three to four weeks ahead gives families time to plan, and an RSVP date about a week before the party lets you order the cake and buy food for the right number. You can [design a birthday invitation](/design-your-party-invitation) for free and send it by text or email.' },
+          { type: 'p', text: '**What to include.** The date, start and end time, address and parking, what to wear or bring (swimsuit, warm clothes for an outdoor winter party), whether parents should stay, gift wishes or a toonie party, and how to RSVP.' },
+          { type: 'note', text: `A free [birthday page](${CELEBRATIONS}) holds all of this in one link you can text or email to parents. Guests RSVP from their phone, tell you about allergies, and get an automatic reminder before the party.` },
+          { type: 'templates', slugs: ['sprinkles', 'balloons', 'fun-party', 'alegria'] },
+        ],
+      },
+      {
+        heading: 'A simple birthday budget',
+        id: 'budget',
+        blocks: [
+          { type: 'p', text: 'Start with a total, divide it by your guest count to get a per-guest amount, then split it roughly like this:' },
+          {
+            type: 'list',
+            items: [
+              '**Food, drinks and cake:** about 35 to 40 per cent',
+              '**Venue or activity:** about 25 to 30 per cent (close to nothing for a party at home or in a park)',
+              '**Decorations and tableware:** about 15 per cent',
+              '**Favours or loot bags:** about 10 per cent',
+              '**A buffer for the extras you forget:** about 10 per cent',
+            ],
+          },
+          { type: 'p', text: 'Remember that prices on the shelf are before tax. Depending on your province, GST, HST or provincial sales tax adds 5 to 15 per cent at the till, which matters on a big order.' },
+        ],
+      },
+      {
+        heading: 'Where to buy birthday party supplies in Canada',
+        id: 'supplies',
+        blocks: [
+          { type: 'p', text: 'Most hosts save the most by mixing stores: basics from the dollar store, themed pieces from a party store, the cake from a warehouse club and the candy from a bulk store. Prices and offers change often, so check current ones before you go.' },
+          { type: 'h3', text: 'Dollarama: the cheapest basics' },
+          { type: 'p', text: 'For plates, cups, napkins, plastic tablecloths, balloons, streamers, gift bags and small favours, Dollarama is hard to beat: most party supplies are priced between about $1.25 and $5, and a bag of latex balloons costs around $1.50. Shop a week or two ahead, since popular colours and themes sell out, and buy a few extra plates and cups.' },
+          { type: 'h3', text: 'Party City Canada: themes, balloons and Canadian Tire Money' },
+          { type: 'p', text: 'Party City closed its U.S. stores, but the Canadian stores weren’t part of that: Party City in Canada is owned by Canadian Tire and is still open, and many Canadian Tire stores carry Party City supplies too. It’s the place for licensed character themes, number balloons and larger decorations.' },
+          {
+            type: 'list',
+            items: [
+              '**Collect Canadian Tire Money:** show your Triangle Rewards card or app at checkout.',
+              '**Watch for Triangle bonus days**, when larger purchases earn a promo card or extra CT Money.',
+              '**Keep your receipt:** Party City Canada takes returns and exchanges within 90 days with the original receipt, handy for unopened packs you didn’t need.',
+            ],
+          },
+          { type: 'image', src: '/images/themes/balloons/celebration-4.jpeg', alt: 'Children cheering at a party table under a ceiling of colourful balloons and streamers', caption: 'Mix stores: basics from the dollar store, themed pieces from a party store.' },
+          { type: 'h3', text: 'Costco: a big cake for less' },
+          { type: 'p', text: 'A Costco sheet cake feeds a crowd for much less than most bakeries. In Canada, you order in person at the warehouse bakery on a paper form: app and phone ordering aren’t available here. Give at least 24 hours’ notice, more for a Saturday party, and confirm the price and pickup time at your warehouse. You need a Costco membership, or a member to pick it up for you.' },
+          { type: 'h3', text: 'Bulk Barn: candy for loot bags' },
+          { type: 'p', text: 'For loot bags and candy tables, buy exactly the amount you need from the bins. Bulk Barn’s reusable container program lets you bring your own clean jars or containers: the cashier weighs them empty so you only pay for what’s inside. Plastic and paper bags don’t count as reusable containers, and anything scooped into your container is final sale. If you forget your containers, they sell empty jars.' },
+          { type: 'h3', text: 'Michaels: decorations and DIY' },
+          { type: 'p', text: 'Michaels carries thousands of party supplies and balloons in dozens of themes, plus everything for DIY banners and centrepieces. Get coupons from the Michaels app or emails rather than in store, and read the limits: usually one coupon per item. Rewards members also get a birthday discount, which is worth using if your own birthday month lines up with the shopping.' },
+          { type: 'h3', text: 'Order online early' },
+          { type: 'p', text: 'Amazon.ca and Walmart.ca are useful for specific themed packs and personalised banners, but don’t leave online orders to the last week, especially in November and December, when deliveries slow down.' },
+          { type: 'note', text: '**The helium tip.** A global helium shortage has pushed helium prices up sharply since spring 2026, and some Canadian balloon shops paused helium balloons altogether. If helium balloons matter to you, order early and confirm a few days before. Otherwise, an air-filled balloon garland or arch is cheaper, can be made days ahead, and lasts far longer than helium latex balloons, which usually float for less than a day.' },
+          { type: 'h3', text: 'Five more ways to spend less' },
+          {
+            type: 'list',
+            items: [
+              '**Buy decorations you can reuse:** a fabric banner, a “Happy Birthday” sign and a set of tablecloths last for years of parties.',
+              '**Check Buy Nothing groups and Facebook Marketplace** for decorations, backdrops and costumes from parties that just happened.',
+              '**Book a community centre party room:** many municipal recreation centres rent rooms for much less than private venues; book early for winter weekends.',
+              '**Make one dish the star** (pizza, tacos, a build-your-own sundae bar) instead of a long menu.',
+              '**Skip the loot bags,** or make one small, useful favour: a book, a craft kit, or seeds to plant.',
+            ],
+          },
+        ],
+      },
+      {
+        heading: 'The Canadian toonie party',
+        id: 'toonie-party',
+        blocks: [
+          { type: 'p', text: 'A toonie party is a Canadian alternative to wrapped gifts: guests bring one or two $2 coins instead of a present. Often one toonie goes towards something the birthday child really wants, and the other to a charity the child chooses. Parents spend less, there’s less to wrap and less waste, and the child learns a little about saving and giving. In the U.S. it’s sometimes called a fiver party.' },
+          { type: 'p', text: 'Put it on the invitation in a friendly way, for example: “No gifts, please! It’s a toonie party: if you’d like, bring two toonies, one for Maya’s new bike and one for the local animal shelter.” Talk it over with your child beforehand, since younger kids can miss the fun of unwrapping.' },
+          { type: 'image', src: '/images/themes/balloons/celebration-3.jpeg', alt: 'Children in fun party glasses at a table with wrapped presents and balloons', caption: 'A toonie party swaps wrapped gifts for two $2 coins.' },
+        ],
+      },
+      {
+        heading: 'Food, allergies and the cake',
+        id: 'food',
+        blocks: [
+          { type: 'p', text: 'Many Canadian schools and daycares ask families to keep snacks nut-free, so plan for it from the start. Ask about allergies on the RSVP, read labels (bakery cakes and bulk candy can contain or be made near nuts), and label each dish at the party. Have one allergy-friendly treat ready so no child is left out when the cake comes out.' },
+          { type: 'p', text: 'Plan about two slices of pizza or one main portion per young child, a little more for teens, and set out water before the juice.' },
+          { type: 'image', src: '/images/themes/balloons/celebration-6.jpeg', alt: 'Children in party hats reaching for pizza at a birthday table', caption: 'One simple main dish keeps the party relaxed.' },
+          { type: 'try', text: 'Create a free birthday page with RSVPs and allergy questions', occasion: 'celebration' },
+        ],
+      },
+    ],
+    faqs: [
+      { q: 'How far ahead should I send birthday invitations?', a: 'Three to four weeks before the party, with an RSVP date about a week before it. That gives families time to plan and gives you an accurate headcount for the cake and food.' },
+      { q: 'How many children should I invite to a birthday party?', a: 'A popular rule of thumb for young children is the child’s age plus one, so five guests for a four-year-old. Older children often do well with a small group of close friends.' },
+      { q: 'What is a toonie party?', a: 'A Canadian birthday tradition where guests bring one or two $2 coins (toonies) instead of a wrapped gift. Often one goes towards something the birthday child wants and one to a charity the child picks.' },
+      { q: 'Where can I buy cheap birthday party supplies in Canada?', a: 'Dollarama for basics like plates, cups and balloons (most party supplies are about $1.25 to $5), Party City Canada for themes and number balloons (earning Canadian Tire Money), Bulk Barn for loot-bag candy, and Costco for an inexpensive sheet cake.' },
+      { q: 'How far ahead do I need to order a Costco birthday cake in Canada?', a: 'At least 24 hours ahead, in person at the warehouse bakery on a paper form; app and phone ordering aren’t available in Canada. For a weekend party, order a few days before and confirm the pickup time.' },
+      { q: 'Is Party City still open in Canada?', a: 'Yes. Party City’s U.S. stores closed, but the Canadian stores are owned by Canadian Tire and weren’t part of that closure. Many Canadian Tire stores also carry Party City supplies.' },
+    ],
+    related: ['invitations', 'event-templates', 'rsvp-meal-choices', 'event-reminder-emails', 'guest-photo-qr-code', 'live-photo-slideshow'],
+    cta: { title: 'Create your free birthday page', text: 'Pick a birthday theme, add the date, time and address, ask about allergies and collect RSVPs, all in one link to send to every guest.' },
+  },
   {
     slug: 'wedding-budget-calculator',
     path: '/wedding-budget-calculator',

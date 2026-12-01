@@ -1,5 +1,3 @@
-import { Mascot } from '@/app/ui/mascot';
-
 // Christmas on the homepage banners: December 1 to 26. The English homepage
 // is rendered per request; the French and Spanish ones are rebuilt hourly
 // (their `revalidate`), so the change shows within the hour.
@@ -16,11 +14,6 @@ const FLAKES: Array<[left: number, size: number, dur: number, delay: number, dri
   [87, 8, 13, -11, 20], [94, 7, 15, -3, -26], [48, 5, 12, -6, 12], [57, 6, 14, -10, -12],
 ];
 
-// Pop, MyGala's party popper, dancing with maracas and turning a little in 3D
-// (in a Santa hat, with snow, in December). One animated SVG (about 5 KB as
-// sent, compressed), decorative.
-const pose = (christmas: boolean) => (christmas ? 'pop-dance-christmas' : 'pop-dance');
-
 // The banner's snow in December (placed right after its wash).
 export default function HeroSnow() {
   if (!isChristmasSeason()) return null;
@@ -29,22 +22,6 @@ export default function HeroSnow() {
       {FLAKES.map(([left, size, dur, delay, drift], i) => (
         <i key={i} style={{ left: `${left}%`, width: size, height: size, animationDuration: `${dur}s`, animationDelay: `${delay}s`, ['--drift' as string]: `${drift}px` }} />
       ))}
-    </div>
-  );
-}
-
-// The greeting under Pop in December, in the homepage's language.
-const GREETING = { en: 'Happy Holidays!', fr: 'Joyeuses fêtes !', es: '¡Felices fiestas!' } as const;
-
-// Pop dancing just under "Free to start · No credit card · …", in the empty
-// space at the bottom of the banner (its margins take that space, so the
-// banner doesn't grow); in December, with a small greeting under its feet.
-export function HeroMascot({ lang = 'en' }: { lang?: keyof typeof GREETING }) {
-  const christmas = isChristmasSeason();
-  return (
-    <div className={`hero-pop${christmas ? ' has-greeting' : ''}`}>
-      <Mascot pose={pose(christmas)} size={112} eager className="hero-mascot" />
-      {christmas && <p className="hero-greeting">{GREETING[lang]}</p>}
     </div>
   );
 }

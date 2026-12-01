@@ -16,7 +16,7 @@ import { getEventType } from '@/app/lib/marketing/events';
 import SiteFooter from '@/app/ui/marketing/site-footer';
 import { FreeToolsStrip } from '@/app/ui/marketing/free-tools-strip';
 import HeroThemeWall from '@/app/ui/marketing/hero-theme-wall';
-import HeroSnow, { HeroMascot } from '@/app/ui/marketing/hero-mascot';
+import HeroSnow from '@/app/ui/marketing/hero-snow';
 import { HomeVideo } from '@/app/ui/marketing/home-video';
 import type { Video } from '@/app/lib/marketing/types';
 import { Rich } from '@/app/ui/marketing/rich';
@@ -100,7 +100,6 @@ export default async function Page() {
           </Link>
         </div>
         <p className="hero-note"><span>Free to start</span> · <span>No credit card</span> · <span>No design skills needed</span></p>
-        <HeroMascot />
 
       </div>
 
