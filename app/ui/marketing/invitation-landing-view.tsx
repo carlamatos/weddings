@@ -1,3 +1,4 @@
+import { themePageSrc } from '@/app/lib/theme-page-src';
 import Link from 'next/link';
 import { CalendarDaysIcon, CameraIcon, CheckIcon, ClockIcon, MapPinIcon, MusicalNoteIcon, PaperAirplaneIcon, SparklesIcon } from '@heroicons/react/24/outline';
 import { greatVibes } from '@/app/ui/fonts';
@@ -32,7 +33,7 @@ const FUN_ICONS: Record<FunIcon, typeof ClockIcon> = {
 };
 
 // In French and Spanish, the pictures with MyGala's words in that language.
-const themePagePicture = (slug: string, lang: LandingLang = 'en') => `/images/theme-pages/${lang === 'en' ? '' : `${lang}/`}${slug}.webp`;
+const themePagePicture = (slug: string, lang: LandingLang = 'en') => themePageSrc(`${lang === 'en' ? '' : `${lang}/`}${slug}.webp`);
 const themeName = (slug: string) => THEME_CARDS.find((t) => t.slug === slug)?.name ?? slug;
 const themeDesc = (slug: string) => THEME_CARDS.find((t) => t.slug === slug)?.desc ?? '';
 

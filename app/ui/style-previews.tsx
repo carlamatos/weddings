@@ -1,5 +1,6 @@
 'use client';
 
+import { themePageSrc } from '@/app/lib/theme-page-src';
 import { useEffect, useState } from 'react';
 import { defaultInvitation, googleFontsHref } from '../lib/invitation';
 import { InvitationCard } from './dashboard/invitation-card';
@@ -62,8 +63,8 @@ export function StylePreviews({ themeSlug, eventName, eventDate, nameAs, live = 
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               key={`${themeSlug}-${language}`}
-              src={`/images/theme-pages/${language === 'fr' || language === 'es' ? `${language}/` : ''}${themeSlug}.webp`}
-              onError={(e) => { const en = `/images/theme-pages/${themeSlug}.webp`; if (!e.currentTarget.src.endsWith(en)) e.currentTarget.src = en; }}
+              src={themePageSrc(`${language === 'fr' || language === 'es' ? `${language}/` : ''}${themeSlug}.webp`)}
+              onError={(e) => { const en = themePageSrc(`${themeSlug}.webp`); if (e.currentTarget.getAttribute('src') !== en) e.currentTarget.src = en; }}
               alt={`The ${card?.name ?? ''} theme, the whole page`} width={520} decoding="async"
             />
           </div>

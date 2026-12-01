@@ -1,5 +1,6 @@
 'use client';
 
+import { themePageSrc } from '@/app/lib/theme-page-src';
 import { useEffect, useRef, useState } from 'react';
 import { CheckIcon, XMarkIcon, ArrowTopRightOnSquareIcon } from '@heroicons/react/20/solid';
 import { CELEBRATION_THEMES, THEME_CARDS, inCategory, type ThemeCard } from '@/app/lib/marketing/theme-cards';
@@ -37,9 +38,9 @@ export const CATEGORY_LABELS: Record<EventCategory, string> = {
 const FILTERS = ['all', 'wedding', 'birthdays', 'business', 'community'] as const;
 type Filter = (typeof FILTERS)[number];
 
-export const themePagePicture = (slug: string) => `/images/theme-pages/${slug}.webp`;
+export const themePagePicture = (slug: string) => themePageSrc(`${slug}.webp`);
 // The same page in its phone layout, shown on phones.
-const themePhonePicture = (slug: string) => `/images/theme-pages/phone/${slug}.webp`;
+const themePhonePicture = (slug: string) => themePageSrc(`phone/${slug}.webp`);
 export const themeCard = (slug: string): ThemeCard | undefined => THEME_CARDS.find((t) => t.slug === slug);
 
 // Themes to show first in the gallery for an occasion (a landing page's, or

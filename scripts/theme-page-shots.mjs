@@ -16,11 +16,16 @@
 //
 // CHROMIUM_PATH picks another Chromium than Playwright's own.
 //
+// Each picture is then renamed with a fingerprint of its contents
+// (champagne.3f9a1c2b7e.webp) and app/lib/theme-page-versions.json updated
+// (scripts/theme-page-versions.mjs), so pages always show the newest one.
+//
 // Reduced motion shows every scroll-in section at once; the preview's top
 // bar is removed, and any blank strip it leaves at the top cut off.
 import { chromium } from 'playwright-core';
 import sharp from 'sharp';
 import { readFileSync } from 'node:fs';
+import { writeThemePageVersions } from './theme-page-versions.mjs';
 
 const args = process.argv.slice(2);
 const phone = args.includes('--phone');
@@ -66,3 +71,5 @@ for (const slug of slugs) {
   console.log(out);
 }
 await browser.close();
+// New pictures, new addresses: app/lib/theme-page-versions.json.
+console.log(`${writeThemePageVersions()} theme picture versions written`);
