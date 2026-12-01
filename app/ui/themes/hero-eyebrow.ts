@@ -12,6 +12,7 @@ export const HERO_EYEBROWS: Record<string, { en: string; fr: string; es: string 
   'baby-shower-neutral': { en: 'Baby on the way!', fr: 'Bébé arrive !', es: '¡Bebé en camino!' },
   'balloons': { en: "It's party time", fr: "C'est l'heure de la fête", es: 'Es hora de la fiesta' },
   'blessings': { en: 'You’re invited', fr: 'Vous êtes invités', es: 'Estás invitado' },
+  'champagne': { en: 'Together with their families', fr: 'Avec leurs familles', es: 'Junto a sus familias' },
   'christmas-party': { en: "You're invited", fr: 'Vous êtes invités', es: 'Estás invitado' },
   'community': { en: "You're part of it", fr: 'Vous en faites partie', es: 'Eres parte de esto' },
   'dia-de-los-muertos': { en: 'Celebrate with us', fr: 'Célébrez avec nous', es: 'Celebra con nosotros' },

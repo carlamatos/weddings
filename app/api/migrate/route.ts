@@ -98,6 +98,15 @@ export async function POST(request: Request) {
     WHERE NOT EXISTS (SELECT 1 FROM event_themes WHERE slug = 'forest')
   `;
 
+  // Champagne theme (Weddings category, key 'wedding').
+  await sql`
+    INSERT INTO event_themes (name, description, slug)
+    SELECT 'Champagne',
+           'Ivory, champagne gold and blush, set in Italiana, Mrs Saint Delafield and Josefin Sans. The couple''s names and the date set in gold beside a letterpress RSVP card, the date set between gold rules, fine gold frames and a drift of gold dust. Then where and when with the map in an arch, the gallery in fine gold frames, and the rest. For classic, elegant weddings.',
+           'champagne'
+    WHERE NOT EXISTS (SELECT 1 FROM event_themes WHERE slug = 'champagne')
+  `;
+
   // Sprinkles theme (Celebrations category, key 'birthdays').
   await sql`
     INSERT INTO event_themes (name, description, slug)

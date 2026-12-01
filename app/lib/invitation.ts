@@ -175,6 +175,7 @@ const THEME_PRESETS: Record<string, Preset> = {
   'western': { bg: '#F4EADB', textColor: '#2B1B12', accentColor: '#A4452B', headingFont: 'libre-baskerville', bodyFont: 'libre-baskerville' },
   'wild-flores': { bg: '#EEE3DD', textColor: '#3E3A2C', accentColor: '#BE7922', headingFont: 'playfair', bodyFont: 'lato' },
   'forest': { bg: '#FEFEFE', textColor: '#2F3532', accentColor: '#5E7165', headingFont: 'playfair', bodyFont: 'lato' },
+  'champagne': { bg: '#FBF7F0', textColor: '#2B2A30', accentColor: '#8A6A35', headingFont: 'cormorant', bodyFont: 'josefin' },
   'terracotta-harvest': { bg: '#F7F1E6', textColor: '#3D2B1F', accentColor: '#BC5A38', headingFont: 'playfair', bodyFont: 'lato' },
   'midnight-botanical': { bg: '#0F1F1A', textColor: '#E9E2CC', accentColor: '#C9A75D', headingFont: 'cormorant', bodyFont: 'cormorant' },
   'quiet-coastal': { bg: '#FFFFFF', textColor: '#3E4A45', accentColor: '#7D8F84', headingFont: 'cormorant', bodyFont: 'josefin' },
@@ -217,6 +218,7 @@ const THEME_DECOR: Record<string, { divider: string; frame: string }> = {
   'nature': { divider: '', frame: '' }, // the watercolour greenery paper is decoration enough
   'wild-flores': { divider: 'flourish-13', frame: '' }, // Light swirls
   'forest': { divider: 'flourish-22', frame: '' }, // Simple flourish
+  'champagne': { divider: 'wedding-line', frame: 'wedding-double-rule' }, // fine gold lines, like its banner frame
   'western': { divider: 'flourish-12', frame: 'wedding-classic' }, // Lens bar and the classic double rule
   'terracotta-harvest': { divider: 'flourish-16', frame: 'wedding-classic' }, // Fleur rule
   'midnight-botanical': { divider: 'wedding-line', frame: 'wedding-double-rule' }, // fine gold lines, no loops

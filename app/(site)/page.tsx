@@ -312,6 +312,13 @@ export default async function Page() {
                     <p className="theme-desc">Linen and sage green with marigold and lilac, pressed wildflowers and pastel blooms that change shape — whimsical and joyful for meadow and garden weddings.</p>
                   </div>
                 </a>
+                <a href="/themes/champagne" target="_blank" rel="noopener noreferrer" className="theme-card reveal" style={{ textDecoration: 'none' }}>
+                  <ThemePagePicture slug="champagne" />
+                  <div className="theme-info">
+                    <p className="theme-name">Champagne</p>
+                    <p className="theme-desc">Ivory, champagne gold and blush. Your names and the date set in gold beside a letterpress RSVP card, fine gold frames and a drift of gold dust — timeless and elegant for classic weddings.</p>
+                  </div>
+                </a>
                 <a href="/themes/forest" target="_blank" rel="noopener noreferrer" className="theme-card reveal delay-2" style={{ textDecoration: 'none' }}>
                   <ThemePagePicture slug="forest" />
                   <div className="theme-info">

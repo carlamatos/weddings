@@ -828,6 +828,7 @@ const PALETTES: Record<string, string[]> = {
   'nature': ['#2D4130', '#9C4A3F', '#BFA55B', '#C8857A', '#2A231E'],
   'wild-flores': ['#BE7922', '#3E3A2C', '#CE9BC8', '#7D8B5A', '#FFFFFF'],
   'forest': ['#5E7165', '#2F3532', '#96B28F', '#AAB27D', '#FFFFFF'],
+  'champagne': ['#B8955A', '#2B2A30', '#C48A80', '#DCC495', '#FFFFFF'],
   'western': ['#A4452B', '#2B1B12', '#C9A26B', '#E2B36B', '#F4EADB'],
   'terracotta-harvest': ['#BC5A38', '#CC9A3E', '#7A6451', '#3D2B1F', '#A9C4DE'],
   'midnight-botanical': ['#C9A75D', '#F5EEDC', '#8C7440', '#B25A4A', '#D9B96E'],
