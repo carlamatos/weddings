@@ -816,7 +816,7 @@ const OCCASION_BY_THEME: Record<string, OrnamentOccasion> = {
   'merry': 'christmas', 'gnomes': 'christmas', 'white-christmas': 'christmas', 'christmas-party': 'christmas',
   'halloween-party': 'halloween', 'dia-de-los-muertos': 'halloween',
   'new-years-eve': 'birthday', 'fireworks': 'birthday',
-  'fun-party': 'birthday', 'balloons': 'birthday', 'alegria': 'birthday', 'antique-cars': 'birthday',
+  'fun-party': 'birthday', 'balloons': 'birthday', 'sprinkles': 'birthday', 'alegria': 'birthday', 'antique-cars': 'birthday',
   'baby-shower-girl': 'birthday', 'baby-shower-neutral': 'birthday', 'baby-shower-boy': 'birthday',
 };
 export const ornamentOccasion = (themeSlug?: string | null): OrnamentOccasion => (themeSlug && OCCASION_BY_THEME[themeSlug]) || 'wedding';
@@ -836,6 +836,7 @@ const PALETTES: Record<string, string[]> = {
   'alegria': ['#C77FA1', '#4A3550', '#D9A544', '#E8A8B4', '#8A6B78'],
   'fun-party': ['#FF3EA5', '#E8FF3D', '#00D9E9', '#F4F1FF', '#EDE2FF'],
   'balloons': ['#E63946', '#FFC93C', '#3E8FE0', '#9B6BDE', '#1E3A5F'],
+  'sprinkles': ['#FF5A6E', '#FFC83D', '#52CFA8', '#4DB2F2', '#2B2350'],
   'baby-shower-girl': ['#C9708A', '#B8578E', '#5B4A54', '#7F7A73', '#F7DEE5'],
   'baby-shower-neutral': ['#8A7FB5', '#7A6858', '#2E7BB8', '#4A5060', '#EDE6DC'],
   'baby-shower-boy': ['#B07A45', '#2A6FA6', '#244A63', '#F5C1AB', '#FFFFFF'],

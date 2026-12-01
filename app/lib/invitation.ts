@@ -182,6 +182,7 @@ const THEME_PRESETS: Record<string, Preset> = {
   'alegria': { bg: '#FFF8F3', textColor: '#4A3550', accentColor: '#C77FA1', headingFont: 'parisienne', bodyFont: 'playfair' },
   'fun-party': { bg: '#1A0B2E', textColor: '#F4F1FF', accentColor: '#FF3EA5', headingFont: 'fredoka', bodyFont: 'poppins' },
   'balloons': { bg: '#FFFDF6', textColor: '#1E3A5F', accentColor: '#E63946', headingFont: 'fredoka', bodyFont: 'poppins' },
+  'sprinkles': { bg: '#FFF8EC', textColor: '#2B2350', accentColor: '#FF5A6E', headingFont: 'fredoka', bodyFont: 'poppins' },
   'baby-shower-girl': { bg: '#F5D7DF', textColor: '#5B4A54', accentColor: '#C9708A', headingFont: 'dancing-script', bodyFont: 'poppins' },
   'baby-shower-neutral': { bg: '#E3E5E8', textColor: '#4A5060', accentColor: '#8A7FB5', headingFont: 'dancing-script', bodyFont: 'poppins' },
   'baby-shower-boy': { bg: '#D9EEFB', textColor: '#244A63', accentColor: '#B07A45', headingFont: 'dancing-script', bodyFont: 'poppins' },
@@ -231,6 +232,7 @@ const THEME_DECOR: Record<string, { divider: string; frame: string }> = {
   'alegria': { divider: 'birthday-stars', frame: '' },
   'fun-party': { divider: 'birthday-confetti', frame: '' },
   'balloons': { divider: 'birthday-balloons', frame: '' }, // the balloon picture instead
+  'sprinkles': { divider: 'birthday-confetti', frame: '' },
   'baby-shower-girl': { divider: 'birthday-polka', frame: 'birthday-balloons' },
   'baby-shower-neutral': { divider: 'birthday-cake', frame: 'birthday-polka' },
   'baby-shower-boy': { divider: 'birthday-stars', frame: 'birthday-sparkle' },

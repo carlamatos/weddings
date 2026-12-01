@@ -32,6 +32,7 @@ import Simple, { HeroPreview as SimplePreview, SimpleDefaultHero } from './Simpl
 import Blessings, { HeroPreview as BlessingsPreview, BlessingsDefaultHero } from './Blessings';
 import NewYearsEve, { HeroPreview as NewYearsEvePreview } from './NewYearsEve';
 import Fireworks, { HeroPreview as FireworksPreview } from './Fireworks';
+import Sprinkles, { HeroPreview as SprinklesPreview, SprinklesDefaultHero } from './Sprinkles';
 
 // ─────────────────────────────────────────────────────────
 // Theme registry — to add a new theme:
@@ -69,6 +70,7 @@ export const themeRegistry: Record<string, ThemeEntry> = {
   'alegria':            { Page: Alegria,           Preview: AlegriaPreview, category: 'birthdays',   label: 'Alegría' },
   'fun-party':          { Page: FunParty,          Preview: FunPartyPreview, category: 'birthdays',  label: 'Fun Party' },
   'nexus':              { Page: Nexus,             Preview: NexusPreview,  category: 'business',    label: 'Nexus' },
+  'sprinkles':          { Page: Sprinkles,         Preview: SprinklesPreview, category: 'birthdays', label: 'Sprinkles', FallbackHero: SprinklesDefaultHero },
   'balloons':           { Page: Balloons,          Preview: BalloonsPreview, category: 'birthdays', label: 'Balloons' },
   'dinner-gala':        { Page: DinnerGala,        Preview: DinnerGalaPreview, category: 'business', label: 'Dinner Gala' },
   'simple':             { Page: Simple,            Preview: SimplePreview, category: 'community', label: 'Simple', FallbackHero: SimpleDefaultHero },

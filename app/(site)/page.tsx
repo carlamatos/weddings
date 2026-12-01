@@ -155,6 +155,13 @@ export default async function Page() {
             <div className="theme-category" id="theme-birthdays" data-category="birthdays">
               <h3 className="theme-category-title reveal">Celebrations</h3>
               <div className="theme-grid">
+                <a href="/themes/sprinkles" target="_blank" rel="noopener noreferrer" className="theme-card reveal" style={{ textDecoration: 'none' }}>
+                  <ThemePagePicture slug="sprinkles" />
+                  <div className="theme-info">
+                    <p className="theme-name">Sprinkles</p>
+                    <p className="theme-desc">Strawberry, sunshine, mint and sky on cream with sprinkles, confetti and balloons. Guests RSVP right in the banner — fun for birthdays at every age, from 1 to 100.</p>
+                  </div>
+                </a>
                 <a href="/themes/alegria" target="_blank" rel="noopener noreferrer" className="theme-card reveal" style={{ textDecoration: 'none' }}>
                   <ThemePagePicture slug="alegria" />
                   <div className="theme-info">
