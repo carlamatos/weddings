@@ -1,3 +1,4 @@
+import { themePageSrc } from '@/app/lib/theme-page-src';
 import Link from 'next/link';
 import type { Metadata } from 'next';
 import { auth } from '@/auth';
@@ -23,7 +24,7 @@ export function tryInvitationMetadata(page: TryInvitationPage): Metadata {
   return marketingMetadata(page.seo, page.path);
 }
 
-const picture = (slug: string) => `/images/theme-pages/${slug}.webp`;
+const picture = (slug: string) => themePageSrc(`${slug}.webp`);
 
 export async function TryInvitationLanding({ page, theme }: { page: TryInvitationPage; theme?: string }) {
   const initialTheme = theme && themeRegistry[theme] && THEME_CARDS.some((c) => c.slug === theme) ? theme : page.defaultTheme;

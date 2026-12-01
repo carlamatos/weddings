@@ -33,6 +33,7 @@ import Blessings, { HeroPreview as BlessingsPreview, BlessingsDefaultHero } from
 import NewYearsEve, { HeroPreview as NewYearsEvePreview } from './NewYearsEve';
 import Fireworks, { HeroPreview as FireworksPreview } from './Fireworks';
 import Sprinkles, { HeroPreview as SprinklesPreview, SprinklesDefaultHero } from './Sprinkles';
+import Champagne, { HeroPreview as ChampagnePreview } from './Champagne';
 
 // ─────────────────────────────────────────────────────────
 // Theme registry — to add a new theme:
@@ -65,6 +66,7 @@ export const themeRegistry: Record<string, ThemeEntry> = {
   'nature':             { Page: Nature,            Preview: NaturePreview, category: 'wedding',     label: 'Nature' },
   'wild-flores':        { Page: WildFlores,        Preview: WildFloresPreview, category: 'wedding', label: 'Wild Flowers' },
   'forest':           { Page: Forest,            Preview: ForestPreview, category: 'wedding',     label: 'Forest' },
+  'champagne':        { Page: Champagne,         Preview: ChampagnePreview, category: 'wedding',  label: 'Champagne' },
   'western':          { Page: Western,           Preview: WesternPreview, category: 'wedding',    label: 'Western' },
   'summit':             { Page: Summit,            Preview: SummitPreview, category: 'business',    label: 'Summit' },
   'alegria':            { Page: Alegria,           Preview: AlegriaPreview, category: 'birthdays',   label: 'Alegría' },

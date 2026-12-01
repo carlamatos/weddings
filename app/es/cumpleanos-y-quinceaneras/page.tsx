@@ -1,3 +1,4 @@
+import { themePageSrc } from '@/app/lib/theme-page-src';
 import Link from 'next/link';
 import type { Metadata } from 'next';
 import { ES_PAGES, ES_QUINCE, esMetadata } from '@/app/lib/marketing/es';
@@ -38,7 +39,7 @@ export default function BirthdaysAndQuinceaneras() {
           <div className="es-phone" aria-hidden="true">
             <div className="es-phone-screen">
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src="/images/theme-pages/es/phone/alegria.webp" alt="" />
+              <img src={themePageSrc('es/phone/alegria.webp')} alt="" />
             </div>
             <p className="es-phone-tag"><b>Alegría</b>Un tema para quinceañeras</p>
           </div>
@@ -93,7 +94,7 @@ export default function BirthdaysAndQuinceaneras() {
             <div className="es-phone reveal delay-1" aria-hidden="true">
               <div className="es-phone-screen">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src="/images/theme-pages/es/phone/fun-party.webp" alt="" style={{ animationDelay: '-6s' }} />
+                <img src={themePageSrc('es/phone/fun-party.webp')} alt="" style={{ animationDelay: '-6s' }} />
               </div>
               <p className="es-phone-tag"><b>Fun Party</b>Para unos XV que destacan</p>
             </div>
