@@ -5,7 +5,7 @@ import { usePathname } from 'next/navigation';
 import { SwatchIcon, ChevronRightIcon, XMarkIcon } from '@heroicons/react/24/outline';
 import { updateTheme } from '@/app/lib/actions';
 import { EventTheme } from '@/app/lib/definitions';
-import { ThemePicker } from '@/app/ui/theme-picker';
+import { ThemePicker, themeCard } from '@/app/ui/theme-picker';
 
 import { useDashText } from '@/app/ui/dashboard/dash-text';
 import { rich } from '@/app/ui/dashboard/rich';
@@ -96,12 +96,16 @@ export default function ThemeSwitcher({ pageId, currentThemeId, themes, label, q
   const { show: nudging, dismiss } = useThemesNudge(nudge);
   const openPicker = () => { setOpen(true); if (nudging) dismiss(); };
 
+  // Any theme in the gallery, including one this database's theme list
+  // doesn't have yet: the server adds it on the way (updateTheme).
   const choose = async (slug: string) => {
-    const theme = themes.find((t) => t.slug === slug);
     setOpen(false);
-    if (!theme || theme.theme_id === selected?.theme_id) return;
-    setSelected(theme);
-    await updateTheme(pageId, theme.theme_id);
+    if (slug === selected?.slug) return;
+    const before = selected;
+    const card = themeCard(slug);
+    setSelected(themes.find((t) => t.slug === slug) ?? { theme_id: '', slug, name: card?.name ?? slug, description: card?.desc ?? '' });
+    const { ok } = await updateTheme(pageId, slug);
+    if (!ok) setSelected(before);
   };
 
   if (!themes.length) return null;
