@@ -405,6 +405,10 @@ const css = `
   .sp .chip-icon.sky { background: var(--sp-sky); }
   .sp .chip .hero-date, .sp .chip .hero-loc { margin: 0; font: inherit; color: inherit; }
   .sp .hero-actions { animation-delay: 0.5s !important; display: flex; gap: 14px; flex-wrap: wrap; margin-top: 36px; }
+  /* the wrapper round the RSVP (or gift exchange) button: a flex box, so the
+     button fills it and matches the others' height */
+  .sp .hero-actions > span { display: inline-flex; }
+  .sp .hero-actions > span > * { flex: 1 1 auto; }
   .sp .hero-actions .only-phone { display: none; }
 
   /* the RSVP card: a ticket with a party hat on it */
@@ -428,7 +432,7 @@ const css = `
     .sp .hero-party { text-align: center; }
     .sp .hero-row, .sp .hero-actions { justify-content: center; }
     .sp .hero-facts { align-items: center; flex: 0 1 auto; }
-    .sp .hero-actions .only-phone { display: inline-block; }
+    .sp .hero-actions .only-phone { display: inline-flex; }
     .sp .hero-rsvp { max-width: 600px; width: 100%; margin: 0 auto; }
     .sp .hero .sp-balloon.a { top: auto; bottom: 30px; }
   }
