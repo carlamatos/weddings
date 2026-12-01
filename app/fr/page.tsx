@@ -5,7 +5,7 @@ import { FR_HOME, frMetadata } from '@/app/lib/marketing/fr';
 import { NEW_YEARS_SPOTLIGHT_FR } from '@/app/lib/marketing/occasion-spotlight';
 import { faqPageJsonLd, organizationJsonLd, webPageJsonLd } from '@/app/lib/marketing/seo';
 import HeroThemeWall from '@/app/ui/marketing/hero-theme-wall';
-import HeroSnow, { HeroMascot } from '@/app/ui/marketing/hero-mascot';
+import HeroSnow from '@/app/ui/marketing/hero-snow';
 import { JsonLd } from '@/app/ui/marketing/json-ld';
 import { OccasionSpotlight } from '@/app/ui/marketing/occasion-spotlight';
 import FrenchShell from '@/app/ui/marketing/fr/french-shell';
@@ -15,7 +15,7 @@ import { FrFaq, FrFinalCta, FrPricing, FrThemeCards, registerHref } from '@/app/
 // (/es). No video yet: the how-it-works video is in English and Spanish.
 const PATH = '/fr';
 
-// Rebuilt hourly: the banner's Christmas look (hero-mascot.tsx) follows the date.
+// Rebuilt hourly: the banner's December snow (hero-snow.tsx) follows the date.
 export const revalidate = 3600;
 
 export function generateMetadata(): Metadata {
@@ -57,7 +57,6 @@ export default function FrenchHome() {
           </Link>
         </div>
         <p className="hero-note"><span>Gratuit pour commencer</span> · <span>Sans carte de crédit</span> · <span>Aucune compétence en design</span></p>
-        <HeroMascot lang="fr" />
       </div>
 
       {/* Le réveillon du Nouvel An (/fr/reveillon-du-nouvel-an), as on the English home page. */}
