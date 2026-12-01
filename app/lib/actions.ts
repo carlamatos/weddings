@@ -269,21 +269,7 @@ function ensureOptionalEventDate(): Promise<unknown> {
     let prepaid = false;
     let newPageId: number | string | undefined;
     try {
-      // Resolve theme slug → theme_id
-      let themeRow = await sql`SELECT theme_id FROM event_themes WHERE slug = ${theme_slug} LIMIT 1`;
-      // A theme the app has but this database doesn't yet (an environment
-      // that hasn't run /api/migrate since the theme was added): add its row.
-      const card = THEME_CARDS.find((t) => t.slug === theme_slug);
-      if (!themeRow.rows[0] && card) {
-        themeRow = await sql`
-          INSERT INTO event_themes (name, description, slug)
-          SELECT ${card.name}, ${card.desc}, ${card.slug}
-          WHERE NOT EXISTS (SELECT 1 FROM event_themes WHERE slug = ${card.slug})
-          RETURNING theme_id
-        `;
-        if (!themeRow.rows[0]) themeRow = await sql`SELECT theme_id FROM event_themes WHERE slug = ${theme_slug} LIMIT 1`;
-      }
-      const theme_id = themeRow.rows[0]?.theme_id ?? null;
+      const theme_id = await themeIdForSlug(theme_slug);
       if (theme_id === null) {
         return { errors: { theme_slug: ['Please choose a theme.'] }, message: 'Please choose a theme for your page.' };
       }
@@ -2161,16 +2147,41 @@ export async function updateContactInfo(pageId: number, email: string, phone: st
   }
 }
 
-export async function updateTheme(pageId: number, themeId: string) {
+// A theme's id in the event_themes table, by its slug. A theme the app has
+// but this database doesn't yet (an environment that hasn't run /api/migrate
+// since the theme was added) gets its row now, from its theme card, so a new
+// theme works everywhere as soon as it's deployed. Null for an unknown slug.
+async function themeIdForSlug(slug: string): Promise<string | null> {
+  let themeRow = await sql`SELECT theme_id FROM event_themes WHERE slug = ${slug} LIMIT 1`;
+  const card = THEME_CARDS.find((t) => t.slug === slug);
+  if (!themeRow.rows[0] && card) {
+    themeRow = await sql`
+      INSERT INTO event_themes (name, description, slug)
+      SELECT ${card.name}, ${card.desc}, ${card.slug}
+      WHERE NOT EXISTS (SELECT 1 FROM event_themes WHERE slug = ${card.slug})
+      RETURNING theme_id
+    `;
+    if (!themeRow.rows[0]) themeRow = await sql`SELECT theme_id FROM event_themes WHERE slug = ${slug} LIMIT 1`;
+  }
+  return themeRow.rows[0]?.theme_id ?? null;
+}
+
+// Switch a page to another theme (the editor's theme gallery), by the
+// theme's slug: a theme new to this database is added on the way.
+export async function updateTheme(pageId: number, themeSlug: string): Promise<{ ok: boolean }> {
   const session = await auth();
   const userId = session?.user?.id;
   const pid = parsePageId(pageId);
-  if (!userId || pid === null) return;
+  if (!userId || pid === null || typeof themeSlug !== 'string') return { ok: false };
   try {
+    const themeId = await themeIdForSlug(themeSlug);
+    if (themeId === null) return { ok: false };
     await sql`UPDATE user_page SET theme_id = ${themeId} WHERE id = ${pid} AND user_id = ${userId}`;
     revalidatePath('/', 'layout');
+    return { ok: true };
   } catch (error) {
     console.error('Failed to update theme:', error);
+    return { ok: false };
   }
 }
 
