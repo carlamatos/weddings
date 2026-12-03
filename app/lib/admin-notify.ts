@@ -2,6 +2,7 @@ import { sql } from '@vercel/postgres';
 import { GOAL_ADMIN_LABELS, PURPOSE_ADMIN_LABELS, isPagePurpose } from './event-goals';
 import { sendMailBatch, wrap, button, escHtml } from './mail';
 import { siteUrl } from './site-url';
+import { STOPPED_LABELS } from './plus-interest';
 
 // Emails for the super admins (SUPER_ADMIN_EMAILS). Server-only (no 'use
 // server'). Not one per new page (most are never used): instead
@@ -163,4 +164,25 @@ function row(label: string, value: string | null | undefined): string {
       <td style="padding: 9px 0; border-bottom: 1px solid #EDE8E3; font-weight: 600; width: 110px; vertical-align: top;">${label}</td>
       <td style="padding: 9px 0; border-bottom: 1px solid #EDE8E3;">${value}</td>
     </tr>` : '';
+}
+
+// What a host answered to "What stopped you today?" after leaving the Live
+// Party checkout without paying. Never throws.
+
+export async function notifyAdminsCheckoutStopped(answer: { host: string; page: string; reason: string; note: string | null }): Promise<void> {
+  const admins = superAdminEmails();
+  if (!admins.length) return;
+  try {
+    const label = STOPPED_LABELS[answer.reason] ?? answer.reason;
+    const html = wrap(`
+      <p style="margin: 0 0 12px;">A host left the Live Party checkout without paying and said what stopped them.</p>
+      <p style="margin: 0 0 6px;"><strong>${escHtml(label)}</strong></p>
+      ${answer.note ? `<p style="margin: 0 0 12px; font-style: italic;">&ldquo;${escHtml(answer.note)}&rdquo;</p>` : ''}
+      <p style="margin: 12px 0 0; color: #6B6B6B; font-size: 14px;">${escHtml(answer.host)} · ${escHtml(answer.page)}</p>
+      <p style="margin: 20px 0 0;">${button(`${siteUrl()}/admin/activity`, 'Open Activity')}</p>
+    `);
+    await sendMailBatch(admins.map((to) => ({ to, subject: `Live Party checkout: “${label}”`, html })));
+  } catch (error) {
+    console.error('Failed to email why the checkout stopped:', error);
+  }
 }

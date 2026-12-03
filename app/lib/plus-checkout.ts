@@ -53,7 +53,9 @@ export async function createPlusCheckout({
       },
     ],
     success_url: `${origin}/api/stripe/confirm?session_id={CHECKOUT_SESSION_ID}`,
-    cancel_url: `${origin}${cancelPath}`,
+    // ?checkout=stopped: back without paying, so the dashboard asks what
+    // stopped them (app/ui/dashboard/checkout-stopped.tsx).
+    cancel_url: `${origin}${cancelPath}?checkout=stopped`,
     metadata: {
       userId,
       pageId: String(pageId),

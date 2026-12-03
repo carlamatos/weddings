@@ -4,7 +4,7 @@ import { sql } from '@vercel/postgres';
 import type { Metadata } from 'next';
 import { getSuperAdmin, isSuperAdmin } from '@/app/lib/admin';
 import { ensureVisitColumns } from '@/app/lib/dashboard-visits';
-import { ensurePlusInterestTable } from '@/app/lib/plus-interest';
+import { STOPPED_LABELS, ensurePlusInterestTable } from '@/app/lib/plus-interest';
 import { ensurePageViewsTable } from '@/app/lib/page-views';
 import { PLUS_FEATURES } from '@/app/lib/plus-features';
 import { fetchCronRuns, type CronRunRow } from '@/app/lib/cron-log';
@@ -51,7 +51,7 @@ type HostRow = {
   page_created: Date | null; guests: number; replies: number; follow_up: string | null;
   not_opened: string | null; guests_active: string | null; // when those emails went out (ISO)
   santa: number; santa_drawn: boolean; goal: string | null; purpose: string | null;
-  plus_box: number; plus_checkout: number; plus_last: Date | null; plus_sections: string | null; plus_paid: boolean;
+  plus_box: number; plus_checkout: number; plus_stopped: string | null; plus_last: Date | null; plus_sections: string | null; plus_paid: boolean;
   event_date: string | null; // YYYY-MM-DD, the page's event date
   // Guest views of the page (app/lib/page-views.ts): all time, and the last 7 days.
   views: number; visitors: number; visitors_7d: number;
@@ -147,6 +147,7 @@ export default async function AdminActivityPage({ searchParams }: { searchParams
                (SELECT setting_value FROM user_page_settings s WHERE s.user_page_id = p.id AND s.setting_name = 'page_purpose') AS purpose,
                (SELECT count(*)::int FROM plus_interest i WHERE i.user_id = u.id AND i.kind = 'box') AS plus_box,
                (SELECT count(*)::int FROM plus_interest i WHERE i.user_id = u.id AND i.kind = 'checkout') AS plus_checkout,
+               (SELECT string_agg(i.reason || COALESCE(chr(31) || i.note, ''), chr(30) ORDER BY i.created_at DESC) FROM plus_interest i WHERE i.user_id = u.id AND i.kind = 'stopped') AS plus_stopped,
                (SELECT max(i.created_at) FROM plus_interest i WHERE i.user_id = u.id) AS plus_last,
                (SELECT string_agg(DISTINCT i.section, ',') FROM plus_interest i WHERE i.user_id = u.id) AS plus_sections,
                COALESCE(p.plan_type = 'paid' OR p.plan_expires_at IS NOT NULL, false) AS plus_paid,
@@ -375,12 +376,17 @@ export default async function AdminActivityPage({ searchParams }: { searchParams
                 </td>
                 {/* Live Party box opens and checkouts started, on any of their pages (app/lib/plus-interest.ts). */}
                 <td style={td}>
-                  {u.plus_box || u.plus_checkout ? (
+                  {u.plus_box || u.plus_checkout || u.plus_stopped ? (
                     <>
                       <div style={{ whiteSpace: 'nowrap' }}>
                         {u.plus_box ? `Opened the box ${u.plus_box}×` : ''}{u.plus_box && u.plus_checkout ? ' · ' : ''}{u.plus_checkout ? `Checkout ${u.plus_checkout}×` : ''}
                       </div>
                       {u.plus_sections && <div style={{ color: c.muted, fontSize: 11 }}>{u.plus_sections.split(',').map(plusName).join(', ')}</div>}
+                      {/* Their answers to "What stopped you today?", newest first. */}
+                      {u.plus_stopped?.split('\x1e').map((a, i) => {
+                        const [r, note] = a.split('\x1f');
+                        return <div key={i} style={{ fontSize: 12, marginTop: 4 }}>Stopped: <strong>{STOPPED_LABELS[r] ?? r}</strong>{note ? <> — &ldquo;{note}&rdquo;</> : null}</div>;
+                      })}
                       <div style={{ color: c.muted, fontSize: 11, whiteSpace: 'nowrap' }}>{when(u.plus_last)}</div>
                     </>
                   ) : !u.plus_paid && '—'}
@@ -440,7 +446,7 @@ export default async function AdminActivityPage({ searchParams }: { searchParams
       <h2 style={{ fontSize: 16, margin: '0 0 6px' }}>Live Party upgrades</h2>
       <p style={{ margin: '0 0 12px', fontSize: 13, color: c.soft, lineHeight: 1.6 }}>
         Of the event pages made in the last 12 months, how many were ever upgraded to Live Party (paid now, or paid for a past term).
-        Who opened the Live Party box or started a checkout is in the Hosts table&apos;s Live Party column.
+        Who opened the Live Party box or started a checkout, and what stopped them, is in the Hosts table&apos;s Live Party column.
         <strong> {overall.up} of {overall.made} ({overall.pct}%)</strong>.
       </p>
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: 16, marginBottom: 28 }}>
