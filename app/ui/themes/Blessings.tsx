@@ -196,6 +196,9 @@ const css = `
   .bls .hero-plain { position: absolute; inset: 0; z-index: 0; display: block; background: radial-gradient(ellipse 90% 70% at 50% 0%, ${SKY} 0%, var(--bls-ivory) 70%); }
   .bls .hero-frame { position: absolute; inset: clamp(14px, 3vw, 32px); display: block; border: 1px solid var(--bls-line); outline: 1px solid rgba(176,141,87,0.35); outline-offset: -7px; }
   .bls .hero-dove-wrap { position: absolute; left: 50%; top: clamp(40px, 9vh, 90px); transform: translateX(-50%); display: block; width: clamp(120px, 14vw, 170px); }
+  /* The dove sits above the text, which is centred: room is kept for it at the
+     top, so a long event name pushes the text down instead of into the dove. */
+  .bls .hero:has(.hero-dove-wrap) { padding-top: calc(clamp(40px, 9vh, 90px) + clamp(120px, 14vw, 170px) * 2 / 3 + 26px); }
   .bls .hero-dove { display: block; width: 100%; height: auto; filter: drop-shadow(0 6px 14px rgba(46,44,58,0.10)); }
   .bls .hero-veil { position: absolute; inset: 0; z-index: 0; pointer-events: none; background: rgba(38,35,31,0.42); }
   .bls .hero-content { position: relative; z-index: 2; max-width: 820px; }
