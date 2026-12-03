@@ -1636,3 +1636,34 @@ a.dash-user-menu-item { box-sizing: border-box; text-decoration: none; }
 .dash-plus-link { color: #B6584A; font-weight: 600; text-decoration: none; white-space: nowrap; }
 .dash-plus-link:hover { text-decoration: underline; }
 .dash-plus-more { margin: -8px 0 18px; font-size: 14px; }
+
+/* "What stopped you today?" after leaving the Live Party checkout (app/ui/dashboard/checkout-stopped.tsx). */
+.checkout-stopped {
+  position: relative; background: #FFF7F4; border: 1px solid #F0D5CD; border-radius: 12px;
+  padding: 18px 44px 18px 20px; margin-bottom: 20px; color: #3A2A26;
+}
+.checkout-stopped-close {
+  position: absolute; top: 8px; right: 10px; width: 30px; height: 30px; border: none; background: none;
+  font-size: 22px; line-height: 1; color: #8A6F68; cursor: pointer; border-radius: 50%;
+}
+.checkout-stopped-close:hover { background: #F6E4DE; }
+.checkout-stopped-title { margin: 0 0 4px; font-size: 17px; font-weight: 700; }
+.checkout-stopped-intro { margin: 0 0 14px; font-size: 14px; color: #6B5751; }
+.checkout-stopped-options { display: flex; flex-wrap: wrap; gap: 8px; }
+.checkout-stopped-options button {
+  padding: 9px 16px; border-radius: 999px; border: 1px solid #E2C2B8; background: #fff;
+  color: #3A2A26; font-size: 14px; cursor: pointer; transition: background 0.15s, border-color 0.15s;
+}
+.checkout-stopped-options button:hover { border-color: #B6584A; }
+.checkout-stopped-options button[aria-pressed='true'] { background: #B6584A; border-color: #B6584A; color: #fff; }
+.checkout-stopped-note { display: flex; gap: 8px; margin-top: 12px; align-items: flex-end; flex-wrap: wrap; }
+.checkout-stopped-note textarea {
+  flex: 1 1 260px; min-height: 44px; padding: 10px 12px; border: 1px solid #E2C2B8; border-radius: 10px;
+  font: inherit; font-size: 14px; resize: vertical; background: #fff;
+}
+.checkout-stopped-note button {
+  padding: 10px 20px; border: none; border-radius: 999px; background: #B6584A; color: #fff;
+  font-size: 14px; font-weight: 600; cursor: pointer;
+}
+.checkout-stopped-thanks { margin: 0; font-size: 15px; line-height: 1.6; }
+.checkout-stopped-thanks a { color: #B6584A; text-decoration: underline; }

@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { Suspense } from 'react';
 import { notFound, redirect } from 'next/navigation';
 import { after } from 'next/server';
 import { auth } from '@/auth';
@@ -16,6 +17,7 @@ import PublishButton from '@/app/ui/dashboard/publish-button';
 import { greatVibes } from '@/app/ui/fonts';
 import { siteHref } from '@/app/lib/app-url';
 import { PendingPlanBanner } from '@/app/ui/dashboard/pending-plan';
+import CheckoutStopped from '@/app/ui/dashboard/checkout-stopped';
 import { DashTextProvider } from '@/app/ui/dashboard/dash-text';
 
 import { getDashText } from '@/app/lib/dash-text/server';
@@ -131,6 +133,7 @@ export default async function DashboardShell({
             </div>
           )}
           {page && <PendingPlanBanner pageId={Number(page.id)} />}
+          {page && !isPagePaidAndLive(page) && <Suspense fallback={null}><CheckoutStopped pageId={Number(page.id)} /></Suspense>}
           {children}
         </div>
       </div>
