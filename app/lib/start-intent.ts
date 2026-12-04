@@ -1,3 +1,5 @@
+import { HEADING_MAX } from './page-limits';
+
 // How a visitor from a landing page wants to start: with an invitation (the
 // Christmas and party pages) or a website (weddings), often with a theme
 // already chosen. The landing page links to /register?start=invitation&theme=merry;
@@ -20,7 +22,7 @@ const KEY = 'mygala:start';
 const MAX_AGE_MS = 14 * 24 * 60 * 60 * 1000;
 const SLUG_RE = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 const DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
-export const START_NAME_MAX = 200; // the create-event form's limit
+export const START_NAME_MAX = HEADING_MAX; // the create-event form's limit
 
 // From /register's query string; null when it says nothing usable.
 export function parseStartParams(start?: string | null, theme?: string | null, occasion?: string | null, details?: StartDetails): StartIntent | null {

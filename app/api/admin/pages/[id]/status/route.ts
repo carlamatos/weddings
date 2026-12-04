@@ -2,6 +2,7 @@ import { NextResponse } from 'next/server';
 import { sql } from '@vercel/postgres';
 import { getSuperAdmin } from '@/app/lib/admin';
 import { isPageStatus } from '@/app/lib/page-status';
+import { clearScamFlag } from '@/app/lib/scam-screen';
 
 // Set a page's status: active, inactive (deactivated — the owner can turn it
 // back on) or suspended (only an admin can lift it). Inactive and suspended
@@ -23,6 +24,9 @@ export async function PATCH(req: Request, ctx: { params: Promise<{ id: string }>
   try {
     const result = await sql`UPDATE user_page SET status = ${body.status}, status_changed_at = NOW() WHERE id = ${pageId} RETURNING id`;
     if (!result.rows[0]) return NextResponse.json({ error: 'Page not found.' }, { status: 404 });
+    // Lifting a suspension lets the wording that was flagged as a scam
+    // through (app/lib/scam-screen.ts); new wording is still screened.
+    if (body.status !== 'suspended') await clearScamFlag(pageId);
     return NextResponse.json({ ok: true, status: body.status });
   } catch (err) {
     console.error('Page status update failed:', err);

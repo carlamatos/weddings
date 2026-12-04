@@ -21,6 +21,7 @@ import NewsletterConsent from '@/app/ui/newsletter-consent';
 import { isConsentLang } from '@/app/lib/newsletter-consent';
 import { fill } from '@/app/lib/dash-text/fill';
 import { rich } from '@/app/ui/dashboard/rich';
+import { HEADING_MAX } from '@/app/lib/page-limits';
 // Create an event page in two short steps. First "What are you planning?"
 // (required, one tap: app/lib/event-goals.ts), which sets the starting theme
 // unless the host already chose one that suits, the sections the page starts
@@ -356,7 +357,7 @@ export default function Form({ prepaid = false, accountEmail = '', start: startF
           <div className="auth-input-wrap">
             <input className="auth-input" id="eventName" type="text" name="eventName"
               value={eventName} onChange={(e) => setEventName(e.target.value)}
-              placeholder={`e.g. ${chosenTheme?.sample.heading ?? (forInvitation ? d.subscribeForm.theSmithsChristmasParty : d.subscribeForm.sofiaJamesWedding)}`} maxLength={200} autoFocus required />
+              placeholder={`e.g. ${chosenTheme?.sample.heading ?? (forInvitation ? d.subscribeForm.theSmithsChristmasParty : d.subscribeForm.sofiaJamesWedding)}`} maxLength={HEADING_MAX} autoFocus required />
           </div>
           {state.errors?.event_name && <p className="auth-field-error">{state.errors.event_name[0]}</p>}
         </div>
