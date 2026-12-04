@@ -41,6 +41,8 @@ import { createPlusCheckout } from './plus-checkout';
 import { safeHttpUrl } from './safe-url';
 import { isSectionBgKey, parseSectionBackground, sectionBgSettingName, type SectionBackground } from './section-background';
 import { isReservedSlug } from './reserved-slugs';
+import { HEADING_MAX, SLUG_MAX, clampSlug } from './page-limits';
+import { screenPage } from './scam-screen';
 import { encryptPagePassword, PAGE_PASSWORD_MAX, PAGE_PASSWORD_MIN } from './page-password';
 import { INVITATION_NOTE_MAX, INVITATION_SETTING, normalizeInvitation, type InvitationDesign } from './invitation';
 import { AuthError } from 'next-auth';
@@ -77,7 +79,7 @@ const EMAIL_VERIFICATION_TTL_MS = 48 * 60 * 60 * 1000;
     // address already picked) and, optionally, the date; the time, place,
     // welcome message and contact details are added afterwards from the page
     // editor (see setup-progress.ts).
-    event_name: z.string().trim().min(1, { message: 'Please give your event a name.' }).max(200),
+    event_name: z.string().trim().min(1, { message: 'Please give your event a name.' }).max(HEADING_MAX, { message: `Please keep the name to ${HEADING_MAX} characters or fewer.` }),
     description: z.string().max(5000),
     event_date: z.string().regex(/^\d{4}-\d{2}-\d{2}$/, { message: 'Please choose a valid date.' }).optional(),
     event_time: z.string().regex(/^\d{2}:\d{2}$/, { message: 'Invalid time.' }).optional(),
@@ -86,7 +88,7 @@ const EMAIL_VERIFICATION_TTL_MS = 48 * 60 * 60 * 1000;
     event_type: z.enum(['wedding', 'birthdays', 'business', 'community'], { error: 'Please select an event type.' }),
     theme_slug: z.string({ error: 'Please choose a theme.' }).min(1, { message: 'Please choose a theme.' }),
     location: z.enum(['address', 'virtual']),
-    slug: z.string({ error: 'Please specify a slug (page URL).' }),
+    slug: z.string({ error: 'Please specify a slug (page URL).' }).max(SLUG_MAX, { message: `Please keep the page address to ${SLUG_MAX} characters or fewer.` }),
     email: z.string()
       .email({ message: 'Invalid email address. Please enter a valid email.'}),
     phone: z.string().optional().refine((v) => isValidOptionalPhone(v), { message: PHONE_INVALID_MESSAGE }),
@@ -138,7 +140,7 @@ export type UserPageState = {
 async function freeSlug(slug: string): Promise<string> {
   try {
     for (let i = 0; i < 6; i++) {
-      const candidate = i === 0 ? slug : `${slug.slice(0, 180)}-${randomInt(1000, 100000)}`;
+      const candidate = i === 0 ? slug : `${clampSlug(slug, SLUG_MAX - 6)}-${randomInt(1000, 100000)}`;
       if (!isReservedSlug(candidate) && (await fetchUserPage(candidate)) === undefined) return candidate;
     }
   } catch {
@@ -193,7 +195,7 @@ function ensureOptionalEventDate(): Promise<unknown> {
     // host didn't pick themselves (slugAuto: the form's first suggestion)
     // gets a number added instead of an error when it's reserved or taken.
     if (typeof formSlug === 'string' && formSlug.trim() !== '' && formData.get('slugAuto') === '1') {
-      formSlug = await freeSlug(formSlug);
+      formSlug = await freeSlug(clampSlug(formSlug));
     }
     // Page addresses are lowercase letters, numbers and hyphens only.
     if (typeof formSlug === 'string' && formSlug.trim() !== '' && !/^[a-z0-9-]+$/.test(formSlug)) {
@@ -306,6 +308,8 @@ function ensureOptionalEventDate(): Promise<unknown> {
       // results until the owner ticks "Show this page in search results"
       // (older pages without the setting stay listed, see isHiddenFromSearch).
       newPageId = inserted.rows[0]?.id;
+      // A page that reads like a scam is suspended at once (app/lib/scam-screen.ts).
+      if (newPageId) await screenPage(newPageId, 'create');
       if (newPageId) {
         await sql`
           INSERT INTO user_page_settings (user_page_id, setting_name, setting_value)
@@ -446,7 +450,9 @@ export async function updateHeading(pageId: number, heading: string) {
   const pid = parsePageId(pageId);
   if (!userId || pid === null) return;
   try {
-    await sql`UPDATE user_page SET heading = ${heading} WHERE id = ${pid} AND user_id = ${userId}`;
+    const clean = String(heading ?? '').slice(0, HEADING_MAX);
+    const res = await sql`UPDATE user_page SET heading = ${clean} WHERE id = ${pid} AND user_id = ${userId}`;
+    if (res.rowCount) await screenPage(pid, 'heading');
     revalidatePath('/', 'layout');
   } catch (error) {
     console.error('Failed to update heading:', error);
@@ -459,7 +465,8 @@ export async function updateDescription(pageId: number, description: string) {
   const pid = parsePageId(pageId);
   if (!userId || pid === null) return;
   try {
-    await sql`UPDATE user_page SET description = ${description} WHERE id = ${pid} AND user_id = ${userId}`;
+    const res = await sql`UPDATE user_page SET description = ${description} WHERE id = ${pid} AND user_id = ${userId}`;
+    if (res.rowCount) await screenPage(pid, 'description');
     revalidatePath('/', 'layout');
   } catch (error) {
     console.error('Failed to update description:', error);
@@ -542,6 +549,7 @@ export async function updateHeroButton(
         ON CONFLICT (user_page_id, setting_name) DO UPDATE SET setting_value = ${value}, updated_at = NOW()
       `;
     }
+    if (label) await screenPage(pid, 'banner');
     revalidatePath('/', 'layout');
     return true;
   } catch (error) {
@@ -645,6 +653,7 @@ export async function saveCustomSection(
         DO UPDATE SET title = EXCLUDED.title, blocks = EXCLUDED.blocks, updated_at = NOW()
       `;
     }
+    await screenPage(owned.value, 'custom');
     revalidatePath('/', 'layout');
     return { ok: true, value: { position, title, blocks } };
   } catch (error) {
@@ -1037,6 +1046,7 @@ export async function saveInvitationDesign(pageId: number, design: unknown): Pro
       VALUES (${owned.value}, ${INVITATION_SETTING}, ${value})
       ON CONFLICT (user_page_id, setting_name) DO UPDATE SET setting_value = ${value}, updated_at = NOW()
     `;
+    await screenPage(owned.value, 'invitation');
     return { ok: true, value: clean };
   } catch (error) {
     console.error('Failed to save invitation:', error);
@@ -1048,6 +1058,8 @@ export async function saveInvitationDesign(pageId: number, design: unknown): Pro
 // The sending itself is in app/lib/invitation-send.ts (shared with the
 // hourly cron that sends scheduled ones).
 
+const SUSPENDED_PAGE = 'This page has been suspended by MyGala. Please contact us to have it reviewed.';
+
 // The signed-in owner's page (invitations are free on every plan) with its
 // saved invitation, ready to send.
 async function invitationContext(pageId: number): Promise<PlusResult<InvitationContext>> {
@@ -1058,6 +1070,7 @@ async function invitationContext(pageId: number): Promise<PlusResult<InvitationC
   if (!session?.user?.verifiedEmail) return { ok: false, error: VERIFY_EMAIL_FIRST };
   const page = await fetchOwnedPage(userId, pid);
   if (!page) return { ok: false, error: 'Page not found.' };
+  if (page.status === 'suspended') return { ok: false, error: SUSPENDED_PAGE };
   const ctx = await loadInvitationContext(page, { name: session.user.name, email: session.user.email });
   return ctx ? { ok: true, value: ctx } : { ok: false, error: 'Page not found.' };
 }
@@ -1083,6 +1096,8 @@ export async function sendInvitations(
     const ctx = await invitationContext(pageId);
     if (!ctx.ok) return ctx;
     const pid = Number(ctx.value.page.id);
+    // Wording that reads like a scam suspends the page instead of emailing anyone.
+    if (await screenPage(pid, 'send')) return { ok: false, error: SUSPENDED_PAGE };
 
     if (sendAt) {
       const when = new Date(sendAt);
@@ -1254,6 +1269,7 @@ export async function saveInvitationNote(pageId: number, guestId: string, raw: s
       WHERE id = ${guestId}::uuid AND user_page_id = ${owned.value}
     `;
     if (!res.rowCount) return { ok: false, error: 'Guest not found.' };
+    if (note) await screenPage(owned.value, 'note');
     revalidatePath('/dashboard', 'layout');
     return { ok: true, value: note };
   } catch (error) {
@@ -1620,6 +1636,7 @@ export async function updateSectionText(pageId: number, key: string, raw: string
           AND user_page_id IN (SELECT id FROM user_page WHERE id = ${pid} AND user_id = ${userId})
       `;
     }
+    if (value) await screenPage(pid, 'section');
     revalidatePath('/', 'layout');
     return value;
   } catch (error) {
@@ -2120,7 +2137,8 @@ export async function updateHeroEyebrow(pageId: number, eyebrow: string) {
   const pid = parsePageId(pageId);
   if (!userId || pid === null) return;
   try {
-    await sql`UPDATE user_page SET hero_eyebrow = ${eyebrow} WHERE id = ${pid} AND user_id = ${userId}`;
+    const res = await sql`UPDATE user_page SET hero_eyebrow = ${eyebrow} WHERE id = ${pid} AND user_id = ${userId}`;
+    if (res.rowCount) await screenPage(pid, 'banner');
     revalidatePath('/', 'layout');
   } catch (error) {
     console.error('Failed to update hero eyebrow:', error);

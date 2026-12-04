@@ -6,6 +6,7 @@
 
 import { findOrnament, ornamentOccasion } from './invitation-ornaments';
 import { isEnvelopeLiner, isEnvelopeSeal, type EnvelopeLiner, type EnvelopeSeal, type InvitationEnvelope } from './invitation-envelope';
+import { HEADING_MAX } from './page-limits';
 
 export const INVITATION_SETTING = 'invitation_design';
 
@@ -141,7 +142,7 @@ const THEME_PAPER: Partial<Record<string, string>> = { nature: '/images/invitati
 export const THEME_PICTURE: Partial<Record<string, InvitationPicture>> = { balloons: 'balloons', gnomes: 'gnome' };
 export const isInvitationPicture = (v: unknown): v is InvitationPicture => typeof v === 'string' && v in INVITATION_PICTURES;
 
-export const INVITATION_TEXT_MAX = { eyebrow: 80, message: 600, closing: 160, initials: 5, eventName: 120, eventDate: 80, eventTime: 80, eventVenue: 120, eventAddress: 200 } as const;
+export const INVITATION_TEXT_MAX = { eyebrow: 80, message: 600, closing: 160, initials: 5, eventName: HEADING_MAX, eventDate: 80, eventTime: 80, eventVenue: 120, eventAddress: 200 } as const;
 
 // The host's personal note for one guest (Guests → Invite).
 export const INVITATION_NOTE_MAX = 500;

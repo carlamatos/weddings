@@ -1,4 +1,10 @@
 import { escHtml } from './mail';
+import { plainLinks } from './plain-links';
+
+// Text the host wrote (or that comes from their page), escaped and with any
+// web address in it made unclickable (app/lib/plain-links.ts). Not for the
+// email's own links and image addresses, which go through escHtml.
+const hostText = (text: string) => escHtml(plainLinks(text));
 import { googleFontsHref, INVITATION_FONTS, invitationOverlay, readableAccent, type InvitationDesign, type InvitationDetails, type InvitationFont } from './invitation';
 import { companyMailingLine } from './company';
 import { findOrnament } from './invitation-ornaments';
@@ -108,9 +114,9 @@ function eventsBlock(events: InvitationDetails['events'], heading: string, font:
   if (!events?.length) return '';
   const rows = events.map((e) => `
       <tr><td style="padding: 8px 0; border-top: 1px solid ${rgba(accent, 0.35)}; text-align: center;">
-        <p style="margin: 0; font-family: ${font}; font-size: 16px; font-weight: 600; color: ${color};">${escHtml(e.name)}</p>
-        ${e.when ? `<p style="margin: 2px 0 0; font-family: ${font}; font-size: 14px; color: ${color};">${escHtml(e.when)}</p>` : ''}
-        ${e.venue ? `<p style="margin: 2px 0 0; font-family: ${font}; font-size: 13px; color: ${color}; opacity: 0.85;">${escHtml(e.venue)}</p>` : ''}
+        <p style="margin: 0; font-family: ${font}; font-size: 16px; font-weight: 600; color: ${color};">${hostText(e.name)}</p>
+        ${e.when ? `<p style="margin: 2px 0 0; font-family: ${font}; font-size: 14px; color: ${color};">${hostText(e.when)}</p>` : ''}
+        ${e.venue ? `<p style="margin: 2px 0 0; font-family: ${font}; font-size: 13px; color: ${color}; opacity: 0.85;">${hostText(e.venue)}</p>` : ''}
       </td></tr>`).join('');
   return `
     <table role="presentation" cellpadding="0" cellspacing="0" align="center" style="margin: 22px auto 0; max-width: 400px; width: 100%;">
@@ -171,7 +177,7 @@ export function invitationEmail({
   const p = (content: string, style = '') =>
     `<p style="margin: 0 0 14px; font-family: ${body}; color: ${text}; ${style}">${content}</p>`;
 
-  const place = [details.venue && `<strong style="font-weight: 600;">${escHtml(details.venue)}</strong>`, details.address && escHtml(details.address)]
+  const place = [details.venue && `<strong style="font-weight: 600;">${hostText(details.venue)}</strong>`, details.address && hostText(details.address)]
     .filter(Boolean)
     .join('<br />');
 
@@ -187,36 +193,36 @@ export function invitationEmail({
     <table role="presentation" cellpadding="0" cellspacing="0" align="center" style="margin: 24px auto 0; max-width: 440px; width: 100%;">
       <tr><td style="padding: 16px 20px; border: 1px solid ${rgba(accent, 0.55)}; border-left: 3px solid ${accent}; border-radius: 6px; text-align: left;">
         <p style="margin: 0 0 6px; font-family: ${body}; font-size: 11px; font-weight: 600; letter-spacing: 2px; text-transform: uppercase; color: ${accent};">${t.personalNote}</p>
-        <p style="margin: 0; font-family: ${body}; font-size: 15px; line-height: 1.65; color: ${text};">${escHtml(note.trim()).replace(/\n/g, '<br />')}</p>
+        <p style="margin: 0; font-family: ${body}; font-size: 15px; line-height: 1.65; color: ${text};">${hostText(note.trim()).replace(/\n/g, '<br />')}</p>
       </td></tr>
     </table>` : '';
 
   // Their own design: the greeting, the image (linked to the page), the note
   // and the buttons.
   const ownCard = own ? `
-    ${guestName !== undefined ? p(escHtml(t.greeting(guestName)), 'font-size: 16px; margin-bottom: 22px;') : ''}
-    <a href="${escHtml(pageUrl)}" style="display: block; text-decoration: none;"><img src="${escHtml(absolute(bg.imageUrl, siteBase))}" width="488" alt="${escHtml(details.name)}" style="display: block; width: 100%; max-width: 488px; height: auto; margin: 0 auto; border: 0; border-radius: 4px;" /></a>
+    ${guestName !== undefined ? p(hostText(t.greeting(guestName)), 'font-size: 16px; margin-bottom: 22px;') : ''}
+    <a href="${escHtml(pageUrl)}" style="display: block; text-decoration: none;"><img src="${escHtml(absolute(bg.imageUrl, siteBase))}" width="488" alt="${hostText(details.name)}" style="display: block; width: 100%; max-width: 488px; height: auto; margin: 0 auto; border: 0; border-radius: 4px;" /></a>
     ${eventsBlock(details.events, t.yourEvents, body, text, accent)}
     ${noteBox}
     ${buttons}
   ` : '';
 
   const card = own ? ownCard : `
-    ${guestName !== undefined ? p(escHtml(t.greeting(guestName)), 'font-size: 16px; margin-bottom: 22px;') : ''}
-    ${design.eyebrow ? p(escHtml(design.eyebrow), 'font-size: 13px; letter-spacing: 3px; text-transform: uppercase;') : ''}
-    <h1 style="margin: 0 0 16px; font-family: ${heading}; font-weight: 400; font-size: 44px; line-height: 1.1; color: ${accentText};">${escHtml(details.name)}</h1>
+    ${guestName !== undefined ? p(hostText(t.greeting(guestName)), 'font-size: 16px; margin-bottom: 22px;') : ''}
+    ${design.eyebrow ? p(hostText(design.eyebrow), 'font-size: 13px; letter-spacing: 3px; text-transform: uppercase;') : ''}
+    <h1 style="margin: 0 0 16px; font-family: ${heading}; font-weight: 400; font-size: 44px; line-height: 1.1; color: ${accentText};">${hostText(details.name)}</h1>
     ${divider
       ? `<img src="${escHtml(`${siteBase}/api/invitation-ornament?kind=divider&id=${divider.id}&color=${design.dividerColor.slice(1)}`)}" width="240" height="40" alt="" style="display: block; width: 240px; max-width: 100%; height: auto; margin: 0 auto 20px; border: 0;" />`
       : `<table role="presentation" cellpadding="0" cellspacing="0" align="center" style="margin: 0 auto 20px;"><tr><td style="width: 70px; height: 2px; background: ${accent}; font-size: 0; line-height: 0;">&nbsp;</td></tr></table>`}
-    ${details.date ? p(escHtml(details.date), 'font-size: 18px; font-weight: 600; margin-bottom: 6px;') : ''}
-    ${details.time ? p(escHtml(details.time), 'font-size: 16px;') : ''}
+    ${details.date ? p(hostText(details.date), 'font-size: 18px; font-weight: 600; margin-bottom: 6px;') : ''}
+    ${details.time ? p(hostText(details.time), 'font-size: 16px;') : ''}
     ${place ? p(place, 'font-size: 15px; line-height: 1.55; margin-top: 8px;') : ''}
     ${details.password ? p(`${escHtml(details.passwordLabel ?? 'Page password')}: <strong style="font-weight: 700; letter-spacing: 1px;">${escHtml(details.password)}</strong>`, 'font-size: 15px; margin-top: 8px;') : ''}
     ${eventsBlock(details.events, t.yourEvents, body, text, accentText)}
     ${noteBox}
-    ${design.message ? p(escHtml(design.message).replace(/\n/g, '<br />'), 'font-size: 15px; line-height: 1.7; margin: 22px auto 0; max-width: 420px;') : ''}
+    ${design.message ? p(hostText(design.message).replace(/\n/g, '<br />'), 'font-size: 15px; line-height: 1.7; margin: 22px auto 0; max-width: 420px;') : ''}
     ${buttons}
-    ${design.closing ? `<p style="margin: 26px 0 0; font-family: ${heading}; font-size: 26px; line-height: 1.3; color: ${accentText};">${escHtml(design.closing)}</p>` : ''}
+    ${design.closing ? `<p style="margin: 26px 0 0; font-family: ${heading}; font-size: 26px; line-height: 1.3; color: ${accentText};">${hostText(design.closing)}</p>` : ''}
   `;
 
   // The sealed envelope: the greeting, who it's from, the envelope (linked)
@@ -229,11 +235,11 @@ export function invitationEmail({
     ? `${siteBase}/api/invitation-envelope?c=${envelope.color.slice(1)}&s=${envelope.sealColor.slice(1)}&e=${envelope.seal}`
     : '';
   const envCard = envelope ? `
-    ${guestName !== undefined ? `<p style="margin: 0 0 6px; font-family: ${body}; font-size: 16px; color: ${ink};">${escHtml(t.greeting(guestName))}</p>` : ''}
-    <p style="margin: 0 0 22px; font-family: ${body}; font-size: 15px; color: ${ink};">${escHtml(e.emailLead(hostName))}</p>
+    ${guestName !== undefined ? `<p style="margin: 0 0 6px; font-family: ${body}; font-size: 16px; color: ${ink};">${hostText(t.greeting(guestName))}</p>` : ''}
+    <p style="margin: 0 0 22px; font-family: ${body}; font-size: 15px; color: ${ink};">${hostText(e.emailLead(hostName))}</p>
     <a href="${escHtml(openUrl)}" style="display: block; text-decoration: none;"><img src="${escHtml(envelopeImg)}" width="440" alt="${escHtml(e.openYourInvitation)}" style="display: block; width: 100%; max-width: 440px; height: auto; margin: 0 auto; border: 0;" /></a>
-    <p style="margin: 18px 0 4px; font-family: ${heading}; font-weight: 400; font-size: 30px; line-height: 1.2; color: ${ink};">${escHtml(details.name)}</p>
-    ${details.date ? `<p style="margin: 0; font-family: ${body}; font-size: 14px; letter-spacing: 1px; color: ${ink};">${escHtml(details.date)}</p>` : ''}
+    <p style="margin: 18px 0 4px; font-family: ${heading}; font-weight: 400; font-size: 30px; line-height: 1.2; color: ${ink};">${hostText(details.name)}</p>
+    ${details.date ? `<p style="margin: 0; font-family: ${body}; font-size: 14px; letter-spacing: 1px; color: ${ink};">${hostText(details.date)}</p>` : ''}
     ${eventsBlock(details.events, t.yourEvents, body, ink, ink)}
     <table role="presentation" cellpadding="0" cellspacing="0" align="center" style="margin: 24px auto 0;">
       <tr><td style="border-radius: 999px; background: ${accent};">
@@ -253,11 +259,11 @@ export function invitationEmail({
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="color-scheme" content="light only" />
-  <title>${escHtml(details.name)}</title>
+  <title>${hostText(details.name)}</title>
   <link rel="stylesheet" href="${googleFontsHref([design.headingFont, design.bodyFont])}" />
 </head>
 <body style="margin: 0; padding: 0; background: #F2EFEC;">
-  <div style="display: none; max-height: 0; overflow: hidden; opacity: 0;">${escHtml(preheader)}</div>
+  <div style="display: none; max-height: 0; overflow: hidden; opacity: 0;">${hostText(preheader)}</div>
   <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background: #F2EFEC;">
     <tr><td align="center" style="padding: 28px 12px;">
       <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width: 560px; border-radius: 6px; overflow: hidden;">
@@ -272,7 +278,7 @@ export function invitationEmail({
         </tr>
       </table>
       <p style="max-width: 520px; margin: 20px auto 0; font-family: system-ui, -apple-system, 'Segoe UI', sans-serif; font-size: 12px; line-height: 1.6; color: #8A8086; text-align: center;">
-        ${escHtml(t.footer(hostName))}
+        ${hostText(t.footer(hostName))}
         ${unsubscribeLink ? `<br /><a href="${escHtml(unsubscribeLink)}" style="color: #8A8086;">${t.unsubscribe}</a>` : ''}
         <br />${escHtml(companyMailingLine())}
       </p>
@@ -331,21 +337,21 @@ export function saveTheDateEmail({
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="color-scheme" content="light only" />
-  <title>${escHtml(t.saveTheDate)}: ${escHtml(details.name)}</title>
+  <title>${escHtml(t.saveTheDate)}: ${hostText(details.name)}</title>
   <link rel="stylesheet" href="${googleFontsHref([design.headingFont, design.bodyFont])}" />
 </head>
 <body style="margin: 0; padding: 0; background: #F2EFEC;">
-  <div style="display: none; max-height: 0; overflow: hidden; opacity: 0;">${escHtml([t.saveTheDate, details.name, details.date].filter(Boolean).join(' · '))}</div>
+  <div style="display: none; max-height: 0; overflow: hidden; opacity: 0;">${hostText([t.saveTheDate, details.name, details.date].filter(Boolean).join(' · '))}</div>
   <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background: #F2EFEC;">
     <tr><td align="center" style="padding: 28px 12px;">
       <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width: 560px; border-radius: 6px; overflow: hidden;">
         <tr><td bgcolor="${paper}" align="center" style="background-color: ${paper}; padding: 52px 32px 48px; text-align: center;">
-          ${guestName ? p(escHtml(t.greeting(guestName)), 'font-size: 16px; margin-bottom: 26px;') : ''}
+          ${guestName ? p(hostText(t.greeting(guestName)), 'font-size: 16px; margin-bottom: 26px;') : ''}
           ${p(escHtml(t.saveTheDate), `font-size: 13px; letter-spacing: 4px; text-transform: uppercase; color: ${accentText};`)}
-          <h1 style="margin: 0 0 18px; font-family: ${heading}; font-weight: 400; font-size: 42px; line-height: 1.12; color: ${accentText};">${escHtml(details.name)}</h1>
+          <h1 style="margin: 0 0 18px; font-family: ${heading}; font-weight: 400; font-size: 42px; line-height: 1.12; color: ${accentText};">${hostText(details.name)}</h1>
           <table role="presentation" cellpadding="0" cellspacing="0" align="center" style="margin: 0 auto 20px;"><tr><td style="width: 70px; height: 2px; background: ${accent}; font-size: 0; line-height: 0;">&nbsp;</td></tr></table>
-          ${details.date ? p(escHtml(details.date), 'font-size: 22px; font-weight: 600; margin-bottom: 8px;') : ''}
-          ${place ? p(escHtml(place), 'font-size: 15px; line-height: 1.55;') : ''}
+          ${details.date ? p(hostText(details.date), 'font-size: 22px; font-weight: 600; margin-bottom: 8px;') : ''}
+          ${place ? p(hostText(place), 'font-size: 15px; line-height: 1.55;') : ''}
           ${eventsBlock(details.events, t.yourEvents, body, text, accentText)}
           ${p(escHtml(t.invitationToFollow), `font-family: ${heading}; font-size: 24px; margin: 26px 0 0; color: ${accentText};`)}
           <table role="presentation" cellpadding="0" cellspacing="0" align="center" style="margin: 26px auto 0;">
@@ -358,7 +364,7 @@ export function saveTheDateEmail({
         </td></tr>
       </table>
       <p style="max-width: 520px; margin: 20px auto 0; font-family: system-ui, -apple-system, 'Segoe UI', sans-serif; font-size: 12px; line-height: 1.6; color: #8A8086; text-align: center;">
-        ${escHtml(t.footer(hostName))}
+        ${hostText(t.footer(hostName))}
         ${unsubscribeLink ? `<br /><a href="${escHtml(unsubscribeLink)}" style="color: #8A8086;">${t.unsubscribe}</a>` : ''}
         <br />${escHtml(companyMailingLine())}
       </p>

@@ -19,6 +19,7 @@ import { useOpenEditor } from './open-editor';
 
 import { useDashText } from '@/app/ui/dashboard/dash-text';
 import { fill } from '@/app/lib/dash-text/fill';
+import { HEADING_MAX } from '@/app/lib/page-limits';
 function CameraIcon() {
   return (
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
@@ -348,6 +349,7 @@ export function EditableHeroName({
           draft={draft}
           setDraft={setDraft}
           multiline
+          maxLength={HEADING_MAX}
           color={draftColor}
           setColor={setDraftColor}
           previewLarge

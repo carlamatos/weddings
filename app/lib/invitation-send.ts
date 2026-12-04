@@ -12,6 +12,7 @@ import { oneClickUnsubscribeUrl, unsubscribeUrl } from './unsubscribe-token';
 import { siteUrl } from './site-url';
 import { SUB_EVENTS_SETTING, eventsForGuest, localeOf, parseInvitedEvents, parseSubEvents, subEventWhen, type SubEvent } from './sub-events';
 import { isPageOffline } from './page-status';
+import { screenPage } from './scam-screen';
 
 // Emailing invitations and save-the-dates to the guest list, now (the Send
 // button, app/lib/actions.ts) or at a time the host chose (scheduled_sends,
@@ -163,6 +164,7 @@ export async function sendDueScheduled(): Promise<{ id: number; sent?: number; e
     try {
       const ctx = await loadInvitationContext(Number(row.user_page_id));
       if (!ctx || isPageOffline(ctx.page.status)) throw new Error('The page is not published.');
+      if (await screenPage(Number(row.user_page_id), 'send')) throw new Error('The page was suspended: its wording looks like a scam.');
       const ids = row.guest_ids.split(',').filter(Boolean);
       const { sent } = await deliver(ctx, ids, isSendKind(row.kind) ? row.kind : 'invitation');
       await sql`UPDATE scheduled_sends SET status = 'sent', sent_count = ${sent} WHERE id = ${row.id}`;
