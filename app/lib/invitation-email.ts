@@ -35,6 +35,7 @@ const COPY: Record<Lang, {
   viewPage: string;
   footer: (host: string) => string;
   unsubscribe: string;
+  report: string;
   yourEvents: string;
   saveTheDate: string;
   saveTheDateSubject: (title: string) => string;
@@ -49,6 +50,7 @@ const COPY: Record<Lang, {
     viewPage: 'View the event page',
     footer: (host) => `${host} sent you this invitation with MyGala. Reply to this email to reach them.`,
     unsubscribe: 'Don’t want emails about this event? Unsubscribe',
+    report: 'Not expecting this, or does it look like a scam? Report it',
     yourEvents: 'You’re invited to',
     saveTheDate: 'Save the date',
     saveTheDateSubject: (title) => `Save the date: ${title}`,
@@ -63,6 +65,7 @@ const COPY: Record<Lang, {
     viewPage: 'Voir la page de l’événement',
     footer: (host) => `${host} vous a envoyé cette invitation avec MyGala. Répondez à ce courriel pour lui écrire.`,
     unsubscribe: 'Vous ne voulez plus de courriels sur cet événement ? Se désabonner',
+    report: 'Vous ne l’attendiez pas, ou cela ressemble à une arnaque ? Signalez-le',
     yourEvents: 'Vous êtes invités à',
     saveTheDate: 'Réservez la date',
     saveTheDateSubject: (title) => `Réservez la date : ${title}`,
@@ -77,6 +80,7 @@ const COPY: Record<Lang, {
     viewPage: 'Ver la página del evento',
     footer: (host) => `${host} te envió esta invitación con MyGala. Responde a este correo para escribirle.`,
     unsubscribe: '¿No quieres correos sobre este evento? Darse de baja',
+    report: '¿No lo esperabas o parece una estafa? Denúncialo',
     yourEvents: 'Estás invitado a',
     saveTheDate: 'Reserva la fecha',
     saveTheDateSubject: (title) => `Reserva la fecha: ${title}`,
@@ -133,6 +137,7 @@ export function invitationEmail({
   guestName,
   note,
   unsubscribeLink,
+  reportLink,
   siteBase,
   inviteLink,
   openPixel,
@@ -144,6 +149,7 @@ export function invitationEmail({
   guestName?: string; // the name as on the guest list, for "Dear …,"
   note?: string | null; // the host's personal note for this guest
   unsubscribeLink?: string; // omitted for the host's own test copy
+  reportLink?: string; // mygala.ca/report for this page
   siteBase: string;
   inviteLink?: string;
   openPixel?: string;
@@ -280,6 +286,7 @@ export function invitationEmail({
       <p style="max-width: 520px; margin: 20px auto 0; font-family: system-ui, -apple-system, 'Segoe UI', sans-serif; font-size: 12px; line-height: 1.6; color: #8A8086; text-align: center;">
         ${hostText(t.footer(hostName))}
         ${unsubscribeLink ? `<br /><a href="${escHtml(unsubscribeLink)}" style="color: #8A8086;">${t.unsubscribe}</a>` : ''}
+        ${reportLink ? `<br /><a href="${escHtml(reportLink)}" style="color: #8A8086;">${t.report}</a>` : ''}
         <br />${escHtml(companyMailingLine())}
       </p>
       ${pixel}
@@ -301,6 +308,7 @@ export function saveTheDateEmail({
   hostName,
   guestName,
   unsubscribeLink,
+  reportLink,
   calendar,
   link,
 }: {
@@ -310,6 +318,7 @@ export function saveTheDateEmail({
   hostName: string;
   guestName?: string;
   unsubscribeLink?: string;
+  reportLink?: string;
   siteBase: string;
   // "Add it to your calendar": Google Calendar and the .ics file
   // (app/lib/save-the-date.ts), when the event has a date.
@@ -366,6 +375,7 @@ export function saveTheDateEmail({
       <p style="max-width: 520px; margin: 20px auto 0; font-family: system-ui, -apple-system, 'Segoe UI', sans-serif; font-size: 12px; line-height: 1.6; color: #8A8086; text-align: center;">
         ${hostText(t.footer(hostName))}
         ${unsubscribeLink ? `<br /><a href="${escHtml(unsubscribeLink)}" style="color: #8A8086;">${t.unsubscribe}</a>` : ''}
+        ${reportLink ? `<br /><a href="${escHtml(reportLink)}" style="color: #8A8086;">${t.report}</a>` : ''}
         <br />${escHtml(companyMailingLine())}
       </p>
     </td></tr>

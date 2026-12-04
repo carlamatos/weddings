@@ -27,6 +27,7 @@ import { heroStyleFromSettings } from '@/app/ui/themes/hero-style';
 import { isRsvpGuestListOnly } from '@/app/lib/rsvp-settings';
 import { mealOptionsFromSettings } from '@/app/lib/rsvp-meals';
 import { areGuestPhotosOn } from '@/app/lib/guest-photos';
+import ReportPageLink from '@/app/ui/report-page-link';
 
 export async function generateMetadata(
   { params }: { params: Promise<{ host: string }> }
@@ -143,6 +144,7 @@ export default async function CustomDomainPage({ params }: { params: Promise<{ h
         giftExchange={giftExchange}
         shareUrl={publicPageUrl(data)}
     />
+    <ReportPageLink slug={data.slug} language={data.language} />
     </>
   );
 }
