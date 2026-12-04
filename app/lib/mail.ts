@@ -1,6 +1,7 @@
 import { Resend } from 'resend';
 import { siteUrl } from './site-url';
 import { companyMailingLine } from './company';
+import { looksLikeBrandName } from './scam-check';
 
 const BRAND = {
   text: '#241F2B',
@@ -46,6 +47,8 @@ export type MailMessage = {
 
 // A display name that's safe inside a From header: "Ana Silva via MyGala".
 export function fromName(name: string): string {
+  // Not a company or help-desk name ("PayPal Support via MyGala").
+  if (looksLikeBrandName(name)) return 'MyGala <no-reply@mygala.ca>';
   const clean = name.replace(/["<>\\\r\n]/g, '').replace(/\s+/g, ' ').trim().slice(0, 60);
   return clean ? `"${clean} via MyGala" <no-reply@mygala.ca>` : 'MyGala <no-reply@mygala.ca>';
 }

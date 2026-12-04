@@ -1,5 +1,7 @@
 'use client';
 
+import UpgradeButton from '@/app/ui/dashboard/upgrade-button';
+import { FREE_EMAILS_PER_EVENT } from '@/app/lib/email-limit-values';
 import { Fragment, useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
@@ -87,7 +89,7 @@ export function InvitationSender({
   const router = useRouter();
   const [selected, setSelected] = useState<Set<string>>(new Set());
   const [sending, setSending] = useState<'guests' | 'test' | null>(null);
-  const [sendNotice, setSendNotice] = useState<{ kind: 'ok' | 'error'; text: string } | null>(null);
+  const [sendNotice, setSendNotice] = useState<{ kind: 'ok' | 'error'; text: string; upgrade?: boolean } | null>(null);
   const allBoxRef = useRef<HTMLInputElement>(null);
   const [noteFor, setNoteFor] = useState<string | null>(null); // guest whose note is open
   const [noteDraft, setNoteDraft] = useState('');
@@ -244,12 +246,22 @@ export function InvitationSender({
     }
     setSending(null);
     if (!result.ok) {
-      setSendNotice({ kind: 'error', text: result.error });
+      if (result.limitReached) setSendNotice({ kind: 'error', text: fill(d.invitationSender.limitReached, { max: FREE_EMAILS_PER_EVENT }), upgrade: true });
+      else setSendNotice({ kind: 'error', text: result.error });
+      router.refresh();
+      return;
+    }
+    // Some left out by the free plan's limit (app/lib/email-limit.ts).
+    const overLimit = result.limited ? ` ${fill(d.invitationSender.limitNotice, { limited: result.limited, max: FREE_EMAILS_PER_EVENT })}` : '';
+    const upgrade = !!result.limited;
+    if (result.held) {
+      setSendNotice({ kind: 'ok', text: fill(d.invitationSender.heldNotice, { sent: result.sent, held: result.held.count }) + overLimit, upgrade });
+      setSelected(new Set());
       router.refresh();
       return;
     }
     if (result.scheduled) {
-      setSendNotice({ kind: 'ok', text: fill(d.invitationSender.scheduledNotice, { when: new Date(result.scheduled).toLocaleString(undefined, { dateStyle: 'medium', timeStyle: 'short' }) }) });
+      setSendNotice({ kind: 'ok', text: fill(d.invitationSender.scheduledNotice, { when: new Date(result.scheduled).toLocaleString(undefined, { dateStyle: 'medium', timeStyle: 'short' }) }) + overLimit, upgrade });
       setSelected(new Set());
       setLater(false);
       setLaterAt('');
@@ -257,7 +269,7 @@ export function InvitationSender({
       return;
     }
     const skipped = result.skipped ? fill(d.invitationSender.skippedNoEmailAddressOr, { skipped: result.skipped }) : '';
-    setSendNotice({ kind: 'ok', text: fill(d.invitationSender.invitationSentToGuest, { sent: result.sent, v1: result.sent === 1 ? '' : 's', skipped }) });
+    setSendNotice({ kind: 'ok', text: fill(d.invitationSender.invitationSentToGuest, { sent: result.sent, v1: result.sent === 1 ? '' : 's', skipped }) + overLimit, upgrade });
     setSelected(new Set());
     router.refresh();
   }
@@ -324,6 +336,7 @@ export function InvitationSender({
             <button type="button" style={{ ...btn, padding: '9px 14px' }} disabled={locked || sending !== null} onClick={sendTest}>{sending === 'test' ? d.invitationSender.sending : d.invitationSender.sendMeATest}</button>
           </div>
           {sendNotice && <p role="status" style={{ fontSize: 14, margin: '12px 0 0', color: sendNotice.kind === 'ok' ? '#3D6B46' : '#B91C1C' }}>{sendNotice.text}</p>}
+          {sendNotice?.upgrade && <div style={{ marginTop: 10 }}><UpgradeButton pageId={pageId} /></div>}
         </div>
       )}
 
@@ -380,6 +393,7 @@ export function InvitationSender({
               </p>
             )}
             {sendNotice && <p role="status" style={{ fontSize: 14, margin: '12px 0 0', color: sendNotice.kind === 'ok' ? '#3D6B46' : '#B91C1C' }}>{sendNotice.text}</p>}
+          {sendNotice?.upgrade && <div style={{ marginTop: 10 }}><UpgradeButton pageId={pageId} /></div>}
             {scheduled.length > 0 && (
               <div style={{ marginTop: 12, paddingTop: 12, borderTop: '1px solid #EDE8E3' }}>
                 <h3 style={{ margin: '0 0 6px', fontSize: 13, fontWeight: 700, color: '#241F2B' }}>{d.invitationSender.scheduledHeading}</h3>

@@ -1,4 +1,6 @@
 import { sql } from '@vercel/postgres';
+import { reportUrl } from './report-reasons';
+import { FREE_EMAILS_PER_EVENT, withinFreeLimit } from './email-limit';
 import type { UserPage } from './definitions';
 import { fetchPageById, fetchPageSettings, isSectionOn } from './data';
 import { INVITATION_SETTING, normalizeInvitation, withInvitationText, type InvitationDesign, type InvitationDetails } from './invitation';
@@ -13,10 +15,11 @@ import { siteUrl } from './site-url';
 import { SUB_EVENTS_SETTING, eventsForGuest, localeOf, parseInvitedEvents, parseSubEvents, subEventWhen, type SubEvent } from './sub-events';
 import { isPageOffline } from './page-status';
 import { screenPage } from './scam-screen';
+import { looksLikeBrandName } from './scam-check';
 
 // Emailing invitations and save-the-dates to the guest list, now (the Send
 // button, app/lib/actions.ts) or at a time the host chose (scheduled_sends,
-// sent by the hourly cron /api/cron/scheduled-sends). Server only.
+// sent by the cron /api/cron/scheduled-sends, every 15 minutes). Server only.
 
 export type SendKind = 'invitation' | 'save_the_date';
 export const isSendKind = (v: unknown): v is SendKind => v === 'invitation' || v === 'save_the_date';
@@ -29,9 +32,14 @@ export type InvitationContext = {
   design: InvitationDesign;
   hostName: string;
   hostEmail: string | null;
+  // The host's own name, before a company-like one ("PayPal Support") is
+  // swapped for "Your host" (app/lib/scam-check.ts: looksLikeBrandName).
+  rawHostName: string;
   details: InvitationDetails;
   subEvents: SubEvent[];
 };
+
+const GENERIC_HOST = { en: 'Your host', fr: 'Votre hôte', es: 'Tu anfitrión' } as const;
 
 // The page's saved invitation, the host's name and email (for the From name
 // and Reply-To), the event details and its sub-events. hostName: the signed-in
@@ -46,10 +54,12 @@ export async function loadInvitationContext(pageOrId: UserPage | number, host?: 
   let saved: unknown = null;
   try { saved = JSON.parse(settings[INVITATION_SETTING] ?? 'null'); } catch { saved = null; }
   const design = normalizeInvitation(saved, page.theme_slug, page.language);
+  const rawHostName = user.rows[0]?.name?.trim() || host?.name?.trim() || page.heading || 'Your host';
   return {
     page,
     design,
-    hostName: user.rows[0]?.name?.trim() || host?.name?.trim() || page.heading || 'Your host',
+    rawHostName,
+    hostName: looksLikeBrandName(rawHostName) ? GENERIC_HOST[page.language === 'fr' || page.language === 'es' ? page.language : 'en'] : rawHostName,
     hostEmail: user.rows[0]?.email ?? host?.email ?? null,
     details: withInvitationText(invitationDetails(page, invitationPassword(settings, true).password, isSectionOn(settings, 'show_rsvp')), design),
     subEvents: parseSubEvents(settings[SUB_EVENTS_SETTING]),
@@ -76,6 +86,7 @@ export function buildEmail(ctx: InvitationContext, kind: SendKind, guest?: Pick<
     guestName: guest ? guest.name?.trim() || '' : opts.inviteLink ? hostName : '',
     siteBase: siteUrl(),
     ...(guest && opts.withTracking ? { unsubscribeLink: unsubscribeUrl(guest.id) } : {}),
+    reportLink: reportUrl(page.slug, 'email'),
   };
   if (kind === 'save_the_date') {
     const event = calendarEvent(page);
@@ -95,7 +106,7 @@ export function buildEmail(ctx: InvitationContext, kind: SendKind, guest?: Pick<
 // the list twice. Records invited_at (or save_the_date_at) for those sent,
 // batch by batch (Resend takes 100 at a time), so a failure part-way never
 // re-sends to earlier batches.
-export async function deliver(ctx: InvitationContext, guestIds: string[], kind: SendKind): Promise<{ sent: number; skipped: number }> {
+export async function deliver(ctx: InvitationContext, guestIds: string[], kind: SendKind): Promise<{ sent: number; skipped: number; limited: number }> {
   await ensureInviteColumns();
   const pageId = Number(ctx.page.id);
   const guests = await sql<Recipient>`
@@ -106,7 +117,8 @@ export async function deliver(ctx: InvitationContext, guestIds: string[], kind: 
       AND g.email IS NOT NULL AND NOT g.email_opt_out
     ORDER BY lower(g.email), g.created_at
   `;
-  const recipients = guests.rows.filter((g) => EMAIL_RE.test(g.email.trim()));
+  // On the free plan, only so many different guests per event (app/lib/email-limit.ts).
+  const { keep: recipients, over } = await withinFreeLimit(ctx.page, guests.rows.filter((g) => EMAIL_RE.test(g.email.trim())));
   const messages: MailMessage[] = recipients.map((g) => {
     const { subject, html } = buildEmail(ctx, kind, g, { withTracking: true });
     return {
@@ -129,7 +141,7 @@ export async function deliver(ctx: InvitationContext, guestIds: string[], kind: 
     }
     sent += Math.min(100, recipients.length - i);
   }
-  return { sent, skipped: guestIds.length - recipients.length };
+  return { sent, skipped: guestIds.length - recipients.length - over.length, limited: over.length };
 }
 
 // ─── Scheduled sends ─────────────────────────────────────
@@ -147,7 +159,7 @@ export async function fetchScheduledSends(pageId: number): Promise<ScheduledSend
   return res.rows;
 }
 
-// Sends what's due (the hourly cron). Each row is claimed first, so two runs
+// Sends what's due (the cron, every 15 minutes). Each row is claimed first, so two runs
 // never send the same one.
 export async function sendDueScheduled(): Promise<{ id: number; sent?: number; error?: string }[]> {
   await ensureInviteColumns();
@@ -160,21 +172,37 @@ export async function sendDueScheduled(): Promise<{ id: number; sent?: number; e
     RETURNING id, user_page_id, kind, guest_ids
   `;
   const results: { id: number; sent?: number; error?: string }[] = [];
-  for (const row of due.rows) {
-    try {
-      const ctx = await loadInvitationContext(Number(row.user_page_id));
-      if (!ctx || isPageOffline(ctx.page.status)) throw new Error('The page is not published.');
-      if (await screenPage(Number(row.user_page_id), 'send')) throw new Error('The page was suspended: its wording looks like a scam.');
-      const ids = row.guest_ids.split(',').filter(Boolean);
-      const { sent } = await deliver(ctx, ids, isSendKind(row.kind) ? row.kind : 'invitation');
-      await sql`UPDATE scheduled_sends SET status = 'sent', sent_count = ${sent} WHERE id = ${row.id}`;
-      results.push({ id: row.id, sent });
-    } catch (error) {
-      const message = error instanceof Error ? error.message.slice(0, 300) : 'Failed';
-      console.error('Scheduled send failed:', row.id, error);
-      await sql`UPDATE scheduled_sends SET status = 'failed', error = ${message} WHERE id = ${row.id}`;
-      results.push({ id: row.id, error: message });
-    }
-  }
+  for (const row of due.rows) results.push(await sendClaimed(row));
   return results;
+}
+
+type ClaimedRow = { id: number; user_page_id: number; kind: string; guest_ids: string };
+
+// Sends one scheduled send already marked 'sending', and records how it went.
+async function sendClaimed(row: ClaimedRow): Promise<{ id: number; sent?: number; error?: string }> {
+  try {
+    const ctx = await loadInvitationContext(Number(row.user_page_id));
+    if (!ctx || isPageOffline(ctx.page.status)) throw new Error('The page is not published.');
+    if (await screenPage(Number(row.user_page_id), 'send')) throw new Error('The page was suspended: its wording looks like a scam.');
+    const ids = row.guest_ids.split(',').filter(Boolean);
+    const { sent, limited } = await deliver(ctx, ids, isSendKind(row.kind) ? row.kind : 'invitation');
+    const note = limited ? `${limited} not sent: over the free plan’s ${FREE_EMAILS_PER_EVENT} guests by email` : null;
+    await sql`UPDATE scheduled_sends SET status = 'sent', sent_count = ${sent}, error = ${note} WHERE id = ${row.id}`;
+    return { id: row.id, sent };
+  } catch (error) {
+    const message = error instanceof Error ? error.message.slice(0, 300) : 'Failed';
+    console.error('Scheduled send failed:', row.id, error);
+    await sql`UPDATE scheduled_sends SET status = 'failed', error = ${message} WHERE id = ${row.id}`;
+    return { id: row.id, error: message };
+  }
+}
+
+// A held send, sent now (Admin → a held send's "Send now"). Only one still
+// waiting; null when it already went out or was stopped.
+export async function sendScheduledNow(id: number): Promise<{ id: number; sent?: number; error?: string } | null> {
+  const claimed = await sql<ClaimedRow>`
+    UPDATE scheduled_sends SET status = 'sending' WHERE id = ${id} AND status = 'pending'
+    RETURNING id, user_page_id, kind, guest_ids
+  `;
+  return claimed.rows[0] ? sendClaimed(claimed.rows[0]) : null;
 }

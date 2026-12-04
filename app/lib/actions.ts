@@ -68,6 +68,8 @@ import { isHeroObjectPosition } from '@/app/ui/themes/hero-media';
 import { isHeroOverlayColor, isHeroOverlayOpacity } from '@/app/ui/themes/hero-overlay';
 import { heroButtonSetting, isHeroButtonKey, isHeroColor, normalizeHeroButtonLabel } from '@/app/ui/themes/hero-style';
 import { rememberDashLang } from '@/app/lib/dash-text/server';
+import { firstBatchLeft, holdReasons, holdSend } from './send-hold';
+import { FREE_EMAILS_PER_EVENT, guestIdsWithinFreeLimit } from './email-limit';
 
 const MAX_LOGIN_ATTEMPTS = 5;
 const EMAIL_VERIFICATION_TTL_MS = 48 * 60 * 60 * 1000;
@@ -779,6 +781,7 @@ export async function saveRegistry(
         section_2_description = ${message || null}
       WHERE id = ${owned.value}
     `;
+    await screenPage(owned.value, 'links');
     revalidatePath('/', 'layout');
     return { ok: true, value: { link, buttonText, message } };
   } catch (error) {
@@ -819,6 +822,7 @@ export async function saveLivestream(
         await sql`DELETE FROM user_page_settings WHERE user_page_id = ${owned.value} AND setting_name = ${name}`;
       }
     }
+    await screenPage(owned.value, 'links');
     revalidatePath('/', 'layout');
     return { ok: true, value: { url, display, buttonText, message } };
   } catch (error) {
@@ -1056,7 +1060,7 @@ export async function saveInvitationDesign(pageId: number, design: unknown): Pro
 
 // ─── Invitations: emailing the guest list ───────────────
 // The sending itself is in app/lib/invitation-send.ts (shared with the
-// hourly cron that sends scheduled ones).
+// cron that sends scheduled ones, every 15 minutes).
 
 const SUSPENDED_PAGE = 'This page has been suspended by MyGala. Please contact us to have it reviewed.';
 
@@ -1079,25 +1083,30 @@ async function invitationContext(pageId: number): Promise<PlusResult<InvitationC
 const MAX_SCHEDULE_MS = 400 * 24 * 60 * 60 * 1000;
 
 // Emails the saved invitation (or a save-the-date) to the chosen guests, now
-// or, with sendAt (an ISO time), then: the hourly cron sends it in the hour
+// or, with sendAt (an ISO time), then: the cron (every 15 minutes) sends it soon
 // after. A scheduled send uses the design as it is when it goes out.
 export async function sendInvitations(
   pageId: number,
   guestIds: string[],
   kind: SendKind = 'invitation',
   sendAt?: string,
-): Promise<{ ok: true; sent: number; skipped: number; scheduled?: string } | { ok: false; error: string }> {
+): Promise<{ ok: true; sent: number; skipped: number; scheduled?: string; held?: { count: number; at: string }; limited?: number } | { ok: false; error: string; limitReached?: number }> {
   try {
     if (!isSendKind(kind)) return { ok: false, error: 'Choose what to send.' };
-    const ids = [...new Set(Array.isArray(guestIds) ? guestIds.filter((id) => typeof id === 'string' && UUID_RE.test(id)) : [])];
-    if (!ids.length) return { ok: false, error: 'Choose at least one guest.' };
-    if (ids.length > MAX_INVITATION_RECIPIENTS) return { ok: false, error: `You can send to up to ${MAX_INVITATION_RECIPIENTS} guests at a time.` };
+    const chosen = [...new Set(Array.isArray(guestIds) ? guestIds.filter((id) => typeof id === 'string' && UUID_RE.test(id)) : [])];
+    if (!chosen.length) return { ok: false, error: 'Choose at least one guest.' };
+    if (chosen.length > MAX_INVITATION_RECIPIENTS) return { ok: false, error: `You can send to up to ${MAX_INVITATION_RECIPIENTS} guests at a time.` };
 
     const ctx = await invitationContext(pageId);
     if (!ctx.ok) return ctx;
     const pid = Number(ctx.value.page.id);
     // Wording that reads like a scam suspends the page instead of emailing anyone.
     if (await screenPage(pid, 'send')) return { ok: false, error: SUSPENDED_PAGE };
+    // The free plan emails up to FREE_EMAILS_PER_EVENT different guests (app/lib/email-limit.ts).
+    const { keep: ids, over: limited } = await guestIdsWithinFreeLimit(ctx.value.page, chosen);
+    if (limited && !ids.length) {
+      return { ok: false, error: `You’ve reached ${FREE_EMAILS_PER_EVENT} guests by email on the free plan.`, limitReached: limited };
+    }
 
     if (sendAt) {
       const when = new Date(sendAt);
@@ -1107,25 +1116,49 @@ export async function sendInvitations(
       await ensureInviteColumns();
       const pending = await sql`SELECT count(*)::int AS n FROM scheduled_sends WHERE user_page_id = ${pid} AND status = 'pending'`;
       if ((pending.rows[0]?.n ?? 0) >= 10) return { ok: false, error: 'You have 10 sends scheduled already. Cancel one first.' };
+      // A risky send from a brand-new account: held for a quick look (app/lib/send-hold.ts).
+      const holdFor = await holdReasons(ctx.value, kind, ids.length, ctx.value.rawHostName);
+      if (holdFor.length) {
+        const at = await holdSend(ctx.value, kind, ids, holdFor, 0, when);
+        revalidatePath('/dashboard', 'layout');
+        return { ok: true, sent: 0, skipped: 0, scheduled: at, ...(limited ? { limited } : {}) };
+      }
       await sql`
         INSERT INTO scheduled_sends (user_page_id, kind, guest_ids, send_at)
         VALUES (${pid}, ${kind}, ${ids.join(',')}, ${when.toISOString()})
       `;
       revalidatePath('/dashboard', 'layout');
-      return { ok: true, sent: 0, skipped: 0, scheduled: when.toISOString() };
+      return { ok: true, sent: 0, skipped: 0, scheduled: when.toISOString(), ...(limited ? { limited } : {}) };
     }
 
     if (await overRateLimit(`invitations:${pid}`, 10, 60 * 60 * 1000)) {
       return { ok: false, error: 'You’ve sent invitations 10 times in the last hour. Please try again later.' };
     }
-    let result: { sent: number; skipped: number };
+    // A risky send from a brand-new account (an uploaded-image invitation, a
+    // company-like host name, a very large first send): the first few go
+    // now, the rest in an hour unless an admin stops them (app/lib/send-hold.ts).
+    const holdFor = await holdReasons(ctx.value, kind, ids.length, ctx.value.rawHostName);
+    let now = ids;
+    let later: string[] = [];
+    if (holdFor.length) {
+      const left = await firstBatchLeft(String(ctx.value.page.user_id));
+      now = ids.slice(0, left);
+      later = ids.slice(left);
+    }
+    let result: { sent: number; skipped: number; limited?: number } = { sent: 0, skipped: 0 };
+    let held: { count: number; at: string } | undefined;
     try {
-      result = await deliver(ctx.value, ids, kind);
+      if (now.length) result = await deliver(ctx.value, now, kind);
+      if (later.length) held = { count: later.length, at: await holdSend(ctx.value, kind, later, holdFor, result.sent) };
     } finally {
       revalidatePath('/dashboard', 'layout');
     }
+    const over = limited + (result.limited ?? 0);
+    const extra = over ? { limited: over } : {};
+    if (held) return { ok: true, ...result, ...extra, held };
+    if (!result.sent && over) return { ok: false, error: `You’ve reached ${FREE_EMAILS_PER_EVENT} guests by email on the free plan.`, limitReached: over };
     if (!result.sent) return { ok: false, error: 'None of the chosen guests have an email address you can send to.' };
-    return { ok: true, ...result };
+    return { ok: true, ...result, ...extra };
   } catch (error) {
     console.error('Failed to send invitations:', error);
     return { ok: false, error: 'Couldn’t send all the invitations. Guests marked “Sent” got theirs — please try again for the rest.' };
@@ -1920,6 +1953,7 @@ export async function updateEventDateTime(pageId: number, data: {
       WHERE id = ${pid} AND user_id = ${userId}
         AND (${endDate}::date IS NULL OR ${endDate}::date >= COALESCE(${data.date ?? null}::date, event_date))
     `;
+    if (setUrl && url) await screenPage(pid, 'links');
     revalidatePath('/', 'layout');
   } catch (error) {
     console.error('Failed to update event date/time:', error);

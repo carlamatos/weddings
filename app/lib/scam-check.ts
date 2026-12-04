@@ -110,5 +110,78 @@ export function scamSignals(text: string | null | undefined): ScamSignal[] {
 // The signals across several named pieces of a page, each labelled with
 // where it was found ("Page title: …").
 export function scamSignalsIn(fields: { label: string; text: string | null | undefined }[]): ScamSignal[] {
-  return fields.flatMap(({ label, text }) => scamSignals(text).map((s) => ({ reason: s.reason, excerpt: `${label}: ${s.excerpt}` })));
+  return fields.flatMap(({ label, text }) => [...scamSignals(text), ...linkSignals(text)].map((s) => ({ reason: s.reason, excerpt: `${label}: ${s.excerpt}` })));
+}
+
+// ── Links ──────────────────────────────────────────────────────────────────
+// Where a page's links lead (the "Join online" link, the registry and
+// livestream buttons, links in any text). A link that pretends to be a known
+// service ("paypa1-secure.com", "poshmark-verify.net"), or points at a bare
+// IP address, is a strong signal; a link shortener or an "xn--" look-alike
+// name is weak.
+
+const URL_RE = /\b(?:https?:\/\/)?(?:www\.)?((?:[a-z0-9](?:[a-z0-9-]*[a-z0-9])?\.)+[a-z]{2,24}|\d{1,3}(?:\.\d{1,3}){3})(?::\d+)?(?:[/?#][^\s<>"'\])]*)?/gi;
+const BRAND_TOKENS = ['paypal', 'poshmark', 'amazon', 'etsy', 'ebay', 'interac', 'canadapost', 'postescanada', 'netflix', 'apple', 'icloud', 'microsoft', 'outlook', 'venmo', 'zelle', 'cashapp', 'vinted', 'depop', 'mercari', 'kijiji', 'marketplace', 'facebook', 'instagram', 'whatsapp', 'coinbase', 'binance', 'fedex', 'dhl', 'usps', 'purolator', 'correos', 'wallapop', 'mygala', 'google', 'gmail', 'bank'];
+// The real sites (and their country versions): a link to these is fine.
+const OFFICIAL = /(?:^|\.)(?:paypal\.(?:com|me|ca)|poshmark\.(?:com|ca)|amazon\.[a-z.]+|amzn\.to|etsy\.com|ebay\.[a-z.]+|interac\.ca|canadapost(?:-postescanada)?\.ca|postescanada\.ca|netflix\.com|apple\.com|icloud\.com|microsoft\.com|outlook\.com|live\.com|venmo\.com|zellepay\.com|cash\.app|vinted\.[a-z.]+|depop\.com|mercari\.com|kijiji\.ca|facebook\.com|fb\.me|instagram\.com|whatsapp\.com|wa\.me|coinbase\.com|binance\.com|fedex\.com|dhl\.[a-z.]+|usps\.com|purolator\.com|correos\.(?:es|com)|wallapop\.com|mygala\.ca|google\.[a-z.]+|goo\.gl|youtube\.com|youtu\.be|gmail\.com)$/;
+// Banks people really link to (a registry fund, say) aren't listed: a link
+// with "bank" in it that isn't one of the sites above is only weak.
+
+function deLeet(s: string): string {
+  return s.replace(/0/g, 'o').replace(/1/g, 'l').replace(/3/g, 'e').replace(/4/g, 'a').replace(/5/g, 's').replace(/7/g, 't').replace(/rn/g, 'm').replace(/vv/g, 'w');
+}
+// What's glued to a brand in a fake address ("paypalsecure", "myamazon").
+const LURE_WORDS = /^(?:secure|security|verify|verification|login|signin|account|accounts|support|help|service|services|update|billing|pay|payment|online|my|app|web|portal|auth|id|confirm|delivery|track|tracking|ship|shipping|center|centre|team|official|ca|us|com)$/;
+
+export function linkSignals(text: string | null | undefined): ScamSignal[] {
+  if (!text) return [];
+  const out: ScamSignal[] = [];
+  const seen = new Set<string>();
+  for (const m of text.matchAll(URL_RE)) {
+    const host = m[1].toLowerCase();
+    if (seen.has(host)) continue;
+    seen.add(host);
+    const excerpt = m[0].length > 90 ? `${m[0].slice(0, 87)}…` : m[0];
+    if (/^\d{1,3}(?:\.\d{1,3}){3}$/.test(host)) { out.push({ reason: 'Links to a bare IP address', excerpt }); continue; }
+    if (OFFICIAL.test(host)) continue;
+    // Word by word ("secure-paypa1-login" → secure, paypal, login), so
+    // "pineapple-catering.ca" or "applebees.com" aren't taken for Apple.
+    const words = host.split('.').slice(0, -1).flatMap((label) => label.split('-')).map(deLeet);
+    const brand = BRAND_TOKENS.find((b) => words.some((w) => w === b || (w.startsWith(b) && LURE_WORDS.test(w.slice(b.length))) || (w.endsWith(b) && LURE_WORDS.test(w.slice(0, -b.length)))));
+    if (brand && brand !== 'bank') out.push({ reason: `Links to a look-alike of ${brand === 'mygala' ? 'MyGala' : brand}`, excerpt });
+  }
+  return out;
+}
+
+// ── Sender names ───────────────────────────────────────────────────────────
+// Invitations arrive as "<host's name> via MyGala", and the host picks the
+// name (with Google sign-in, whatever their Google profile says). A name
+// that reads like a company or a help desk ("PayPal Support", "Service
+// client Poshmark") isn't used as the sender.
+
+const SENDER_WORDS = String.raw`support|security|billing|customer\s+(?:service|care)|help\s*desk|no-?reply|noreply|admin(?:istrator)?|verification|account|service\s+client|soporte|seguridad|atencion\s+al\s+cliente|compte|cuenta|mygala`;
+
+export function looksLikeBrandName(name: string | null | undefined): boolean {
+  if (!name || !name.trim()) return false;
+  const t = normalize(name);
+  return new RegExp(String.raw`\b(?:${BRANDS}|${SENDER_WORDS})\b`).test(t);
+}
+
+// ── Money requests ─────────────────────────────────────────────────────────
+// A page asking guests to send money (an e-transfer, PayPal, a "donation").
+// Common and fine on real pages (a potluck, a fundraiser), so it never
+// suspends a page: for a new account it's only reported to the admins.
+
+const MONEY_RE = new RegExp([
+  String.raw`\b(?:e-?transfer|interac|paypal(?:\.me)?|venmo|zelle|cash ?app|bizum|western union|moneygram|bitcoin|crypto)\b`,
+  String.raw`\b(?:donat(?:e|ion|ions)|send\s+(?:us\s+)?(?:money|payment|funds)|pay\s+(?:now|here|online)|tickets?\s+(?:cost|are|price)|virement|faire\s+un\s+don|dons?\b|donativo|donacion|donaciones|transferencia|pago)\b`,
+].join('|'));
+
+export function moneyRequestSignals(fields: { label: string; text: string | null | undefined }[]): ScamSignal[] {
+  return fields.flatMap(({ label, text }) => {
+    if (!text) return [];
+    const t = normalize(text);
+    const m = MONEY_RE.exec(t);
+    return m ? [{ reason: 'Asks guests for money', excerpt: `${label}: ${excerptAround(t, m.index, m[0].length)}` }] : [];
+  }).slice(0, 3);
 }

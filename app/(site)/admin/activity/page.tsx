@@ -32,7 +32,7 @@ const TZ = 'America/Vancouver';
 const JOBS: { job: string; what: string; when: string }[] = [
   { job: 'setup-reminders', what: 'Follow-up emails to new hosts, and “not opened yet” for live pages no one has opened', when: 'Daily, 7–8 am Pacific' },
   { job: 'reminders', what: 'Guest reminder emails (Live Party)', when: 'Every hour' },
-  { job: 'scheduled-sends', what: 'Invitations and save-the-dates hosts scheduled', when: 'Every hour, at :05' },
+  { job: 'scheduled-sends', what: 'Invitations and save-the-dates hosts scheduled', when: 'Every 15 minutes (:05, :20, :35, :50)' },
   { job: 'plan-reminders', what: 'RSVP timeline and budget reminders to hosts, and Live Party offers once guests are active', when: 'Daily, 6–7 am Pacific' },
   { job: 'purge-deleted-pages', what: 'Empties pages 30 days in the trash', when: 'Daily, 1–2 am Pacific' },
   { job: 'daily-digest', what: 'Pages published today, emailed to you', when: 'Daily, 11:50 pm Pacific' },
