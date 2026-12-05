@@ -81,7 +81,20 @@ export async function fetchUserPages(){
   }
 }
 
+// Whether an address could be an event page's, before asking the database.
+// Every unknown address on the site (mygala.ca/<anything>) is looked up as
+// a page, and bots try /wp-login.php, /xmlrpc.php, /.env and the like all
+// day; each lookup woke the database (Neon bills for the minutes it is
+// awake). Page addresses are lowercase letters, numbers and hyphens; this
+// also lets through capitals, underscores, other letters and %-encoding,
+// in case an older page has one, and turns away anything with a dot or
+// other punctuation.
+export function couldBePageSlug(slug: string): boolean {
+  return /^[\p{L}\p{N}_%-]{1,100}$/u.test(slug);
+}
+
 export async function fetchUserPage(slug: string){
+  if (!couldBePageSlug(slug)) return undefined;
   try {
 
     const data = await sql<UserPage>`
