@@ -12,13 +12,14 @@ import type { InvitationContext, SendKind } from './invitation-send';
 // at once; the rest wait HOLD_MINUTES as a scheduled send (scheduled_sends,
 // held = true) and the super admins get an email to send them now or stop
 // them (app/(site)/admin/held/[id]). With no answer, the scheduled-sends cron
-// (every 15 minutes) sends them when the hour is up. Server only.
+// (every 30 minutes) sends them when the hold is up. Server only.
 
 export const NEW_ACCOUNT_HOURS = 48;
 export const FIRST_BATCH = 10;
 export const LARGE_FIRST_SEND = 150;
-// 45, plus up to 15 for the cron: out within the hour the host is told.
-export const HOLD_MINUTES = 45;
+// 30, plus up to 30 for the cron (:00 and :30): out within the hour the host
+// is told.
+export const HOLD_MINUTES = 30;
 
 let columnsReady: Promise<unknown> | null = null;
 export function ensureHoldColumns(): Promise<unknown> {

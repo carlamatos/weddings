@@ -1060,7 +1060,7 @@ export async function saveInvitationDesign(pageId: number, design: unknown): Pro
 
 // ─── Invitations: emailing the guest list ───────────────
 // The sending itself is in app/lib/invitation-send.ts (shared with the
-// cron that sends scheduled ones, every 15 minutes).
+// cron that sends scheduled ones, every 30 minutes).
 
 const SUSPENDED_PAGE = 'This page has been suspended by MyGala. Please contact us to have it reviewed.';
 
@@ -1083,7 +1083,7 @@ async function invitationContext(pageId: number): Promise<PlusResult<InvitationC
 const MAX_SCHEDULE_MS = 400 * 24 * 60 * 60 * 1000;
 
 // Emails the saved invitation (or a save-the-date) to the chosen guests, now
-// or, with sendAt (an ISO time), then: the cron (every 15 minutes) sends it soon
+// or, with sendAt (an ISO time), then: the cron (every 30 minutes) sends it soon
 // after. A scheduled send uses the design as it is when it goes out.
 export async function sendInvitations(
   pageId: number,

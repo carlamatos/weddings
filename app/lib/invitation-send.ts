@@ -19,7 +19,7 @@ import { looksLikeBrandName } from './scam-check';
 
 // Emailing invitations and save-the-dates to the guest list, now (the Send
 // button, app/lib/actions.ts) or at a time the host chose (scheduled_sends,
-// sent by the cron /api/cron/scheduled-sends, every 15 minutes). Server only.
+// sent by the cron /api/cron/scheduled-sends, every 30 minutes). Server only.
 
 export type SendKind = 'invitation' | 'save_the_date';
 export const isSendKind = (v: unknown): v is SendKind => v === 'invitation' || v === 'save_the_date';
@@ -159,7 +159,7 @@ export async function fetchScheduledSends(pageId: number): Promise<ScheduledSend
   return res.rows;
 }
 
-// Sends what's due (the cron, every 15 minutes). Each row is claimed first, so two runs
+// Sends what’s due (the cron, every 30 minutes). Each row is claimed first, so two runs
 // never send the same one.
 export async function sendDueScheduled(): Promise<{ id: number; sent?: number; error?: string }[]> {
   await ensureInviteColumns();
