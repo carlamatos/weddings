@@ -407,7 +407,7 @@ export default async function AdminActivityPage({ searchParams }: { searchParams
       <h2 style={{ fontSize: 16, margin: '0 0 6px' }}>Sharing rate</h2>
       <p style={{ margin: '0 0 12px', fontSize: 13, color: c.soft, lineHeight: 1.6 }}>
         Of the pages made each week (Monday to Sunday, Pacific) whose host confirmed their email, how many reached guests within
-        their first {SHARE_WINDOW_DAYS} days: {SHARE_MIN_VISITORS} or more guest visitors, or invitations or save-the-dates sent, or an RSVP.
+        their first {SHARE_WINDOW_DAYS} days: {SHARE_MIN_VISITORS} or more guest visitors, or invitations or save-the-dates sent, or Secret Santa names drawn and sent to the participants, or an RSVP.
         A share-button click alone doesn&apos;t count; it has its own column. A week is final {SHARE_WINDOW_DAYS} days after it ends.
         {completeShared && <strong> Last {completeWeeks.length} final week{completeWeeks.length === 1 ? '' : 's'}: {completeShared.shared} of {completeShared.confirmed} ({completeShared.rate}%).</strong>}
       </p>
@@ -416,12 +416,12 @@ export default async function AdminActivityPage({ searchParams }: { searchParams
           <thead>
             <tr>
               <th style={th}>Week of</th><th style={th}>Pages made</th><th style={th}>Email confirmed</th>
-              <th style={th}>Clicked share</th><th style={th}>Sent invitations</th><th style={th}>{SHARE_MIN_VISITORS}+ guest visitors</th>
+              <th style={th}>Clicked share</th><th style={th}>Sent invitations</th><th style={th}>Sent Secret Santa</th><th style={th}>{SHARE_MIN_VISITORS}+ guest visitors</th>
               <th style={th}>Got an RSVP</th><th style={th}>Shared</th><th style={th}>Sharing rate</th>
             </tr>
           </thead>
           <tbody>
-            {sharing.length === 0 && <tr><td style={td} colSpan={9}>No pages yet.</td></tr>}
+            {sharing.length === 0 && <tr><td style={td} colSpan={10}>No pages yet.</td></tr>}
             {sharing.map((w) => (
               <tr key={w.week}>
                 <td style={{ ...td, whiteSpace: 'nowrap' }}>
@@ -433,6 +433,7 @@ export default async function AdminActivityPage({ searchParams }: { searchParams
                 <td style={td}>{w.confirmed}</td>
                 <td style={td}>{w.clicked}</td>
                 <td style={td}>{w.sent}</td>
+                <td style={td}>{w.santa}</td>
                 <td style={td}>{w.visitsCounted ? w.visited : '—'}</td>
                 <td style={td}>{w.rsvp}</td>
                 <td style={td}><strong>{w.shared}</strong></td>

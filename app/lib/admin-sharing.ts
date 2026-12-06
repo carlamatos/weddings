@@ -7,8 +7,9 @@ import { VISITS_COUNTED_FROM } from './page-views';
 // reached guests within their first 14 days. A page counts as shared when,
 // in those 14 days, it had 3 or more guest visitors (people not signed in to
 // MyGala, each browser once a day: app/lib/page-views.ts), or the host sent
-// invitations or save-the-dates (email, text or WhatsApp), or a guest
-// RSVPed. Clicking a share button alone doesn't count (it's shown on its own
+// invitations or save-the-dates (email, text or WhatsApp), or drew the
+// Secret Santa names and told the participants (email, text or WhatsApp),
+// or a guest RSVPed. Clicking a share button alone doesn't count (it's shown on its own
 // column: it says they meant to). Rates are out of the pages whose owner
 // confirmed their email, as nobody else can share. Weeks start on Monday,
 // Pacific time. Server only.
@@ -28,6 +29,7 @@ export type SharingWeek = {
   confirmed: number;
   clicked: number;     // clicked a share button
   sent: number;        // sent invitations or save-the-dates
+  santa: number;       // drew Secret Santa names and told the participants
   visited: number;     // 3+ guest visitors
   rsvp: number;        // at least one RSVP
   shared: number;
@@ -35,7 +37,7 @@ export type SharingWeek = {
 };
 
 type PageRow = {
-  week: string; email: string; confirmed: boolean; clicked: boolean; sent: boolean;
+  week: string; email: string; confirmed: boolean; clicked: boolean; sent: boolean; santa: boolean;
   visitors: number; rsvp: boolean; complete: boolean;
 };
 
@@ -61,6 +63,11 @@ export async function fetchSharingWeeks(): Promise<SharingWeek[]> {
              WHERE g.user_page_id = pg.id
                AND LEAST(g.invited_at, g.texted_at, g.save_the_date_at) < pg.made_at + make_interval(days => $3::int)
            ) AS sent,
+           EXISTS (
+             SELECT 1 FROM page_gift_exchange x
+             WHERE x.user_page_id = pg.id
+               AND x.notified_at < pg.made_at + make_interval(days => $3::int)
+           ) AS santa,
            COALESCE((
              SELECT sum(v.visitors)::int FROM page_view_days v
              WHERE v.user_page_id = pg.id AND v.day >= pg.made_day AND v.day < pg.made_day + $3::int
@@ -79,7 +86,7 @@ export async function fetchSharingWeeks(): Promise<SharingWeek[]> {
     if (isSuperAdmin(r.email)) continue;
     const w = weeks.get(r.week) ?? {
       week: r.week, complete: r.complete, visitsCounted: r.week >= mondayOf(VISITS_COUNTED_FROM),
-      made: 0, confirmed: 0, clicked: 0, sent: 0, visited: 0, rsvp: 0, shared: 0, rate: null,
+      made: 0, confirmed: 0, clicked: 0, sent: 0, santa: 0, visited: 0, rsvp: 0, shared: 0, rate: null,
     };
     w.made++;
     if (r.confirmed) {
@@ -87,9 +94,10 @@ export async function fetchSharingWeeks(): Promise<SharingWeek[]> {
       const visited = r.visitors >= SHARE_MIN_VISITORS;
       if (r.clicked) w.clicked++;
       if (r.sent) w.sent++;
+      if (r.santa) w.santa++;
       if (visited) w.visited++;
       if (r.rsvp) w.rsvp++;
-      if (visited || r.sent || r.rsvp) w.shared++;
+      if (visited || r.sent || r.santa || r.rsvp) w.shared++;
     }
     weeks.set(r.week, w);
   }
