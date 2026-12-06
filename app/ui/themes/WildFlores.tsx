@@ -511,7 +511,7 @@ export default function WildFlores({
       </div>
 
       {/* STORY — solid linen, flowing out of the banner */}
-      {(description || editSlots?.description) && (
+      {(description || editSlots?.description || sectionText?.['story.title']) && (
         <div id="story" className="section story section-center">
           <Reveal className="wrap">
             <SectionText ctx={sectionTextCtx} k="story.eyebrow" className="eyebrow" fallback={t.ourStoryLabel} />

@@ -346,7 +346,7 @@ export default function Vilma({
       </div>
 
       {/* STORY */}
-      {(description || editSlots?.description) && (
+      {(description || editSlots?.description || sectionText?.['story.title']) && (
         <div id="story" className="section section-center">
           <div className="wrap">
             <SectionText ctx={sectionTextCtx} k="story.eyebrow" className="eyebrow" fallback={t.ourStoryLabel} />

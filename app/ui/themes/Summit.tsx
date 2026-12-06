@@ -368,7 +368,7 @@ export default function Summit({
       </div>
 
       {/* STORY */}
-      {(description || editSlots?.description) && (
+      {(description || editSlots?.description || sectionText?.['story.title']) && (
         <Reveal>
           <div id="story" className="section section-center story-section" style={{ backgroundColor: '#14171C' }}>
             <div className="wrap">

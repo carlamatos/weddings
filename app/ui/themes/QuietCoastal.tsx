@@ -259,7 +259,7 @@ export default function QuietCoastal({
       <hr className="hairline" />
 
       {/* STORY */}
-      {(description || editSlots?.description) && (
+      {(description || editSlots?.description || sectionText?.['story.title']) && (
         <div id="story" className="wrap">
           <div className="section split">
             <div className="col-wide">

@@ -1533,7 +1533,7 @@ export const fr: DashText = {
     fontSerif: "Classique (avec empattements)",
     fontSans: "Moderne (sans empattements)",
     fontScript: "Manuscrite",
-    addYourDescription: "Cliquez ici pour ajouter la description de votre événement. Les invités voient cette section dès qu’elle contient du texte.",
+    addYourDescription: "Cliquez ici pour ajouter la description de votre événement.",
     textSize: "Taille du texte",
     textSizeHint: "Faites glisser pour agrandir ou réduire cette ligne par rapport à la taille du thème.",
     textSizeReset: "Taille par défaut",

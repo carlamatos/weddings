@@ -541,7 +541,7 @@ export default function AntiqueCars({
       </div>
 
       {/* STORY */}
-      {(description || editSlots?.description) && (
+      {(description || editSlots?.description || sectionText?.['story.title']) && (
         <Reveal>
           <div id="story" className="section section-center">
             <div className="wrap">

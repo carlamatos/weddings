@@ -606,7 +606,7 @@ export default function Forest({
 
   const showVenue = location === 'address';
   const showVirtual = location === 'virtual' && url;
-  const hasStory = !!(description || editSlots?.description);
+  const hasStory = !!(description || editSlots?.description || sectionText?.['story.title']);
   const moreHref = showVenue || showVirtual ? '#details' : hasStory ? '#story' : null;
   const textStyle: React.CSSProperties = { fontFamily: 'var(--fr-font-sans)', fontSize: 16, lineHeight: 1.9, color: 'rgba(47,53,50,0.82)' };
 

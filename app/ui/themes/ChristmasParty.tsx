@@ -610,7 +610,7 @@ export default function ChristmasParty({
       <StringLights />
 
       {/* STORY */}
-      {(description || editSlots?.description) && (
+      {(description || editSlots?.description || sectionText?.['story.title']) && (
         <Reveal>
           <div id="story" className="section section-cozy section-center">
             <div className="wrap">

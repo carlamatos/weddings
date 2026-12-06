@@ -668,7 +668,7 @@ export default function NewYearsEve({
 
       <main>
         {/* STORY — the champagne toast in a gold arch */}
-        {(description || editSlots?.description) && (
+        {(description || editSlots?.description || sectionText?.['story.title']) && (
           <section id="story" className="section story">
             <Reveal className="story-grid">
               <div className="story-arch">

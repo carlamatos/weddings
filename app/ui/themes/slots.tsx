@@ -843,8 +843,8 @@ export function EditableDescription({
     <span className="theme-editable" style={{ display: 'block' }} {...editTarget(startEdit, d.editableSlots.editStory)}>
       <p ref={elRef} className={className} style={{ ...style, ...textLookStyle(color, size, font), whiteSpace: 'pre-line' }} onClick={startEdit}>
         {current || (
-          // Empty: guests don't see this section until it has text, so the
-          // editor shows a prompt to click (hidden in Preview).
+          // Empty: the editor shows a prompt to click (hidden in Preview). Guests
+          // see the section only once it has text or the owner's own title.
           <span className="theme-edit-only theme-empty-placeholder">{d.editableSlots.addYourDescription}</span>
         )}
       </p>

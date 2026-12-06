@@ -397,7 +397,7 @@ export default function Simple({
   const textStyle: React.CSSProperties = { fontFamily: 'var(--smp-font-sans)', fontSize: 17, lineHeight: 1.85, color: STONE };
 
   const gallery = galleryImages?.length ? galleryImages : demo ? DEFAULT_GALLERY_IMAGES : [];
-  const hasStory = !!(description || editSlots?.description);
+  const hasStory = !!(description || editSlots?.description || sectionText?.['story.title']);
   const hasDetails = !!(showVenue || showVirtual);
   const hasProgram = showEventProgram !== false && !!eventProgram && eventProgram.length > 0;
   const hasRsvp = showRsvp !== false;

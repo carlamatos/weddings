@@ -1532,7 +1532,7 @@ export const en = {
     fontSerif: "Classic (serif)",
     fontSans: "Modern (sans-serif)",
     fontScript: "Handwritten (script)",
-    addYourDescription: "Click here to add your event description. Guests see this section once it has text.",
+    addYourDescription: "Click here to add your event description.",
     textSize: "Text size",
     textSizeHint: "Slide to make this line bigger or smaller than the theme's size.",
     textSizeReset: "Default size",

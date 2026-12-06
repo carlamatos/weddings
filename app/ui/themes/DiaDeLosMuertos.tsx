@@ -578,7 +578,7 @@ export default function DiaDeLosMuertos({
       <PapelPicado />
 
       {/* STORY */}
-      {(description || editSlots?.description) && (
+      {(description || editSlots?.description || sectionText?.['story.title']) && (
         <Reveal>
           <div id="story" className="section section-glow section-center">
             <PetalFall />

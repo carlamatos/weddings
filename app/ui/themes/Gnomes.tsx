@@ -729,7 +729,7 @@ export default function Gnomes({
       </div>
 
       {/* STORY — the watercolour gnome rocking, hearts floating up */}
-      {(description || editSlots?.description) && (
+      {(description || editSlots?.description || sectionText?.['story.title']) && (
         <div id="story" className="section story">
           <div className="story-grid">
             <div className="gnome-stage" aria-hidden="true">

@@ -514,7 +514,7 @@ export default function Champagne({
 
   const showVenue = location === 'address';
   const showVirtual = location === 'virtual' && url;
-  const hasStory = !!(description || editSlots?.description);
+  const hasStory = !!(description || editSlots?.description || sectionText?.['story.title']);
   const rsvpOn = showRsvp !== false;
   const textStyle: React.CSSProperties = { fontFamily: 'var(--cp-font-sans)', fontSize: 17, fontWeight: 300, lineHeight: 1.9, color: 'var(--cp-ink-soft)' };
   const gallery = galleryImages?.length ? galleryImages : demo ? DEFAULT_GALLERY_IMAGES : [];

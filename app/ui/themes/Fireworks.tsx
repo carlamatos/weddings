@@ -717,7 +717,7 @@ export default function Fireworks({
 
       <main>
         {/* STORY — on paper white, beside the champagne popping */}
-        {(description || editSlots?.description) && (
+        {(description || editSlots?.description || sectionText?.['story.title']) && (
           <section id="story" className="story on-light">
             <Reveal className="story-grid">
               <div>

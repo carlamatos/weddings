@@ -651,7 +651,7 @@ export default function HalloweenParty({
       </div>
 
       {/* STORY — the witch's hand creeps in from the left */}
-      {(description || editSlots?.description) && (
+      {(description || editSlots?.description || sectionText?.['story.title']) && (
         <div id="story" className="section section-charcoal section-center" style={{ paddingBottom: 230 }}>
           <Cobweb corner="tl" />
           <Cobweb corner="tr" size={130} />

@@ -308,7 +308,7 @@ export default function TerracottaHarvest({
       <BandDivider />
 
       {/* STORY */}
-      {(description || editSlots?.description) && (
+      {(description || editSlots?.description || sectionText?.['story.title']) && (
         <>
           <div id="story" className="section">
             <SectionText ctx={sectionTextCtx} k="story.eyebrow" className="section-label" fallback={t.ourStoryLabel} />

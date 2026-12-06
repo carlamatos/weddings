@@ -591,7 +591,7 @@ export default function BabyShowerBoy({
       </div>
 
       {/* STORY */}
-      {(description || editSlots?.description) && (
+      {(description || editSlots?.description || sectionText?.['story.title']) && (
         <Reveal>
           <div id="story" className="section section-white section-center">
             <div className="wrap">

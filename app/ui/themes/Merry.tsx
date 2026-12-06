@@ -698,7 +698,7 @@ export default function Merry({
       </div>
 
       {/* STORY — gold stars drifting over warm cream */}
-      {(description || editSlots?.description) && (
+      {(description || editSlots?.description || sectionText?.['story.title']) && (
         <div id="story" className="section story">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img className="mr-stars top" src={`${IMG}/stars.webp`} alt="" aria-hidden="true" />

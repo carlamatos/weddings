@@ -688,7 +688,7 @@ export default function Sprinkles({
 
   const showVenue = location === 'address';
   const showVirtual = location === 'virtual' && url;
-  const hasStory = !!(description || editSlots?.description);
+  const hasStory = !!(description || editSlots?.description || sectionText?.['story.title']);
   const rsvpOn = showRsvp !== false;
   const textStyle: React.CSSProperties = { fontFamily: 'var(--sp-font-sans)', fontSize: 17, fontWeight: 600, lineHeight: 1.8, color: 'var(--sp-ink-soft)' };
   const gallery = galleryImages?.length ? galleryImages : demo ? DEFAULT_GALLERY_IMAGES : [];
