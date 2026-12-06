@@ -7,7 +7,7 @@ import { siteUrl } from '@/app/lib/site-url';
 import { screenPage } from '@/app/lib/scam-screen';
 import { REPORT_REASONS, isReportReason, type ReportReason } from '@/app/lib/report-reasons';
 
-// "Report this page" (mygala.ca/report): a guest or an invitation's
+// "Report it" (mygala.ca/report, linked from invitation emails): an invitation’s
 // recipient tells the MyGala team about a scam or abuse. Emailed to the super
 // admins with the page, the reason and what they wrote; the page is also run
 // through the scam check again. A few per visitor per hour.
@@ -25,7 +25,7 @@ export async function POST(req: Request) {
   const details = typeof body?.details === 'string' ? body.details.trim().slice(0, 2000) : '';
   const email = typeof body?.email === 'string' ? body.email.trim().slice(0, 254) : '';
   const from = body?.from === 'email' ? 'an invitation email' : 'the event page';
-  if (!slug) return NextResponse.json({ error: 'Which page? Please open this form from the page’s “Report this page” link.' }, { status: 400 });
+  if (!slug) return NextResponse.json({ error: 'Which page? Please open this form from the “Report it” link in the invitation email.' }, { status: 400 });
 
   const res = await sql<{ id: number; slug: string; heading: string | null; status: string | null; owner_email: string | null; owner_name: string | null }>`
     SELECT up.id, up.slug, up.heading, up.status, u.email AS owner_email, u.name AS owner_name

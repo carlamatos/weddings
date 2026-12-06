@@ -32,7 +32,6 @@ import { heroStyleFromSettings } from '@/app/ui/themes/hero-style';
 import { isRsvpGuestListOnly } from '@/app/lib/rsvp-settings';
 import { mealOptionsFromSettings } from '@/app/lib/rsvp-meals';
 import { areGuestPhotosOn } from '@/app/lib/guest-photos';
-import ReportPageLink from '@/app/ui/report-page-link';
 
 interface EventData {
   id: string;
@@ -264,8 +263,6 @@ export default async function EventPage({ params }: { params: Promise<{ slug: st
         shareUrl={data.share_url}
         isLoggedIn={!!session?.user}
       />
-      {/* For guests: tells the MyGala team about a scam or abuse (app/ui/report-page-link.tsx). */}
-      {!isOwner && <ReportPageLink slug={data.slug} language={data.language} />}
     </>
   );
 }

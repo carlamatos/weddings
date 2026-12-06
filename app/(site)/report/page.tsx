@@ -3,16 +3,16 @@ import type { Metadata } from 'next';
 import ReportForm from '@/app/ui/report-form';
 
 // mygala.ca/report?page=<slug>[&from=email]: report an event page or an
-// invitation as a scam or abuse (app/api/report-page). Linked under every
-// event page and in invitation emails. Not indexed.
+// invitation as a scam or abuse (app/api/report-page). Linked from invitation
+// emails (no longer from the event pages themselves). Not indexed.
 
 export const metadata: Metadata = { title: 'Report a page', robots: { index: false, follow: false } };
 export const dynamic = 'force-dynamic';
 
 const T = {
-  en: { title: 'Report a page', lead: (name: string) => `Tell the MyGala team what’s wrong with “${name}”. We look at every report.`, missing: 'Open this form from the “Report this page” link on the page or in the email. You can also write to info@mygala.ca.' },
-  fr: { title: 'Signaler une page', lead: (name: string) => `Dites à l’équipe MyGala ce qui ne va pas avec « ${name} ». Nous examinons chaque signalement.`, missing: 'Ouvrez ce formulaire à partir du lien « Signaler cette page » sur la page ou dans le courriel. Vous pouvez aussi écrire à info@mygala.ca.' },
-  es: { title: 'Denunciar una página', lead: (name: string) => `Cuéntale al equipo de MyGala qué tiene de malo «${name}». Revisamos cada denuncia.`, missing: 'Abre este formulario desde el enlace «Denunciar esta página» en la página o en el correo. También puedes escribir a info@mygala.ca.' },
+  en: { title: 'Report a page', lead: (name: string) => `Tell the MyGala team what’s wrong with “${name}”. We look at every report.`, missing: 'Open this form from the “Report it” link in the invitation email. You can also write to info@mygala.ca.' },
+  fr: { title: 'Signaler une page', lead: (name: string) => `Dites à l’équipe MyGala ce qui ne va pas avec « ${name} ». Nous examinons chaque signalement.`, missing: 'Ouvrez ce formulaire à partir du lien « Signalez-le » dans le courriel d’invitation. Vous pouvez aussi écrire à info@mygala.ca.' },
+  es: { title: 'Denunciar una página', lead: (name: string) => `Cuéntale al equipo de MyGala qué tiene de malo «${name}». Revisamos cada denuncia.`, missing: 'Abre este formulario desde el enlace «Denúncialo» del correo de invitación. También puedes escribir a info@mygala.ca.' },
 } as const;
 
 export default async function ReportPage({ searchParams }: { searchParams: Promise<{ page?: string; from?: string }> }) {
