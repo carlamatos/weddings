@@ -1100,6 +1100,7 @@ a.dash-user-menu-item { box-sizing: border-box; text-decoration: none; }
 /* The banner's "Change banner" button sits below the sticky Edit / Preview bar. */
 .theme-edit-canvas .theme-banner-overlay { top: 72px; }
 .theme-edit-canvas[data-mode="preview"] .theme-edit-only { display: none; }
+.theme-empty-placeholder { display: inline-block; padding: 10px 16px; border: 1.5px dashed currentColor; border-radius: 10px; font-style: italic; opacity: 0.6; }
 /* An empty gallery isn't shown on the live page, so not in Preview either. */
 .theme-edit-canvas[data-mode="preview"] .section:has(.theme-gallery-empty) { display: none; }
 

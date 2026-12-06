@@ -1526,6 +1526,7 @@ export const en = {
     preview: 'Preview',
   },
   editableSlots: {
+    addYourDescription: "Click here to add your event description. Guests see this section once it has text.",
     textSize: "Text size",
     textSizeHint: "Slide to make this line bigger or smaller than the theme's size.",
     textSizeReset: "Default size",

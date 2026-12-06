@@ -1527,6 +1527,7 @@ export const es: DashText = {
     preview: 'Vista previa',
   },
   editableSlots: {
+    addYourDescription: "Haz clic aquí para añadir la descripción de tu evento. Los invitados ven esta sección cuando tiene texto.",
     textSize: "Tamaño del texto",
     textSizeHint: "Desliza para hacer esta línea más grande o más pequeña que el tamaño del tema.",
     textSizeReset: "Tamaño predeterminado",

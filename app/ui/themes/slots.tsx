@@ -733,7 +733,13 @@ export function EditableDescription({
 
   return (
     <span className="theme-editable" style={{ display: 'block' }} {...editTarget(startEdit, d.editableSlots.editStory)}>
-      <p ref={elRef} className={className} style={{ ...style, ...(color ? heroTextStyle(color) : {}), whiteSpace: 'pre-line' }} onClick={startEdit}>{current}</p>
+      <p ref={elRef} className={className} style={{ ...style, ...(color ? heroTextStyle(color) : {}), whiteSpace: 'pre-line' }} onClick={startEdit}>
+        {current || (
+          // Empty: guests don't see this section until it has text, so the
+          // editor shows a prompt to click (hidden in Preview).
+          <span className="theme-edit-only theme-empty-placeholder">{d.editableSlots.addYourDescription}</span>
+        )}
+      </p>
       {editing && (
         <TextSheet
           title={d.editableSlots.editYourStory}
