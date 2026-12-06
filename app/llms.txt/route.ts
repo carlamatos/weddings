@@ -4,7 +4,8 @@ import { FEATURES } from '@/app/lib/marketing/features';
 import { EVENT_TYPES } from '@/app/lib/marketing/events';
 import { BLOG_POSTS, postPath } from '@/app/lib/marketing/blog';
 import { HELP_GUIDES } from '@/app/lib/marketing/help';
-import { PLAN_FEATURES, PLAN_PRICE_PLUS_TAX, PLAN_TERM_MONTHS } from '@/app/lib/plans';
+import { PLAN_CURRENCY, PLAN_FEATURES, PLAN_PRICE_PLUS_TAX, PLAN_TERM_MONTHS } from '@/app/lib/plans';
+import { featurePriceLabel, SOLD_FEATURE_LIST } from '@/app/lib/plus-features';
 import { LIVE_PARTY_EN, LIVE_PARTY_ES } from '@/app/lib/marketing/live-party';
 import { INVITATION_LANDING_PAGES } from '@/app/lib/marketing/invitation-landing';
 import { TRY_INVITATION_PAGES } from '@/app/lib/marketing/try-invitation';
@@ -38,6 +39,8 @@ export function GET() {
     '',
     `- Free ($0): ${PLAN_FEATURES.free.join('; ')}.`,
     `- Live Party (${PLAN_PRICE_PLUS_TAX}, one-time, per event): ${PLAN_FEATURES.plus.join('; ')}.`,
+    // Live Party features also sold on their own (app/lib/plus-features.ts SOLD_FEATURES).
+    ...SOLD_FEATURE_LIST.map((f) => `- ${f.name} on its own (${featurePriceLabel(f, PLAN_CURRENCY)} + tax, one-time, per event, for ${PLAN_TERM_MONTHS} months, without Live Party): ${f.summary} Live Party includes it; buying Live Party later for the same page takes off what was paid for it.`),
     link('Live Party', '/live-party', 'everything the plan includes, with a video'),
     link('Pricing', '/pricing'),
     '',

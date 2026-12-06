@@ -5,7 +5,8 @@ import { sql } from '@vercel/postgres';
 import { planExpiryFromPayment } from '@/app/lib/plans';
 import { pagePath } from '@/app/lib/dashboard';
 import { enablePlusSetting } from '@/app/lib/plus-enable';
-import { isPageReturnPath } from '@/app/lib/plus-features';
+import { isFeatureKey, isPageReturnPath } from '@/app/lib/plus-features';
+import { recordFeaturePurchase } from '@/app/lib/page-features';
 
 export async function GET(req: NextRequest) {
   const session = await auth();
@@ -38,7 +39,10 @@ export async function GET(req: NextRequest) {
       const customerId = checkoutSession.customer as string | null;
       const pageId = checkoutSession.metadata?.pageId ? Number(checkoutSession.metadata.pageId) : null;
       const expiresAt = paidExpiry.toISOString();
-      await sql`
+      // One feature on its own: recorded for the page; the plan is unchanged.
+      const feature = isFeatureKey(checkoutSession.metadata?.feature);
+      if (feature) await recordFeaturePurchase(checkoutSession, paidExpiry);
+      else await sql`
         INSERT INTO user_plans (user_id, plan_type, plan_expires_at, stripe_customer_id, updated_at)
         VALUES (${session.user.id}, 'paid', ${expiresAt}, ${customerId}, NOW())
         ON CONFLICT (user_id) DO UPDATE
@@ -46,7 +50,7 @@ export async function GET(req: NextRequest) {
       `;
 
       if (pageId) {
-        await sql`
+        if (!feature) await sql`
           UPDATE user_page
           SET plan_type = 'paid', plan_expires_at = GREATEST(plan_expires_at, ${expiresAt}::timestamp), stripe_customer_id = ${customerId}
           WHERE id = ${pageId} AND user_id = ${session.user.id}

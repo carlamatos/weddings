@@ -3,8 +3,8 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { CheckIcon, LockClosedIcon, SparklesIcon, XMarkIcon } from '@heroicons/react/24/outline';
-import { PLUS_FEATURES } from '@/app/lib/plus-features';
-import { PLAN_PRICE_PLUS_TAX, PLAN_TERM_MONTHS } from '@/app/lib/plans';
+import { featurePriceLabel, PLUS_FEATURES, SOLD_FEATURES, sectionUnlocked } from '@/app/lib/plus-features';
+import { PLAN_CURRENCY, PLAN_PRICE_LABEL, PLAN_TERM_MONTHS } from '@/app/lib/plans';
 import { startPlusCheckout } from './upgrade-button';
 import { siteHref } from '@/app/lib/app-url';
 import { markPlusBoxOpened } from '@/app/lib/plus-interest-actions';
@@ -16,31 +16,50 @@ import { fill } from '@/app/lib/dash-text/fill';
 // domain) asks them to upgrade — by then the upgrade finishes their work
 // instead of selling them something. usePlus().ask(section) opens that ask.
 
-type Ask = { section: string; turnOn?: boolean };
-type PlusContext = { paid: boolean; expired: boolean; pageId?: number; ask: (a: Ask) => void };
+// Some Live Party features are also sold on their own (SOLD_FEATURES): the
+// ask then offers that feature alone beside Live Party, and has(section) is
+// true once it's bought.
 
-const Ctx = createContext<PlusContext>({ paid: true, expired: false, ask: () => {} });
+type Ask = { section: string; turnOn?: boolean };
+type PlusContext = {
+  paid: boolean; expired: boolean; pageId?: number; ask: (a: Ask) => void;
+  // Whether this section works for guests: Live Party, or bought on its own.
+  has: (section: string) => boolean;
+  // "$49.99 CAD", less what this page's own features already paid.
+  livePartyPrice: string;
+};
+
+const Ctx = createContext<PlusContext>({ paid: true, expired: false, ask: () => {}, has: () => true, livePartyPrice: PLAN_PRICE_LABEL });
 
 export function usePlus() {
   return useContext(Ctx);
 }
 
-export function PlusProvider({ pageId, paid, expired, children }: { pageId?: number; paid: boolean; expired: boolean; children: React.ReactNode }) {
+export function PlusProvider({ pageId, paid, expired, features = [], livePartyPrice = PLAN_PRICE_LABEL, children }: {
+  pageId?: number; paid: boolean; expired: boolean;
+  // The Live Party features this page bought on its own.
+  features?: string[];
+  livePartyPrice?: string;
+  children: React.ReactNode;
+}) {
   const [asking, setAsking] = useState<Ask | null>(null);
   const ask = useCallback((a: Ask) => setAsking(a), []);
-  const value = useMemo(() => ({ paid, expired, pageId, ask }), [paid, expired, pageId, ask]);
+  const featureList = features.join(',');
+  const has = useCallback((section: string) => sectionUnlocked(paid, featureList ? featureList.split(',') : [], section), [paid, featureList]);
+  const value = useMemo(() => ({ paid, expired, pageId, ask, has, livePartyPrice }), [paid, expired, pageId, ask, has, livePartyPrice]);
   return (
     <Ctx.Provider value={value}>
       {children}
-      {asking && pageId !== undefined && <UpgradeDialog pageId={pageId} expired={expired} {...asking} onClose={() => setAsking(null)} />}
+      {asking && pageId !== undefined && <UpgradeDialog pageId={pageId} expired={expired} livePartyPrice={livePartyPrice} {...asking} onClose={() => setAsking(null)} />}
     </Ctx.Provider>
   );
 }
 
-function UpgradeDialog({ pageId, section, turnOn, expired, onClose }: Ask & { pageId: number; expired: boolean; onClose: () => void }) {
+function UpgradeDialog({ pageId, section, turnOn, expired, livePartyPrice, onClose }: Ask & { pageId: number; expired: boolean; livePartyPrice: string; onClose: () => void }) {
   const d = useDashText();
   const feature = PLUS_FEATURES[section];
-  const [loading, setLoading] = useState(false);
+  const sold = SOLD_FEATURES[section];
+  const [loading, setLoading] = useState<'plus' | 'feature' | null>(null);
   const [error, setError] = useState('');
   const ref = useRef<HTMLDivElement>(null);
   const closeRef = useRef(onClose);
@@ -56,12 +75,13 @@ function UpgradeDialog({ pageId, section, turnOn, expired, onClose }: Ask & { pa
     return () => document.removeEventListener('keydown', onKey);
   }, []);
 
-  async function upgrade() {
-    setLoading(true);
+  // Live Party, or with `only`, this feature on its own.
+  async function upgrade(only = false) {
+    setLoading(only ? 'feature' : 'plus');
     setError('');
     const enable = turnOn ? feature?.setting : undefined;
-    if (!(await startPlusCheckout(pageId, { enable }))) {
-      setLoading(false);
+    if (!(await startPlusCheckout(pageId, { enable, feature: only ? sold?.key : undefined }))) {
+      setLoading(null);
       setError(d.plusGate.couldnTOpenCheckoutPlease);
     }
   }
@@ -82,15 +102,26 @@ function UpgradeDialog({ pageId, section, turnOn, expired, onClose }: Ask & { pa
         </p>
         <ul className="dash-plus-list">
           <li><CheckIcon />{d.plusGate.everyPlusFeatureForThis}</li>
-          <li><CheckIcon />{fill(d.plusGate.onePaymentOfForMonths, { PLAN_PRICE_PLUS_TAX, PLAN_TERM_MONTHS })}</li>
+          <li><CheckIcon />{fill(d.plusGate.onePaymentOfForMonths, { PLAN_PRICE_PLUS_TAX: `${livePartyPrice} + tax`, PLAN_TERM_MONTHS })}</li>
           <li><CheckIcon />{d.plusGate.youComeStraightBackHere}</li>
         </ul>
         <p className="dash-plus-more"><LivePartyLink /></p>
+        {sold && (
+          <div className="dash-plus-only">
+            <p>
+              <strong>{fill(d.plusGate.onlyThisFeature, { name })}</strong>{' '}
+              {fill(d.plusGate.onlyThisFeatureDetail, { price: featurePriceLabel(sold, PLAN_CURRENCY), months: PLAN_TERM_MONTHS })}
+            </p>
+            <button type="button" className="dash-plus-only-btn" onClick={() => upgrade(true)} disabled={loading !== null}>
+              {loading === 'feature' ? d.plusGate.openingCheckout : fill(d.plusGate.buyOnlyThis, { name })}
+            </button>
+          </div>
+        )}
         {error && <p className="dash-plus-error" role="alert">{error}</p>}
         <div className="dash-plus-actions">
           <button type="button" className="dash-plus-later" onClick={onClose}>{d.plusGate.notNow}</button>
-          <button type="button" className="dash-plus-go" onClick={upgrade} disabled={loading}>
-            {loading ? d.plusGate.openingCheckout : turnOn && feature?.setting ? fill(d.plusGate.andTurnItOn, { v1: expired ? d.plusGate.extend : d.plusGate.upgrade }) : expired ? d.plusGate.extendPlus : d.plusGate.upgradeToPlus}
+          <button type="button" className="dash-plus-go" onClick={() => upgrade()} disabled={loading !== null}>
+            {loading === 'plus' ? d.plusGate.openingCheckout : turnOn && feature?.setting ? fill(d.plusGate.andTurnItOn, { v1: expired ? d.plusGate.extend : d.plusGate.upgrade }) : expired ? d.plusGate.extendPlus : d.plusGate.upgradeToPlus}
           </button>
         </div>
       </div>
@@ -103,27 +134,34 @@ function UpgradeDialog({ pageId, section, turnOn, expired, onClose }: Ask & { pa
 // goes live. Nothing on a paid page.
 export function PlusSetupNote({ section }: { section: string }) {
   const d = useDashText();
-  const { paid, expired, pageId } = usePlus();
+  const { expired, pageId, has, ask } = usePlus();
   const [loading, setLoading] = useState(false);
-  if (paid) return null;
+  if (has(section)) return null;
   const feature = PLUS_FEATURES[section];
+  const sold = SOLD_FEATURES[section];
   return (
     <div className="dash-plus-note">
       <span className="dash-plus-badge">Live Party</span>
       <p>
         {expired ? <strong>{d.plusGate.yourPlusTermHasEnded} </strong> : <strong>{d.plusGate.setItAllUpNow} </strong>}
-        {feature?.setting
-          ? fill(d.plusGate.showsOnYourPageOnce, { name: feature.name })
-          : fill(d.plusGate.worksOnceThisEventIs, { v1: feature?.name ?? d.plusGate.this })}
+        {sold && feature
+          ? fill(d.plusGate.showsOnceBoughtOrPlus, { name: feature.name, price: featurePriceLabel(sold, PLAN_CURRENCY) })
+          : feature?.setting
+            ? fill(d.plusGate.showsOnYourPageOnce, { name: feature.name })
+            : fill(d.plusGate.worksOnceThisEventIs, { v1: feature?.name ?? d.plusGate.this })}
         {' '}<LivePartyLink />
       </p>
       <button
         type="button"
         className="dash-plus-note-btn"
         disabled={loading}
-        onClick={async () => { setLoading(true); if (!(await startPlusCheckout(pageId))) setLoading(false); }}
+        // A feature sold on its own: the ask offers it alone or Live Party.
+        onClick={async () => {
+          if (sold) { ask({ section }); return; }
+          setLoading(true); if (!(await startPlusCheckout(pageId))) setLoading(false);
+        }}
       >
-        {loading ? d.plusGate.openingCheckout : expired ? d.plusGate.extendPlus : d.plusGate.upgradeToPlus}
+        {loading ? d.plusGate.openingCheckout : sold ? d.plusGate.seeOptions : expired ? d.plusGate.extendPlus : d.plusGate.upgradeToPlus}
       </button>
     </div>
   );

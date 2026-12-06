@@ -51,6 +51,7 @@ export const FR_HOME = {
     { q: 'Mes invités ont-ils besoin d’un compte ou d’une appli ?', a: 'Non. Vos invités ouvrent simplement votre lien pour répondre, voir les détails ou ajouter leurs photos. Ils n’ont rien à créer ni à installer.' },
     { q: 'Qu’arrive-t-il à ma page après l’événement ?', a: `Elle reste en ligne comme souvenir. Les pages gratuites restent visibles, et les pages Live Party gardent toutes leurs fonctions pendant ${PLAN_TERM_MONTHS} mois à partir de votre achat.` },
     { q: 'Live Party est-il un abonnement ?', a: `Non. C’est un seul paiement de ${FR_PRICE} CAD plus taxes par événement, qui débloque toutes les fonctions pendant ${PLAN_TERM_MONTHS} mois. Aucun frais récurrent et votre carte n’est pas conservée.` },
+    { q: 'Puis-je acheter seulement Find Your Table ?', a: `Oui. Find Your Table coûte 9,99 $ CAD plus taxes à lui seul, un seul paiement par événement, pour ${PLAN_TERM_MONTHS} mois. Live Party l’inclut, et si vous passez à Live Party plus tard, le montant payé est déduit.` },
   ] satisfies Faq[],
   themes: [
     { slug: 'the-day', name: 'The Day', desc: 'Pivoines blanches, vert sauge et touches dorées. Classique et élégant, pour un mariage inoubliable.' },
@@ -85,7 +86,7 @@ export const FR_PLAN_FEATURES = {
     'Diaporama de photos en direct à l’écran',
     'Jusqu’à 500 photos de vos invités',
     'Diffusion en direct et demandes de chansons',
-    'Find Your Table, avec affiche à code QR',
+    'Find Your Table, avec affiche à code QR (aussi offert seul : 9,99 $ CAD)',
     'Rappels automatiques par courriel',
     'Commanditaires',
     'Page protégée par mot de passe',

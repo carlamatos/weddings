@@ -3,7 +3,8 @@ import type { Metadata } from 'next';
 import { FAQ_GROUPS } from '@/app/lib/marketing/faq';
 import { breadcrumbJsonLd, faqPageJsonLd, marketingMetadata, productJsonLd, webPageJsonLd } from '@/app/lib/marketing/seo';
 import type { SeoMeta } from '@/app/lib/marketing/types';
-import { PLAN_PRICE_PLUS_TAX, PLAN_TERM_MONTHS } from '@/app/lib/plans';
+import { PLAN_CURRENCY, PLAN_PRICE_PLUS_TAX, PLAN_TERM_MONTHS } from '@/app/lib/plans';
+import { featurePriceLabel, SOLD_FEATURE_LIST } from '@/app/lib/plus-features';
 import MarketingShell from '@/app/ui/marketing/marketing-shell';
 import { Breadcrumbs } from '@/app/ui/marketing/breadcrumbs';
 import { FinalCta } from '@/app/ui/marketing/content-blocks';
@@ -14,8 +15,8 @@ import { PricingCards } from '@/app/ui/marketing/pricing-cards';
 const SEO: SeoMeta = {
   title: 'MyGala Pricing: Free to Start, Live Party $49.99 Once per Event',
   description:
-    'MyGala pricing: create event pages free with every theme, RSVPs and invitations. Live Party is a one-time $49.99 CAD per event, not a subscription.',
-  keywords: ['MyGala pricing', 'event website pricing', 'free wedding website', 'wedding website cost', 'event page one-time payment', 'RSVP website price'],
+    'MyGala pricing: create event pages free with every theme, RSVPs and invitations. Live Party is a one-time $49.99 CAD per event, not a subscription, and Find Your Table is $9.99 CAD on its own.',
+  keywords: ['MyGala pricing', 'event website pricing', 'free wedding website', 'wedding website cost', 'event page one-time payment', 'RSVP website price', 'QR code seating chart price'],
 };
 
 export const metadata: Metadata = marketingMetadata(SEO, '/pricing');
@@ -46,6 +47,12 @@ const COMPARE: { label: string; href?: string; free: boolean | string; plus: boo
   { label: 'Priority support', free: false, plus: true },
 ];
 
+// A Live Party feature also sold on its own shows its price in the Free column.
+for (const f of SOLD_FEATURE_LIST) {
+  const row = COMPARE.find((r) => r.href === f.href);
+  if (row && row.free === false) row.free = `${featurePriceLabel(f, PLAN_CURRENCY)} on its own`;
+}
+
 function Cell({ value }: { value: boolean | string }) {
   if (typeof value === 'string') return <td>{value}</td>;
   return value
@@ -72,6 +79,9 @@ export default function PricingPage() {
           <p className="mk-lead">
             Every MyGala event page is free, with every theme, RSVPs, your guest list and invitations. <Link href="/live-party">Live Party</Link> is a single payment
             of {PLAN_PRICE_PLUS_TAX} per event that unlocks everything else for {PLAN_TERM_MONTHS} months. No subscription, no card kept on file.
+            {SOLD_FEATURE_LIST.map((f) => (
+              <span key={f.key}> Only need <Link href={f.href}>{f.name}</Link>? It&apos;s {featurePriceLabel(f, PLAN_CURRENCY)} + tax on its own.</span>
+            ))}
           </p>
         </div>
       </header>
@@ -113,6 +123,15 @@ export default function PricingPage() {
               <li><strong>One payment.</strong> You pay once at checkout. Nothing renews, so there is nothing to cancel.</li>
               <li><strong>{PLAN_TERM_MONTHS} months of everything.</strong> Plenty of time to plan, celebrate and collect the photos afterwards. When the term ends, your page stays online on the free plan, or you can extend Live Party with another single payment.</li>
               <li><strong>Upgrade any time.</strong> Start free and switch to Live Party when you need it. Everything you set up stays as it is.</li>
+              {SOLD_FEATURE_LIST.length > 0 && (
+                <li>
+                  <strong>Or just one feature.</strong>{' '}
+                  {SOLD_FEATURE_LIST.map((f, i) => (
+                    <span key={f.key}>{i > 0 && ', '}<Link href={f.href}>{f.name}</Link> is {featurePriceLabel(f, PLAN_CURRENCY)} + tax</span>
+                  ))}{' '}
+                  on its own, one-time for one event page, for {PLAN_TERM_MONTHS} months. If you upgrade to Live Party later, what you paid comes off the Live Party price.
+                </li>
+              )}
             </ul>
           </section>
 

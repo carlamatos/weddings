@@ -360,7 +360,7 @@ export const HELP_GUIDES: HelpGuide[] = [
       'Print the QR sign (one large sign, or four smaller cards per page) or download the code as a PNG.',
       'Scan it with your phone to test, then put it at the entrance, the welcome table or the bar.',
     ],
-    tips: ['You can seat everyone before upgrading. Only the guest lookup needs Live Party.'],
+    tips: ['You can seat everyone before paying. Only the guest lookup needs Find Your Table ($9.99 CAD on its own) or Live Party, which includes it.'],
     videoFrom: 'find-your-table',
     dashboard: { label: 'Open Find Your Table', path: '/dashboard/seating' },
     feature: 'find-your-table',

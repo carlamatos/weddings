@@ -7,6 +7,7 @@ import { LOCKED_PAGE_METADATA, mustShowPasswordGate } from '@/app/lib/page-gate'
 import { getTranslations } from '@/app/lib/translations';
 import { isPageOffline } from '@/app/lib/page-status';
 import { isSeatingOn } from '@/app/lib/seating';
+import { fetchPageFeatures, pageHasFeature } from '@/app/lib/page-features';
 import PagePasswordGate from '@/app/ui/page-password-gate';
 import PageUnavailable from '@/app/ui/page-unavailable';
 import FindTable from '@/app/ui/find-table';
@@ -33,7 +34,7 @@ export default async function CustomDomainFindTable({ params, searchParams }: {
   if (!page) notFound();
   if (isPageOffline(page.status || 'active')) return <PageUnavailable />;
   const isPaid = page.plan_type === 'paid';
-  const settings = await fetchPageSettings(page.id);
+  const [settings, features] = await Promise.all([fetchPageSettings(page.id), fetchPageFeatures(page.id)]);
   const t = getTranslations(page.language || 'en');
 
   if (await mustShowPasswordGate(page.id, settings, isPaid)) {
@@ -46,7 +47,7 @@ export default async function CustomDomainFindTable({ params, searchParams }: {
       heading={page.heading}
       bannerImage={page.banner_image || undefined}
       t={t}
-      on={isSeatingOn(settings, isPaid)}
+      on={isSeatingOn(settings, pageHasFeature(page, features, 'find_your_table'))}
       isOwner={false}
       backHref="/"
       query={typeof query.name === 'string' ? query.name : ''}

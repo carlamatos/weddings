@@ -7,7 +7,8 @@ import { recordDashboardVisit } from '@/app/lib/dashboard-visits';
 import { fetchPageSettings, listOwnedPages } from '@/app/lib/data';
 import { sectionStatus } from '@/app/lib/section-status';
 import { fetchSetupCounts, setupSteps } from '@/app/lib/setup-progress';
-import { isPagePaidAndLive, hasExpiredPlan } from '@/app/lib/plans';
+import { isPagePaidAndLive, hasExpiredPlan, PLAN_CURRENCY } from '@/app/lib/plans';
+import { fetchPageFeatures, livePartyPriceCents } from '@/app/lib/page-features';
 import { needsTotpChallenge } from '@/app/lib/require-verified';
 import SideNav from '@/app/ui/dashboard/sidenav';
 import TopNav from '@/app/ui/dashboard/topnav';
@@ -62,8 +63,12 @@ export default async function DashboardShell({
   // lapsed paid page to the free tier instead of deactivating it, so it
   // stays live at its URL.
   // On/off state of each section, shown beside it in the sidebar.
-  const [settings, counts] = page ? await Promise.all([fetchPageSettings(page.id), fetchSetupCounts(page.id)]) : [];
-  const status = page && settings ? sectionStatus(page, settings) : undefined;
+  // features: Live Party features this page bought on its own; and what
+  // Live Party costs it, less what those already paid.
+  const [settings, counts, features, livePartyCents] = page
+    ? await Promise.all([fetchPageSettings(page.id), fetchSetupCounts(page.id), fetchPageFeatures(page.id), isPagePaidAndLive(page) ? Promise.resolve(null) : livePartyPriceCents(page.id)])
+    : [];
+  const status = page && settings ? sectionStatus(page, settings, features) : undefined;
   // "Your page is 3/5 ready" at the top of the sidebar.
   const setup = page && counts ? setupSteps(page, counts, d.setupSteps) : undefined;
 
@@ -74,7 +79,13 @@ export default async function DashboardShell({
 
   return (
     <DashTextProvider text={d}>
-    <PlusProvider pageId={page ? Number(page.id) : undefined} paid={page ? isPagePaidAndLive(page) : true} expired={expired}>
+    <PlusProvider
+      pageId={page ? Number(page.id) : undefined}
+      paid={page ? isPagePaidAndLive(page) : true}
+      expired={expired}
+      features={features ?? []}
+      livePartyPrice={livePartyCents ? `$${(livePartyCents / 100).toFixed(2)} ${PLAN_CURRENCY}` : undefined}
+    >
     <div className={`dash dash-shell ${greatVibes.variable}`}>
       <SideNav pageId={page ? Number(page.id) : undefined} pageName={page?.heading} isPaid={page ? isPagePaidAndLive(page) : false} status={status} setup={setup} />
       <div className="dash-main">

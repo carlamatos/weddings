@@ -1071,6 +1071,11 @@ export const es: DashText = {
     extend: 'Extender',
     upgrade: 'Pasar a Live Party',
     this: 'Esto',
+    onlyThisFeature: "¿Solo necesitas {name}?",
+    onlyThisFeatureDetail: "Obtenlo por separado por {price} + impuestos, durante {months} meses, en esta página de evento. Si más adelante pasas a Live Party, lo que pagaste se descuenta.",
+    buyOnlyThis: "Obtener solo {name}",
+    showsOnceBoughtOrPlus: "{name} aparece en tu página cuando este evento lo tenga: por separado por {price}, o con Live Party.",
+    seeOptions: "Ver opciones",
   },
   potluckEntries: {
     removeSEntry: '¿Quitar la entrada de {name}?',

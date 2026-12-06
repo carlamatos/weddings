@@ -150,6 +150,7 @@ export const ES_HOME = {
     { q: '¿Mis invitados necesitan una cuenta o una aplicación?', a: 'No. Tus invitados solo abren tu enlace para confirmar su asistencia, ver los detalles o subir sus fotos. No tienen que registrarse ni instalar nada.' },
     { q: '¿Qué pasa con mi página después del evento?', a: `Se queda en línea como recuerdo. Las páginas gratis siguen visibles, y las páginas Live Party tienen todas las funciones durante ${PLAN_TERM_MONTHS} meses desde tu compra.` },
     { q: '¿Live Party es una suscripción?', a: `No. Es un solo pago de ${ES_PRICE} más impuestos por evento, que desbloquea todas las funciones durante ${PLAN_TERM_MONTHS} meses. Sin cargos recurrentes y sin guardar tu tarjeta.` },
+    { q: '¿Puedo comprar solo Find Your Table?', a: `Sí. Find Your Table cuesta $9.99 ${PLAN_CURRENCY} más impuestos por separado, un solo pago por evento, durante ${PLAN_TERM_MONTHS} meses. Live Party lo incluye, y si más adelante pasas a Live Party, lo que pagaste se descuenta.` },
   ] satisfies Faq[],
   themes: [
     { slug: 'alegria', name: 'Alegría', desc: 'Rosa, lila y dorado. Romántico y alegre, pensado para quinceañeras y dulces dieciséis.' },
@@ -249,7 +250,7 @@ export const ES_FEATURES = {
       id: 'mesas', short: 'Find Your Table', kicker: 'El gran día', plan: 'Live Party', video: 'mesas',
       title: 'Find Your Table: cada invitado encuentra su mesa',
       text: 'Acomoda a tus invitados en un plano de mesas, o pégalo desde una hoja de cálculo. En la entrada, tus invitados escanean un letrero, escriben su nombre y ven su mesa.',
-      bullets: ['Arrastra y suelta a tus invitados', 'Cambios al instante, nada que reimprimir', 'Cada invitado ve solo su mesa'],
+      bullets: ['Arrastra y suelta a tus invitados', 'Cambios al instante, nada que reimprimir', 'Cada invitado ve solo su mesa', `Por separado: $9.99 ${PLAN_CURRENCY}, o incluido en Live Party`],
     },
     {
       id: 'intercambio', short: 'Intercambio de regalos', kicker: 'Para la fiesta', plan: 'Gratis', video: 'intercambio',
@@ -299,7 +300,7 @@ export const ES_PLAN_FEATURES = {
     'Presentación de fotos en vivo para la pantalla',
     'Hasta 500 fotos de tus invitados',
     'Transmisión en vivo y peticiones de canciones',
-    'Find Your Table, con letrero de código QR',
+    'Find Your Table, con letrero de código QR (también por separado: $9.99 CAD)',
     'Recordatorios automáticos por correo',
     'Patrocinadores',
     'Página con contraseña',

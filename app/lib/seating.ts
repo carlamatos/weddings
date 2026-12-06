@@ -12,9 +12,10 @@ export const SEATING_TABLE_MAX = 60;
 export const SEATING_MAX_MATCHES = 6;
 export const SEATING_QUERY_MAX = 80;
 
-// Off until the host switches it on, and only on Live Party pages.
-export function isSeatingOn(settings: Record<string, string>, isPaid: boolean): boolean {
-  return isPaid && settings[SEATING_SETTING] === 'true';
+// Off until the host switches it on, and only on pages that have it: Live
+// Party, or Find Your Table bought on its own (pageHasFeature).
+export function isSeatingOn(settings: Record<string, string>, unlocked: boolean): boolean {
+  return unlocked && settings[SEATING_SETTING] === 'true';
 }
 
 // '' (no table) or the table's name as the host typed it, tidied.

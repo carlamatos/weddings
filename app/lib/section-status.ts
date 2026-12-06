@@ -10,6 +10,7 @@ import { areSongRequestsOn } from './song-requests';
 import { isGiftExchangeOn } from './gift-exchange';
 import { areGuestPhotosOn } from './guest-photos';
 import { isSeatingOn } from './seating';
+import { pageHasFeature } from './plus-features';
 import { areGuestMessagesOn } from './guest-messages';
 
 // Whether each dashboard section is currently ON for this page, keyed by the
@@ -18,14 +19,15 @@ import { areGuestMessagesOn } from './guest-messages';
 // page to be paid, and Potluck, Gift Exchange, Sponsors, Song Requests and
 // Password are off until switched on. Potluck, Gift Exchange, Custom
 // Sections and Registry are free on every page.
-export function sectionStatus(page: UserPage, settings: Record<string, string>): Record<string, boolean> {
+// features: the Live Party features this page bought on its own.
+export function sectionStatus(page: UserPage, settings: Record<string, string>, features: readonly string[] = []): Record<string, boolean> {
   const paid = isPagePaidAndLive(page);
   return {
     '/guest-list': isSectionOn(settings, 'show_rsvp'),
     '/potluck': isPotluckOn(settings),
     '/gift-exchange': isGiftExchangeOn(settings),
     '/guest-photos': areGuestPhotosOn(settings, paid),
-    '/seating': isSeatingOn(settings, paid),
+    '/seating': isSeatingOn(settings, pageHasFeature(page, features, 'find_your_table')),
     '/livestream': paid && !!livestreamFromSettings(settings, paid),
     '/song-requests': paid && areSongRequestsOn(settings),
     '/messages': paid && areGuestMessagesOn(settings),

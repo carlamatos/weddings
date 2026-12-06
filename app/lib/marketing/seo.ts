@@ -3,6 +3,7 @@ import { siteUrl } from '@/app/lib/site-url';
 import type { Faq, SeoMeta, Video } from './types';
 import { COMPANY } from '@/app/lib/company';
 import { PLAN_CURRENCY, PLAN_ONE_TIME_PRICE, PLAN_TERM_MONTHS } from '@/app/lib/plans';
+import { SOLD_FEATURE_LIST } from '@/app/lib/plus-features';
 
 // Metadata and structured data for the marketing content pages. Canonical
 // and Open Graph URLs are absolute on the main domain (NEXT_PUBLIC_SITE_URL).
@@ -183,6 +184,15 @@ export function productJsonLd() {
         description: `One-time payment per event page (not a subscription) that unlocks every Live Party feature for ${PLAN_TERM_MONTHS} months.`,
         url: absoluteUrl('/pricing'),
       },
+      // Live Party features also sold on their own (SOLD_FEATURES).
+      ...SOLD_FEATURE_LIST.map((f) => ({
+        '@type': 'Offer',
+        name: f.name,
+        price: f.price.toFixed(2),
+        priceCurrency: PLAN_CURRENCY,
+        description: `${f.summary} One-time payment per event page (not a subscription), on its own without Live Party, for ${PLAN_TERM_MONTHS} months.`,
+        url: absoluteUrl(f.href),
+      })),
     ],
   };
 }
