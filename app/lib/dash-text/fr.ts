@@ -1527,6 +1527,12 @@ export const fr: DashText = {
     preview: 'Aperçu',
   },
   editableSlots: {
+    font: "Police",
+    fontHint: "L’aperçu ci-dessous montre le résultat.",
+    themeFont: "Police du thème",
+    fontSerif: "Classique (avec empattements)",
+    fontSans: "Moderne (sans empattements)",
+    fontScript: "Manuscrite",
     addYourDescription: "Cliquez ici pour ajouter la description de votre événement. Les invités voient cette section dès qu’elle contient du texte.",
     textSize: "Taille du texte",
     textSizeHint: "Faites glisser pour agrandir ou réduire cette ligne par rapport à la taille du thème.",

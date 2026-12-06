@@ -10,7 +10,8 @@ import { compressImageFile, isHeicFile } from '@/app/lib/compress-image';
 import { isValidOptionalPhone, PHONE_INVALID_MESSAGE, PHONE_MAX_LENGTH } from '@/app/lib/phone';
 import { HERO_OBJECT_POSITIONS, heroMediaStyle, type HeroObjectPosition } from './hero-media';
 import { HeroOverlay, HERO_OVERLAY_DEFAULT_COLOR, isHeroOverlayColor, isHeroOverlayOpacity } from './hero-overlay';
-import { heroTextStyle, HERO_TEXT_SIZE_MAX, HERO_TEXT_SIZE_MIN, HERO_TEXT_SIZE_STEP, type HeroTextKey } from './hero-style';
+import { type HeroTextKey } from './hero-style';
+import { FONT_CHOICES, textLookStyle, TEXT_SIZE_MAX, TEXT_SIZE_MIN, TEXT_SIZE_STEP, type FontCategory } from './text-look';
 import HeroColorField from './HeroColorField';
 import EditSheet, { SheetField, SheetSection, TextPreview } from './EditSheet';
 import { useThemeLook, type ThemeLook } from './theme-look';
@@ -33,13 +34,19 @@ function saveHeroTextColor(pageId: number, key: HeroTextKey, color: string) {
   return updatePageSetting(pageId, `hero_${key}_color`, color);
 }
 
-// 100 (the theme's size) is stored as '' so the setting goes away.
-function saveHeroTextSize(pageId: number, key: HeroTextKey, size: number) {
-  return updatePageSetting(pageId, `hero_${key}_size`, size === 100 ? '' : String(size));
+// A text box's size (100 = the theme's, stored as '' so the setting goes
+// away) and font ('' = the theme's), app/ui/themes/text-look.ts.
+function saveTextSize(pageId: number, setting: string, size: number) {
+  return updatePageSetting(pageId, setting, size === 100 ? '' : String(size));
 }
+function saveTextFont(pageId: number, setting: string, font: string) {
+  return updatePageSetting(pageId, setting, font);
+}
+const heroSizeSetting = (key: HeroTextKey) => `hero_${key}_size`;
+const heroFontSetting = (key: HeroTextKey) => `hero_${key}_font`;
 
-// A banner line's text size, as a percentage of the theme's own size.
-function HeroSizeField({ id, value, onChange }: { id: string; value: number; onChange: (v: number) => void }) {
+// A text box's size, as a percentage of the theme's own size.
+function TextSizeField({ id, value, onChange }: { id: string; value: number; onChange: (v: number) => void }) {
   const d = useDashText();
   return (
     <SheetField label={d.editableSlots.textSize} htmlFor={id} hint={d.editableSlots.textSizeHint}>
@@ -48,9 +55,9 @@ function HeroSizeField({ id, value, onChange }: { id: string; value: number; onC
           id={id}
           type="range"
           className="theme-sheet-range"
-          min={HERO_TEXT_SIZE_MIN}
-          max={HERO_TEXT_SIZE_MAX}
-          step={HERO_TEXT_SIZE_STEP}
+          min={TEXT_SIZE_MIN}
+          max={TEXT_SIZE_MAX}
+          step={TEXT_SIZE_STEP}
           value={value}
           onChange={(e) => onChange(Number(e.target.value))}
           aria-valuetext={`${value}%`}
@@ -60,6 +67,31 @@ function HeroSizeField({ id, value, onChange }: { id: string; value: number; onC
           {d.editableSlots.textSizeReset}
         </button>
       </div>
+    </SheetField>
+  );
+}
+
+// A text box's font: the theme's own, or one of FONT_CHOICES (each listed in
+// its own font where the browser allows; the preview below shows it).
+function TextFontField({ id, value, onChange }: { id: string; value: string; onChange: (v: string) => void }) {
+  const d = useDashText();
+  const groups: [FontCategory, string][] = [
+    ['serif', d.editableSlots.fontSerif],
+    ['sans', d.editableSlots.fontSans],
+    ['script', d.editableSlots.fontScript],
+  ];
+  return (
+    <SheetField label={d.editableSlots.font} htmlFor={id} hint={d.editableSlots.fontHint}>
+      <select id={id} className="theme-sheet-input" value={value} onChange={(e) => onChange(e.target.value)}>
+        <option value="">{d.editableSlots.themeFont}</option>
+        {groups.map(([cat, label]) => (
+          <optgroup key={cat} label={label}>
+            {FONT_CHOICES.filter((f) => f.category === cat).map((f) => (
+              <option key={f.key} value={f.key} style={{ fontFamily: f.family }}>{f.label}</option>
+            ))}
+          </optgroup>
+        ))}
+      </select>
     </SheetField>
   );
 }
@@ -81,6 +113,8 @@ function TextSheet({
   setColor,
   size,
   setSize,
+  font,
+  setFont,
   previewLarge,
   onSave,
   onClose,
@@ -99,8 +133,10 @@ function TextSheet({
   maxLength?: number;
   color?: string;
   setColor?: (v: string) => void;
-  size?: number; // banner text size in % (with setSize, shows the size slider)
+  size?: number; // text size in % (with setSize, shows the size slider)
   setSize?: (v: number) => void;
+  font?: string; // font key, '' = the theme's (with setFont, shows the font list)
+  setFont?: (v: string) => void;
   previewLarge?: boolean;
   onSave: () => void;
   onClose: () => void;
@@ -148,8 +184,9 @@ function TextSheet({
             current={look?.colorHex ?? look?.color}
             hint={d.editableSlots.clickTheColourSquareTo}
           />
-          {setSize && <HeroSizeField id={`${id}-size`} value={size ?? 100} onChange={setSize} />}
-          <TextPreview text={draft} color={color ?? ''} look={look} large={previewLarge} size={size} />
+          {setFont && <TextFontField id={`${id}-font`} value={font ?? ''} onChange={setFont} />}
+          {setSize && <TextSizeField id={`${id}-size`} value={size ?? 100} onChange={setSize} />}
+          <TextPreview text={draft} color={color ?? ''} look={look} large={previewLarge} size={size} font={font} />
         </>
       )}
       {extra}
@@ -184,12 +221,14 @@ export function EditableHeroEyebrow({
   value,
   initialColor = '',
   initialSize = 100,
+  initialFont = '',
   className = 'hero-eyebrow',
 }: {
   pageId: number;
   value: string;
   initialColor?: string; // owner's text colour; '' = the theme's
   initialSize?: number; // owner's text size in %; 100 = the theme's
+  initialFont?: string; // owner's font key; '' = the theme's
   className?: string;
 }) {
   const d = useDashText();
@@ -200,6 +239,8 @@ export function EditableHeroEyebrow({
   const [draftColor, setDraftColor] = useState(initialColor);
   const [size, setSize] = useState(initialSize);
   const [draftSize, setDraftSize] = useState(initialSize);
+  const [font, setFont] = useState(initialFont);
+  const [draftFont, setDraftFont] = useState(initialFont);
   const [elRef, readLook] = useThemeLook<HTMLParagraphElement>();
   const [look, setLook] = useState<ThemeLook>();
   const [, startTransition] = useTransition();
@@ -209,6 +250,7 @@ export function EditableHeroEyebrow({
     setDraft(current);
     setDraftColor(color);
     setDraftSize(size);
+    setDraftFont(font);
     setEditing(true);
   };
 
@@ -223,13 +265,17 @@ export function EditableHeroEyebrow({
     }
     if (draftSize !== size) {
       setSize(draftSize);
-      startTransition(() => saveHeroTextSize(pageId, 'eyebrow', draftSize));
+      startTransition(() => saveTextSize(pageId, heroSizeSetting('eyebrow'), draftSize));
+    }
+    if (draftFont !== font) {
+      setFont(draftFont);
+      startTransition(() => saveTextFont(pageId, heroFontSetting('eyebrow'), draftFont));
     }
   };
 
   return (
     <span className="theme-editable" style={{ display: 'block' }} {...editTarget(startEdit, d.editableSlots.editTopLine)}>
-      <p ref={elRef} className={className} style={{ whiteSpace: 'pre-line', ...heroTextStyle(color, size) }} onClick={startEdit}>{current}</p>
+      <p ref={elRef} className={className} style={{ whiteSpace: 'pre-line', ...textLookStyle(color, size, font) }} onClick={startEdit}>{current}</p>
       {editing && (
         <TextSheet
           title={d.editableSlots.editTheLineAboveThe}
@@ -244,6 +290,8 @@ export function EditableHeroEyebrow({
           setColor={setDraftColor}
           size={draftSize}
           setSize={setDraftSize}
+          font={draftFont}
+          setFont={setDraftFont}
           onSave={save}
           onClose={() => setEditing(false)}
         />
@@ -262,6 +310,8 @@ export function EditableSectionText({
   as: Tag,
   value,
   initialColor = '',
+  initialSize = 100,
+  initialFont = '',
   fallback,
   className,
   style,
@@ -273,6 +323,8 @@ export function EditableSectionText({
   as: 'p' | 'h2';
   value: string;
   initialColor?: string; // owner's colour for this heading; '' = the theme's
+  initialSize?: number; // owner's size in %; 100 = the theme's
+  initialFont?: string; // owner's font key; '' = the theme's
   fallback: string;
   className?: string;
   style?: React.CSSProperties;
@@ -285,6 +337,10 @@ export function EditableSectionText({
   const [draft, setDraft] = useState(value || fallback);
   const [color, setColor] = useState(initialColor);
   const [draftColor, setDraftColor] = useState(initialColor);
+  const [size, setSize] = useState(initialSize);
+  const [draftSize, setDraftSize] = useState(initialSize);
+  const [font, setFont] = useState(initialFont);
+  const [draftFont, setDraftFont] = useState(initialFont);
   const [elRef, readLook] = useThemeLook<HTMLParagraphElement & HTMLHeadingElement>();
   const [look, setLook] = useState<ThemeLook>();
   const [, startTransition] = useTransition();
@@ -293,6 +349,8 @@ export function EditableSectionText({
     setLook(readLook());
     setDraft(current || fallback);
     setDraftColor(color);
+    setDraftSize(size);
+    setDraftFont(font);
     setEditing(true);
   };
 
@@ -305,6 +363,14 @@ export function EditableSectionText({
       setColor(draftColor);
       startTransition(() => updatePageSetting(pageId, `color:${k}`, draftColor));
     }
+    if (draftSize !== size) {
+      setSize(draftSize);
+      startTransition(() => saveTextSize(pageId, `size:${k}`, draftSize));
+    }
+    if (draftFont !== font) {
+      setFont(draftFont);
+      startTransition(() => saveTextFont(pageId, `font:${k}`, draftFont));
+    }
     startTransition(async () => {
       const saved = await updateSectionText(pageId, k, v);
       if (saved !== null) setCurrent(saved);
@@ -315,7 +381,7 @@ export function EditableSectionText({
 
   return (
     <span className="theme-editable" style={{ display: 'block' }} {...editTarget(startEdit, Tag === 'h2' ? d.editableSlots.editSectionTitle : d.editableSlots.editHeading)}>
-      <Tag ref={elRef} className={className} style={color ? { ...style, ...heroTextStyle(color) } : style} onClick={startEdit} data-section-heading={section}>{icon}{current || fallback}</Tag>
+      <Tag ref={elRef} className={className} style={{ ...style, ...textLookStyle(color, size, font) }} onClick={startEdit} data-section-heading={section}>{icon}{current || fallback}</Tag>
       {editing && (
         <TextSheet
           title={isTitle ? d.editableSlots.editThisSectionSTitle : d.editableSlots.editThisSectionSHeading}
@@ -328,6 +394,10 @@ export function EditableSectionText({
           maxLength={SECTION_TEXT_MAX_LENGTH}
           color={draftColor}
           setColor={setDraftColor}
+          size={draftSize}
+          setSize={setDraftSize}
+          font={draftFont}
+          setFont={setDraftFont}
           previewLarge={isTitle}
           onSave={() => saveValue(draft)}
           onClose={() => setEditing(false)}
@@ -349,12 +419,14 @@ export function EditableHeroName({
   value,
   initialColor = '',
   initialSize = 100,
+  initialFont = '',
   className = 'hero-name',
 }: {
   pageId: number;
   value: string;
   initialColor?: string; // owner's text colour; '' = the theme's
   initialSize?: number; // owner's text size in %; 100 = the theme's
+  initialFont?: string; // owner's font key; '' = the theme's
   className?: string;
 }) {
   const d = useDashText();
@@ -365,6 +437,8 @@ export function EditableHeroName({
   const [draftColor, setDraftColor] = useState(initialColor);
   const [size, setSize] = useState(initialSize);
   const [draftSize, setDraftSize] = useState(initialSize);
+  const [font, setFont] = useState(initialFont);
+  const [draftFont, setDraftFont] = useState(initialFont);
   const [elRef, readLook] = useThemeLook<HTMLHeadingElement>();
   const [look, setLook] = useState<ThemeLook>();
   const [, startTransition] = useTransition();
@@ -374,6 +448,7 @@ export function EditableHeroName({
     setDraft(current);
     setDraftColor(color);
     setDraftSize(size);
+    setDraftFont(font);
     setEditing(true);
   };
 
@@ -388,13 +463,17 @@ export function EditableHeroName({
     }
     if (draftSize !== size) {
       setSize(draftSize);
-      startTransition(() => saveHeroTextSize(pageId, 'name', draftSize));
+      startTransition(() => saveTextSize(pageId, heroSizeSetting('name'), draftSize));
+    }
+    if (draftFont !== font) {
+      setFont(draftFont);
+      startTransition(() => saveTextFont(pageId, heroFontSetting('name'), draftFont));
     }
   };
 
   return (
     <span className="theme-editable" style={{ display: 'block' }} {...editTarget(startEdit, d.editableSlots.editTitle)}>
-      <h1 ref={elRef} className={className} style={{ whiteSpace: 'pre-line', ...heroTextStyle(color, size) }} onClick={startEdit}>{current}</h1>
+      <h1 ref={elRef} className={className} style={{ whiteSpace: 'pre-line', ...textLookStyle(color, size, font) }} onClick={startEdit}>{current}</h1>
       {editing && (
         <TextSheet
           title={d.editableSlots.editYourEventSMain}
@@ -410,6 +489,8 @@ export function EditableHeroName({
           setColor={setDraftColor}
           size={draftSize}
           setSize={setDraftSize}
+          font={draftFont}
+          setFont={setDraftFont}
           previewLarge
           onSave={save}
           onClose={() => setEditing(false)}
@@ -449,6 +530,7 @@ export function EditableHeroDate({
   className = 'hero-date',
   initialColor = '',
   initialSize = 100,
+  initialFont = '',
   displayText,
   eventDate,
   eventTime,
@@ -468,6 +550,7 @@ export function EditableHeroDate({
   className?: string;
   initialColor?: string; // owner's text colour; '' = the theme's
   initialSize?: number; // owner's text size in %; 100 = the theme's
+  initialFont?: string; // owner's font key; '' = the theme's
   displayText: string;
   eventDate?: string;
   eventTime?: string;
@@ -487,6 +570,8 @@ export function EditableHeroDate({
   const [dColor, setDColor] = useState(initialColor);
   const [size, setSize] = useState(initialSize);
   const [dSize, setDSize] = useState(initialSize);
+  const [font, setFont] = useState(initialFont);
+  const [dFont, setDFont] = useState(initialFont);
   const [elRef, readLook] = useThemeLook<HTMLParagraphElement>();
   const [look, setLook] = useState<ThemeLook>();
   const [, startTransition] = useTransition();
@@ -553,7 +638,11 @@ export function EditableHeroDate({
     }
     if (dSize !== size) {
       setSize(dSize);
-      startTransition(() => saveHeroTextSize(pageId, 'date', dSize));
+      startTransition(() => saveTextSize(pageId, heroSizeSetting('date'), dSize));
+    }
+    if (dFont !== font) {
+      setFont(dFont);
+      startTransition(() => saveTextFont(pageId, heroFontSetting('date'), dFont));
     }
     startTransition(() =>
       updateEventDateTime(pageId, {
@@ -568,7 +657,7 @@ export function EditableHeroDate({
     );
   };
 
-  const openDialog = () => { if (!asButton) setLook(readLook()); setDColor(color); setDSize(size); setOpen(true); };
+  const openDialog = () => { if (!asButton) setLook(readLook()); setDColor(color); setDSize(size); setDFont(font); setOpen(true); };
   useOpenEditor('location', openDialog);
 
   return (
@@ -582,7 +671,7 @@ export function EditableHeroDate({
           <CalendarDaysIcon aria-hidden="true" />{d.editableSlots.editDateLocation}
         </button>
       ) : (
-        <p ref={elRef} className={className} style={heroTextStyle(color, size)} onClick={openDialog}>{currentText}</p>
+        <p ref={elRef} className={className} style={textLookStyle(color, size, font)} onClick={openDialog}>{currentText}</p>
       )}
 
       {open && (
@@ -678,8 +767,9 @@ export function EditableHeroDate({
               current={look?.colorHex ?? look?.color}
               hint={d.editableSlots.clickTheColourSquareTo2}
             />
-            <HeroSizeField id="hd-size" value={dSize} onChange={setDSize} />
-            <TextPreview text={previewText || currentText} color={dColor} look={look} size={dSize} />
+            <TextFontField id="hd-font" value={dFont} onChange={setDFont} />
+            <TextSizeField id="hd-size" value={dSize} onChange={setDSize} />
+            <TextPreview text={previewText || currentText} color={dColor} look={look} size={dSize} font={dFont} />
           </SheetSection>}
         </EditSheet>
       )}
@@ -693,12 +783,16 @@ export function EditableDescription({
   pageId,
   value,
   initialColor = '',
+  initialSize = 100,
+  initialFont = '',
   className,
   style,
 }: {
   pageId: number;
   value: string;
   initialColor?: string; // owner's colour for the story text; '' = the theme's
+  initialSize?: number; // owner's size in %; 100 = the theme's
+  initialFont?: string; // owner's font key; '' = the theme's
   className?: string;
   style?: React.CSSProperties;
 }) {
@@ -708,6 +802,10 @@ export function EditableDescription({
   const [draft, setDraft] = useState(value);
   const [color, setColor] = useState(initialColor);
   const [draftColor, setDraftColor] = useState(initialColor);
+  const [size, setSize] = useState(initialSize);
+  const [draftSize, setDraftSize] = useState(initialSize);
+  const [font, setFont] = useState(initialFont);
+  const [draftFont, setDraftFont] = useState(initialFont);
   const [elRef, readLook] = useThemeLook<HTMLParagraphElement>();
   const [look, setLook] = useState<ThemeLook>();
   const [, startTransition] = useTransition();
@@ -716,6 +814,8 @@ export function EditableDescription({
     setLook(readLook());
     setDraft(current);
     setDraftColor(color);
+    setDraftSize(size);
+    setDraftFont(font);
     setEditing(true);
   };
   useOpenEditor('description', startEdit);
@@ -728,12 +828,20 @@ export function EditableDescription({
       setColor(draftColor);
       startTransition(() => updatePageSetting(pageId, 'story_text_color', draftColor));
     }
+    if (draftSize !== size) {
+      setSize(draftSize);
+      startTransition(() => saveTextSize(pageId, 'story_text_size', draftSize));
+    }
+    if (draftFont !== font) {
+      setFont(draftFont);
+      startTransition(() => saveTextFont(pageId, 'story_text_font', draftFont));
+    }
     startTransition(() => updateDescription(pageId, v));
   };
 
   return (
     <span className="theme-editable" style={{ display: 'block' }} {...editTarget(startEdit, d.editableSlots.editStory)}>
-      <p ref={elRef} className={className} style={{ ...style, ...(color ? heroTextStyle(color) : {}), whiteSpace: 'pre-line' }} onClick={startEdit}>
+      <p ref={elRef} className={className} style={{ ...style, ...textLookStyle(color, size, font), whiteSpace: 'pre-line' }} onClick={startEdit}>
         {current || (
           // Empty: guests don't see this section until it has text, so the
           // editor shows a prompt to click (hidden in Preview).
@@ -754,6 +862,10 @@ export function EditableDescription({
           look={look}
           color={draftColor}
           setColor={setDraftColor}
+          size={draftSize}
+          setSize={setDraftSize}
+          font={draftFont}
+          setFont={setDraftFont}
           onSave={save}
           onClose={() => setEditing(false)}
         />

@@ -7,6 +7,7 @@
 // made bigger or smaller than the theme's size.
 
 import type React from 'react';
+import { fontFrom, isTextSize, textLookStyle, TEXT_SIZE_MAX, TEXT_SIZE_MIN, TEXT_SIZE_STEP } from './text-look';
 
 export type HeroTextKey = 'eyebrow' | 'name' | 'date';
 export type HeroButtonKey = 'rsvp' | 'story' | 'photos';
@@ -20,14 +21,16 @@ export type HeroStyle = {
   text: Partial<Record<HeroTextKey, string>>;
   // Text size as a percentage of the theme's own size (100 = unchanged).
   size?: Partial<Record<HeroTextKey, number>>;
+  font?: Partial<Record<HeroTextKey, string>>; // a FONT_CHOICES key (text-look.ts)
   buttons: Partial<Record<HeroButtonKey, HeroButtonStyle>>;
 };
 
 export const heroTextColorSetting = (key: HeroTextKey) => `hero_${key}_color`;
 export const heroTextSizeSetting = (key: HeroTextKey) => `hero_${key}_size`;
-export const HERO_TEXT_SIZE_MIN = 50;
-export const HERO_TEXT_SIZE_MAX = 200;
-export const HERO_TEXT_SIZE_STEP = 5;
+export const heroTextFontSetting = (key: HeroTextKey) => `hero_${key}_font`;
+export const HERO_TEXT_SIZE_MIN = TEXT_SIZE_MIN;
+export const HERO_TEXT_SIZE_MAX = TEXT_SIZE_MAX;
+export const HERO_TEXT_SIZE_STEP = TEXT_SIZE_STEP;
 export const heroButtonSetting = (key: HeroButtonKey, part: 'label' | 'bg' | 'color') => `hero_btn_${key}_${part}`;
 
 export function isHeroColor(v: unknown): v is string {
@@ -35,11 +38,7 @@ export function isHeroColor(v: unknown): v is string {
 }
 
 // A text size: a whole percentage from 50 to 200, as stored ('' = theme's).
-export function isHeroTextSize(v: unknown): v is string {
-  if (typeof v !== 'string' || !/^\d{2,3}$/.test(v)) return false;
-  const n = Number(v);
-  return n >= HERO_TEXT_SIZE_MIN && n <= HERO_TEXT_SIZE_MAX;
-}
+export const isHeroTextSize = isTextSize;
 
 export function isHeroButtonKey(v: unknown): v is HeroButtonKey {
   return v === 'rsvp' || v === 'story' || v === 'photos';
@@ -53,11 +52,14 @@ export function heroStyleFromSettings(settings: Record<string, string>): HeroSty
   const color = (name: string) => (isHeroColor(settings[name]) ? settings[name] : undefined);
   const text: HeroStyle['text'] = {};
   const size: NonNullable<HeroStyle['size']> = {};
+  const font: NonNullable<HeroStyle['font']> = {};
   for (const k of HERO_TEXT_KEYS) {
     const c = color(heroTextColorSetting(k));
     if (c) text[k] = c;
     const sz = settings[heroTextSizeSetting(k)];
     if (isHeroTextSize(sz) && sz !== '100') size[k] = Number(sz);
+    const f = fontFrom(settings[heroTextFontSetting(k)]);
+    if (f) font[k] = f;
   }
   const buttons: HeroStyle['buttons'] = {};
   for (const k of HERO_BUTTON_KEYS) {
@@ -66,20 +68,12 @@ export function heroStyleFromSettings(settings: Record<string, string>): HeroSty
     const c = color(heroButtonSetting(k, 'color'));
     if (label || bg || c) buttons[k] = { label, bg, color: c };
   }
-  return { text, size, buttons };
+  return { text, size, font, buttons };
 }
 
-// Text colour and size for an eyebrow / name / date. The colour also sets the
-// text fill so a theme that paints its heading with a gradient shows it. The
-// size scales the line with `zoom`, so it works on top of whatever font size
-// (often responsive) the theme gives it, in every theme alike.
-export function heroTextStyle(color?: string, size?: number): React.CSSProperties | undefined {
-  const scaled = size && size !== 100 ? size / 100 : undefined;
-  if (!color && !scaled) return undefined;
-  return {
-    ...(color ? { color, WebkitTextFillColor: color } : {}),
-    ...(scaled ? { zoom: scaled } : {}),
-  };
+// Text colour, size and font for an eyebrow / name / date (text-look.ts).
+export function heroTextStyle(color?: string, size?: number, font?: string): React.CSSProperties | undefined {
+  return textLookStyle(color, size, font);
 }
 
 // A button colour fills the button (outline buttons become filled) and

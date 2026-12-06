@@ -1527,6 +1527,12 @@ export const es: DashText = {
     preview: 'Vista previa',
   },
   editableSlots: {
+    font: "Fuente",
+    fontHint: "La vista previa de abajo muestra cómo se ve.",
+    themeFont: "Fuente del tema",
+    fontSerif: "Clásica (con serifa)",
+    fontSans: "Moderna (sin serifa)",
+    fontScript: "Manuscrita",
     addYourDescription: "Haz clic aquí para añadir la descripción de tu evento. Los invitados ven esta sección cuando tiene texto.",
     textSize: "Tamaño del texto",
     textSizeHint: "Desliza para hacer esta línea más grande o más pequeña que el tamaño del tema.",

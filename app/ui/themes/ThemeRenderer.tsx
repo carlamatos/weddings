@@ -8,6 +8,7 @@ import HappeningNow from './happening-now';
 import SectionBackgrounds from './SectionBackgrounds';
 import { EARLY_STYLE_ID, sectionBackgroundsScript } from './section-backgrounds-early';
 import type { SectionBackgrounds as SectionBgValues } from '@/app/lib/section-background';
+import { fontFrom, googleFontsHref, textLookCss, textSizeFrom } from './text-look';
 
 interface ThemeRendererProps extends ThemeProps {
   themeSlug?: string;
@@ -25,22 +26,33 @@ interface ThemeRendererProps extends ThemeProps {
   sectionBackgrounds?: SectionBgValues;
   // The owner's colour for the story text (#rrggbb); unset = the theme's.
   storyTextColor?: string;
+  // The owner's size (%) and font for the story text, as stored (text-look.ts).
+  storyTextSize?: string;
+  storyTextFont?: string;
+  // The fonts the owner picked anywhere on the page, loaded from Google Fonts.
+  fontKeys?: string[];
 }
 
-export default function ThemeRenderer({ themeSlug, rsvpGuestListOnly = false, rsvpMeals = null, rsvpAskSong = false, rsvpForm, guestMessagesOn = false, sectionBackgrounds, storyTextColor, ...props }: ThemeRendererProps) {
+export default function ThemeRenderer({ themeSlug, rsvpGuestListOnly = false, rsvpMeals = null, rsvpAskSong = false, rsvpForm, guestMessagesOn = false, sectionBackgrounds, storyTextColor, storyTextSize, storyTextFont, fontKeys, ...props }: ThemeRendererProps) {
   const { Page } = getTheme(themeSlug);
   const hasBackgrounds = !!sectionBackgrounds && Object.keys(sectionBackgrounds).length > 0;
   // On the guests' page the backgrounds go on as the page is read (before
   // it's first painted), not after it loads; the editor does it in React.
   const early = hasBackgrounds && !props.sectionTextPageId;
+  const fontsHref = googleFontsHref(fontKeys ?? []);
+  // The story text's colour, size and font: every theme marks its story
+  // paragraph (the editor styles its own).
+  const storyCss = props.sectionTextPageId ? '' : textLookCss(
+    storyTextColor && /^#[0-9a-f]{6}$/i.test(storyTextColor) ? storyTextColor : undefined,
+    textSizeFrom(storyTextSize),
+    fontFrom(storyTextFont),
+  );
   return (
     <LiveOptionsProvider messagesOn={guestMessagesOn} language={props.language || 'en'}>
     <RsvpOptionsProvider guestListOnly={rsvpGuestListOnly} meals={rsvpMeals} giftExchange={!!props.giftExchange && !props.giftExchange.drawn} askSong={rsvpAskSong} form={rsvpForm}
       ownPage={!props.isPaid && !props.sectionTextPageId && props.userPageId ? ownPageLinks(themeSlug, props.language) : null}>
-      {/* The story text's colour: every theme marks its story paragraph (the editor colours its own). */}
-      {storyTextColor && /^#[0-9a-f]{6}$/i.test(storyTextColor) && !props.sectionTextPageId && (
-        <style>{`[data-mg-theme] [data-story-text]{color:${storyTextColor}!important;-webkit-text-fill-color:${storyTextColor}!important}`}</style>
-      )}
+      {fontsHref && <link rel="stylesheet" href={fontsHref} />}
+      {storyCss && <style>{`[data-mg-theme] [data-story-text]{${storyCss}}`}</style>}
       {/* Filled by the early script below; emptied once SectionBackgrounds has taken over. */}
       {early && <style id={EARLY_STYLE_ID} dangerouslySetInnerHTML={{ __html: '' }} suppressHydrationWarning />}
       {/* The theme is the first element in here: the script and SectionBackgrounds find it from their place, right after. */}

@@ -1,3 +1,4 @@
+import { ALL_FONT_KEYS, fontFrom, textSizeFrom, withCustomSectionLooks } from '@/app/ui/themes/text-look';
 import { fetchGalleryImages, fetchGuestPhotos, fetchGuestSongs, fetchPageSettings, fetchEventProgram, isSectionOn, fetchPlusContent, registryProps, potluckProps, giftExchangeProps } from '@/app/lib/data';
 import { heroEyebrowDefault, isDefaultHeroEyebrow } from '@/app/ui/themes/hero-eyebrow';
 import { areGuestMessagesOn } from '@/app/lib/guest-messages';
@@ -101,6 +102,7 @@ export default async function Page({ params }: { params: Promise<{ pageId: strin
     displayText: heroDateText,
     initialColor: heroStyle.text.date,
     initialSize: heroStyle.size?.date,
+    initialFont: heroStyle.font?.date,
     eventDate: userPage.event_date || undefined,
     eventTime: userPage.event_time || undefined,
     eventEndDate: userPage.event_end_date || undefined,
@@ -139,6 +141,7 @@ export default async function Page({ params }: { params: Promise<{ pageId: strin
         className={themeEyebrowClass}
         initialColor={heroStyle.text.eyebrow}
         initialSize={heroStyle.size?.eyebrow}
+        initialFont={heroStyle.font?.eyebrow}
       />
     ),
     heroName: (
@@ -147,6 +150,7 @@ export default async function Page({ params }: { params: Promise<{ pageId: strin
         value={userPage.heading || ''}
         initialColor={heroStyle.text.name}
         initialSize={heroStyle.size?.name}
+        initialFont={heroStyle.font?.name}
       />
     ),
     // Keyed on the text, so a save from the bar's button (below) shows here
@@ -157,6 +161,8 @@ export default async function Page({ params }: { params: Promise<{ pageId: strin
         pageId={pageId}
         value={userPage.description || ''}
         initialColor={pageSettings.story_text_color ?? ''}
+        initialSize={textSizeFrom(pageSettings.story_text_size)}
+        initialFont={fontFrom(pageSettings.story_text_font)}
         style={{ fontSize: 17, lineHeight: 1.9, color: 'inherit', margin: 0 }}
       />
     ),
@@ -233,7 +239,8 @@ export default async function Page({ params }: { params: Promise<{ pageId: strin
         shareHashtag={shareHashtag}
         sectionText={sectionText}
         sectionBackgrounds={sectionBackgroundsFromSettings(pageSettings)}
-        customSections={plusContent.customSections}
+        fontKeys={ALL_FONT_KEYS}
+        customSections={withCustomSectionLooks(plusContent.customSections, pageSettings)}
         sponsors={plusContent.sponsors}
         livestream={livestreamFromSettings(pageSettings, isPaid)}
         potluck={potluck}

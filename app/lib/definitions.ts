@@ -144,6 +144,9 @@ export type CustomSection = {
   position: number; // 1..3, the order on the page
   title: string; // optional; '' hides the heading
   blocks: CustomSectionBlock[];
+  // The owner's size (%) and font for the title and the text (text-look.ts);
+  // added from the page settings where the page is shown.
+  look?: { titleSize?: number; titleFont?: string; textSize?: number; textFont?: string };
 };
 
 export type Sponsor = {

@@ -1,3 +1,4 @@
+import { usedFontKeys, withCustomSectionLooks } from '@/app/ui/themes/text-look';
 import { notFound } from 'next/navigation';
 import { isDefaultHeroEyebrow } from '@/app/ui/themes/hero-eyebrow';
 import { areGuestMessagesOn } from '@/app/lib/guest-messages';
@@ -136,7 +137,10 @@ export default async function CustomDomainPage({ params }: { params: Promise<{ h
         sectionText={sectionText}
         sectionBackgrounds={sectionBackgroundsFromSettings(pageSettings)}
         storyTextColor={pageSettings.story_text_color}
-        customSections={plusContent.customSections}
+        storyTextSize={pageSettings.story_text_size}
+        storyTextFont={pageSettings.story_text_font}
+        fontKeys={usedFontKeys(pageSettings)}
+        customSections={withCustomSectionLooks(plusContent.customSections, pageSettings)}
         sponsors={plusContent.sponsors}
         livestream={livestreamFromSettings(pageSettings, isPaid)}
         potluck={potluck}

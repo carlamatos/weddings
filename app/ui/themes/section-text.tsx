@@ -1,6 +1,6 @@
 import type { SectionText as SectionTextValues, SectionTextKey } from '@/app/lib/section-text';
 import { EditableSectionText } from './slots';
-import { heroTextStyle } from './hero-style';
+import { textLookStyle } from './text-look';
 
 // What a theme passes to every <SectionText>: the page's custom heading text
 // and, in the editor only, the page id that turns each heading into an
@@ -31,6 +31,8 @@ export function SectionText({
 }) {
   const value = ctx?.values?.[k] ?? '';
   const color = ctx?.values?.colors?.[k] ?? '';
+  const size = ctx?.values?.sizes?.[k];
+  const font = ctx?.values?.fonts?.[k];
   // Section titles name their section, for the page's own section
   // backgrounds (SectionBackgrounds.tsx finds each section by its title).
   const section = k.endsWith('.title') ? k.slice(0, -'.title'.length) : undefined;
@@ -42,6 +44,8 @@ export function SectionText({
         as={as}
         value={value}
         initialColor={color}
+        initialSize={size}
+        initialFont={font}
         fallback={fallback}
         className={className}
         style={style}
@@ -51,5 +55,6 @@ export function SectionText({
     );
   }
   const Tag = as;
-  return <Tag className={className} style={color ? { ...style, ...heroTextStyle(color) } : style} data-section-heading={section}>{icon}{value || fallback}</Tag>;
+  const look = textLookStyle(color, size, font);
+  return <Tag className={className} style={look ? { ...style, ...look } : style} data-section-heading={section}>{icon}{value || fallback}</Tag>;
 }

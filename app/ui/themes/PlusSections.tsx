@@ -1,3 +1,4 @@
+import { textLookStyle } from './text-look';
 import type { CustomSection, Sponsor } from '@/app/lib/definitions';
 
 // Rendering for the Plus-only custom sections and sponsors. Each theme wraps
@@ -19,9 +20,11 @@ export function CustomSectionContent({
   align?: 'center' | 'left';
 }) {
   const centered = align === 'center';
+  const titleLook = textLookStyle(undefined, section.look?.titleSize, section.look?.titleFont);
+  const textLook = textLookStyle(undefined, section.look?.textSize, section.look?.textFont);
   return (
     <>
-      {section.title && <h2 className={titleClassName}>{section.title}</h2>}
+      {section.title && <h2 className={titleClassName} style={titleLook}>{section.title}</h2>}
       {section.blocks.map((block, i) =>
         block.type === 'text' ? (
           <p
@@ -32,6 +35,7 @@ export function CustomSectionContent({
               maxWidth: 620,
               margin: centered ? '0 auto' : 0,
               ...textStyle,
+              ...textLook,
               ...(i < section.blocks.length - 1 ? { marginBottom: 22 } : {}),
             }}
           >

@@ -66,7 +66,8 @@ import { cleanTableName, normalizeSeatingTables, SEATING_TABLES_SETTING, type Se
 import { ensureSeatingColumn } from './seating-data';
 import { isHeroObjectPosition } from '@/app/ui/themes/hero-media';
 import { isHeroOverlayColor, isHeroOverlayOpacity } from '@/app/ui/themes/hero-overlay';
-import { heroButtonSetting, isHeroButtonKey, isHeroColor, isHeroTextSize, normalizeHeroButtonLabel } from '@/app/ui/themes/hero-style';
+import { heroButtonSetting, isHeroButtonKey, isHeroColor, normalizeHeroButtonLabel } from '@/app/ui/themes/hero-style';
+import { isCustomSectionLookKey, isTextLookSetting } from '@/app/ui/themes/text-look';
 import { rememberDashLang } from '@/app/lib/dash-text/server';
 import { firstBatchLeft, holdReasons, holdSend } from './send-hold';
 import { FREE_EMAILS_PER_EVENT, guestIdsWithinFreeLimit } from './email-limit';
@@ -497,7 +498,7 @@ function isWritableSetting(name: string, value: string): boolean {
   if (name === MEALS_ON_SETTING) return value === 'true' || value === 'false';
   if (name === MEAL_OPTIONS_SETTING) return parseMealOptions(value) !== null && value.length <= 1000;
   if (/^hero_(eyebrow|name|date)_color$/.test(name)) return value === '' || isHeroColor(value);
-  if (/^hero_(eyebrow|name|date)_size$/.test(name)) return value === '' || isHeroTextSize(value);
+  if (isTextLookSetting(name, value, (k) => isSectionTextKey(k) || isCustomSectionLookKey(k))) return true;
   if (sectionKeyFromColorSetting(name)) return value === '' || isHeroColor(value);
   if (name === 'story_text_color') return value === '' || isHeroColor(value);
   return false;

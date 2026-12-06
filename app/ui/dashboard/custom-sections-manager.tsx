@@ -2,7 +2,8 @@
 
 import { useRef, useState } from 'react';
 import type { CustomSection, CustomSectionBlock } from '@/app/lib/definitions';
-import { saveCustomSection } from '@/app/lib/actions';
+import { saveCustomSection, updatePageSetting } from '@/app/lib/actions';
+import { ALL_FONT_KEYS, customSectionLookKey, FONT_CHOICES, fontFamily, googleFontsHref, TEXT_SIZE_MAX, TEXT_SIZE_MIN, type FontCategory } from '@/app/ui/themes/text-look';
 import {
   CUSTOM_SECTION_MAX_BLOCKS,
   CUSTOM_SECTION_TEXT_MAX,
@@ -33,6 +34,44 @@ const labelStyle: React.CSSProperties = {
   display: 'block', fontSize: 11, fontWeight: 600, textTransform: 'uppercase', letterSpacing: '0.06em', color: '#6B6470', marginBottom: 6,
 };
 
+// The owner's font and size for a section's title or text (text-look.ts).
+type Look = { font: string; size: number };
+type Looks = { title: Look; text: Look };
+const looksOf = (s: CustomSection): Looks => ({
+  title: { font: s.look?.titleFont ?? '', size: s.look?.titleSize ?? 100 },
+  text: { font: s.look?.textFont ?? '', size: s.look?.textSize ?? 100 },
+});
+const SIZES = Array.from({ length: (TEXT_SIZE_MAX - TEXT_SIZE_MIN) / 10 + 1 }, (_, i) => TEXT_SIZE_MIN + i * 10);
+
+function LookPicker({ id, value, onChange }: { id: string; value: Look; onChange: (v: Look) => void }) {
+  const d = useDashText();
+  const groups: [FontCategory, string][] = [
+    ['serif', d.editableSlots.fontSerif],
+    ['sans', d.editableSlots.fontSans],
+    ['script', d.editableSlots.fontScript],
+  ];
+  const small: React.CSSProperties = { ...inputStyle, width: 'auto', padding: '6px 10px', fontSize: 13, background: '#fff' };
+  return (
+    <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', alignItems: 'center', margin: '8px 0 0' }}>
+      <label htmlFor={`${id}-font`} style={{ fontSize: 12, color: '#6B6470' }}>{d.editableSlots.font}</label>
+      <select id={`${id}-font`} style={{ ...small, fontFamily: fontFamily(value.font) ?? 'inherit' }} value={value.font} onChange={(e) => onChange({ ...value, font: e.target.value })}>
+        <option value="">{d.editableSlots.themeFont}</option>
+        {groups.map(([cat, label]) => (
+          <optgroup key={cat} label={label}>
+            {FONT_CHOICES.filter((f) => f.category === cat).map((f) => (
+              <option key={f.key} value={f.key} style={{ fontFamily: f.family }}>{f.label}</option>
+            ))}
+          </optgroup>
+        ))}
+      </select>
+      <label htmlFor={`${id}-size`} style={{ fontSize: 12, color: '#6B6470', marginLeft: 6 }}>{d.editableSlots.textSize}</label>
+      <select id={`${id}-size`} style={small} value={value.size} onChange={(e) => onChange({ ...value, size: Number(e.target.value) })}>
+        {SIZES.map((n) => <option key={n} value={n}>{n === 100 ? `100% (${d.editableSlots.textSizeReset})` : `${n}%`}</option>)}
+      </select>
+    </div>
+  );
+}
+
 // Blocks carry a client-only key so React can track them while they move.
 type DraftBlock = CustomSectionBlock & { key: string };
 
@@ -43,6 +82,7 @@ const stripKey = ({ key: _key, ...b }: DraftBlock): CustomSectionBlock => b; // 
 export function CustomSectionsManager({ pageId, initialSections }: { pageId: number; initialSections: CustomSection[] }) {
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: 22, maxWidth: 760 }}>
+      <link rel="stylesheet" href={googleFontsHref(ALL_FONT_KEYS) ?? undefined} />
       {initialSections.map((section) => (
         <SectionEditor key={section.position} pageId={pageId} initial={section} />
       ))}
@@ -54,6 +94,8 @@ function SectionEditor({ pageId, initial }: { pageId: number; initial: CustomSec
   const d = useDashText();
   const [title, setTitle] = useState(initial.title);
   const [blocks, setBlocks] = useState<DraftBlock[]>(() => initial.blocks.map(withKey));
+  const [looks, setLooks] = useState<Looks>(() => looksOf(initial));
+  const [savedLooks, setSavedLooks] = useState<Looks>(() => looksOf(initial));
   const [saved, setSaved] = useState(() => JSON.stringify({ title: initial.title, blocks: initial.blocks }));
   const [isEmpty, setIsEmpty] = useState(!initial.title && initial.blocks.length === 0);
   const [saving, setSaving] = useState(false);
@@ -62,7 +104,8 @@ function SectionEditor({ pageId, initial }: { pageId: number; initial: CustomSec
   const fileRef = useRef<HTMLInputElement>(null);
 
   const current = JSON.stringify({ title: title.trim(), blocks: blocks.map(stripKey) });
-  const dirty = current !== saved;
+  const looksDirty = JSON.stringify(looks) !== JSON.stringify(savedLooks);
+  const dirty = current !== saved || looksDirty;
   const atLimit = blocks.length >= CUSTOM_SECTION_MAX_BLOCKS;
 
   function update(key: string, patch: Partial<CustomSectionBlock>) {
@@ -123,6 +166,16 @@ function SectionEditor({ pageId, initial }: { pageId: number; initial: CustomSec
     setBlocks(result.value.blocks.map(withKey));
     setSaved(JSON.stringify({ title: result.value.title, blocks: result.value.blocks }));
     setIsEmpty(!result.value.title && result.value.blocks.length === 0);
+    if (looksDirty) {
+      const writes: Promise<unknown>[] = [];
+      for (const part of ['title', 'text'] as const) {
+        const key = customSectionLookKey(initial.position, part);
+        if (looks[part].font !== savedLooks[part].font) writes.push(updatePageSetting(pageId, `font:${key}`, looks[part].font));
+        if (looks[part].size !== savedLooks[part].size) writes.push(updatePageSetting(pageId, `size:${key}`, looks[part].size === 100 ? '' : String(looks[part].size)));
+      }
+      await Promise.all(writes);
+      setSavedLooks(looks);
+    }
     setMessage({ kind: 'ok', text: d.customSectionsManager.saved });
   }
 
@@ -138,14 +191,20 @@ function SectionEditor({ pageId, initial }: { pageId: number; initial: CustomSec
       <label style={labelStyle} htmlFor={`cs-title-${initial.position}`}>{d.customSectionsManager.titleOptional}</label>
       <input
         id={`cs-title-${initial.position}`}
-        style={{ ...inputStyle, marginBottom: 18 }}
+        style={{ ...inputStyle, fontFamily: fontFamily(looks.title.font) ?? 'inherit' }}
         value={title}
         maxLength={CUSTOM_SECTION_TITLE_MAX}
         placeholder={d.customSectionsManager.leaveEmptyForNoHeading}
         onChange={(e) => { setTitle(e.target.value); setMessage(null); }}
       />
+      <div style={{ marginBottom: 18 }}>
+        <LookPicker id={`cs-title-look-${initial.position}`} value={looks.title} onChange={(v) => { setLooks({ ...looks, title: v }); setMessage(null); }} />
+      </div>
 
       <span style={labelStyle}>{d.customSectionsManager.content}</span>
+      <div style={{ margin: '-4px 0 12px' }}>
+        <LookPicker id={`cs-text-look-${initial.position}`} value={looks.text} onChange={(v) => { setLooks({ ...looks, text: v }); setMessage(null); }} />
+      </div>
       {blocks.length === 0 && (
         <p style={{ fontSize: 13, color: '#6B6470', margin: '0 0 14px' }}>{d.customSectionsManager.addParagraphsOfTextAnd}</p>
       )}
@@ -156,7 +215,7 @@ function SectionEditor({ pageId, initial }: { pageId: number; initial: CustomSec
               {block.type === 'text' ? (
                 <>
                   <textarea
-                    style={{ ...inputStyle, minHeight: 96, resize: 'vertical', background: '#fff' }}
+                    style={{ ...inputStyle, minHeight: 96, resize: 'vertical', background: '#fff', fontFamily: fontFamily(looks.text.font) ?? 'inherit' }}
                     value={block.text}
                     maxLength={CUSTOM_SECTION_TEXT_MAX}
                     placeholder={d.customSectionsManager.writeAParagraph}

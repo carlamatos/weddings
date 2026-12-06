@@ -3,7 +3,10 @@
 // page editor. Each one is stored in user_page_settings as `text:<key>`, and an
 // unset key falls back to the theme's own (translated) default. Keys name the
 // section, not the theme, so custom text survives a theme switch. The owner
-// can also give each one a colour, stored as `color:<key>` (#rrggbb).
+// can also give each one a colour, stored as `color:<key>` (#rrggbb), and a
+// size and font, `size:<key>` / `font:<key>` (app/ui/themes/text-look.ts).
+
+import { fontFrom, textSizeFrom } from '@/app/ui/themes/text-look';
 
 export const SECTION_TEXT_KEYS = [
   'story.eyebrow', 'story.title',
@@ -24,6 +27,8 @@ export const SECTION_TEXT_KEYS = [
 export type SectionTextKey = (typeof SECTION_TEXT_KEYS)[number];
 export type SectionText = Partial<Record<SectionTextKey, string>> & {
   colors?: Partial<Record<SectionTextKey, string>>; // owner's colour per heading; unset = the theme's
+  sizes?: Partial<Record<SectionTextKey, number>>; // owner's size in % (app/ui/themes/text-look.ts)
+  fonts?: Partial<Record<SectionTextKey, string>>; // owner's font (a FONT_CHOICES key)
 };
 
 export const SECTION_TEXT_MAX_LENGTH = 120;
@@ -57,6 +62,10 @@ export function sectionTextFromSettings(settings: Record<string, string>): Secti
     if (value) text[key] = value;
     const color = settings[sectionColorSettingName(key)];
     if (color && /^#[0-9a-f]{6}$/i.test(color)) (text.colors ??= {})[key] = color;
+    const size = textSizeFrom(settings[`size:${key}`]);
+    if (size) (text.sizes ??= {})[key] = size;
+    const font = fontFrom(settings[`font:${key}`]);
+    if (font) (text.fonts ??= {})[key] = font;
   }
   return text;
 }

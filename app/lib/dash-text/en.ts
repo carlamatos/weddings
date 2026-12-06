@@ -1526,6 +1526,12 @@ export const en = {
     preview: 'Preview',
   },
   editableSlots: {
+    font: "Font",
+    fontHint: "The preview below shows how it looks.",
+    themeFont: "Theme font",
+    fontSerif: "Classic (serif)",
+    fontSans: "Modern (sans-serif)",
+    fontScript: "Handwritten (script)",
     addYourDescription: "Click here to add your event description. Guests see this section once it has text.",
     textSize: "Text size",
     textSizeHint: "Slide to make this line bigger or smaller than the theme's size.",

@@ -1,3 +1,4 @@
+import { withCustomSectionLooks } from '@/app/ui/themes/text-look';
 import { fetchCustomSections, fetchPageSettings, isSectionOn } from '@/app/lib/data';
 import { requireOwnedPage } from '@/app/lib/dashboard';
 import { SectionToggle } from '@/app/ui/dashboard/section-toggle';
@@ -32,7 +33,7 @@ export default async function CustomSectionsPage({ params }: { params: Promise<{
         initialOn={isSectionOn(settings, 'show_custom_sections')}
       />
 
-      <CustomSectionsManager pageId={pageId} initialSections={sections} />
+      <CustomSectionsManager pageId={pageId} initialSections={withCustomSectionLooks(sections, settings) ?? sections} />
     </div>
   );
 }
