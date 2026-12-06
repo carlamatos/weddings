@@ -10,7 +10,7 @@ import { compressImageFile, isHeicFile } from '@/app/lib/compress-image';
 import { isValidOptionalPhone, PHONE_INVALID_MESSAGE, PHONE_MAX_LENGTH } from '@/app/lib/phone';
 import { HERO_OBJECT_POSITIONS, heroMediaStyle, type HeroObjectPosition } from './hero-media';
 import { HeroOverlay, HERO_OVERLAY_DEFAULT_COLOR, isHeroOverlayColor, isHeroOverlayOpacity } from './hero-overlay';
-import { heroTextStyle, type HeroTextKey } from './hero-style';
+import { heroTextStyle, HERO_TEXT_SIZE_MAX, HERO_TEXT_SIZE_MIN, HERO_TEXT_SIZE_STEP, type HeroTextKey } from './hero-style';
 import HeroColorField from './HeroColorField';
 import EditSheet, { SheetField, SheetSection, TextPreview } from './EditSheet';
 import { useThemeLook, type ThemeLook } from './theme-look';
@@ -33,6 +33,37 @@ function saveHeroTextColor(pageId: number, key: HeroTextKey, color: string) {
   return updatePageSetting(pageId, `hero_${key}_color`, color);
 }
 
+// 100 (the theme's size) is stored as '' so the setting goes away.
+function saveHeroTextSize(pageId: number, key: HeroTextKey, size: number) {
+  return updatePageSetting(pageId, `hero_${key}_size`, size === 100 ? '' : String(size));
+}
+
+// A banner line's text size, as a percentage of the theme's own size.
+function HeroSizeField({ id, value, onChange }: { id: string; value: number; onChange: (v: number) => void }) {
+  const d = useDashText();
+  return (
+    <SheetField label={d.editableSlots.textSize} htmlFor={id} hint={d.editableSlots.textSizeHint}>
+      <div className="theme-sheet-row">
+        <input
+          id={id}
+          type="range"
+          className="theme-sheet-range"
+          min={HERO_TEXT_SIZE_MIN}
+          max={HERO_TEXT_SIZE_MAX}
+          step={HERO_TEXT_SIZE_STEP}
+          value={value}
+          onChange={(e) => onChange(Number(e.target.value))}
+          aria-valuetext={`${value}%`}
+        />
+        <span className="theme-sheet-range-value">{value}%</span>
+        <button type="button" className="theme-sheet-btn" onClick={() => onChange(100)} disabled={value === 100}>
+          {d.editableSlots.textSizeReset}
+        </button>
+      </div>
+    </SheetField>
+  );
+}
+
 // ─── TextSheet ────────────────────────────────────────────
 // The full-screen editor shared by the text fields below: one text box and,
 // for text that can be recoloured, the colour picker with a preview.
@@ -48,6 +79,8 @@ function TextSheet({
   maxLength,
   color,
   setColor,
+  size,
+  setSize,
   previewLarge,
   onSave,
   onClose,
@@ -66,6 +99,8 @@ function TextSheet({
   maxLength?: number;
   color?: string;
   setColor?: (v: string) => void;
+  size?: number; // banner text size in % (with setSize, shows the size slider)
+  setSize?: (v: number) => void;
   previewLarge?: boolean;
   onSave: () => void;
   onClose: () => void;
@@ -113,7 +148,8 @@ function TextSheet({
             current={look?.colorHex ?? look?.color}
             hint={d.editableSlots.clickTheColourSquareTo}
           />
-          <TextPreview text={draft} color={color ?? ''} look={look} large={previewLarge} />
+          {setSize && <HeroSizeField id={`${id}-size`} value={size ?? 100} onChange={setSize} />}
+          <TextPreview text={draft} color={color ?? ''} look={look} large={previewLarge} size={size} />
         </>
       )}
       {extra}
@@ -147,11 +183,13 @@ export function EditableHeroEyebrow({
   pageId,
   value,
   initialColor = '',
+  initialSize = 100,
   className = 'hero-eyebrow',
 }: {
   pageId: number;
   value: string;
   initialColor?: string; // owner's text colour; '' = the theme's
+  initialSize?: number; // owner's text size in %; 100 = the theme's
   className?: string;
 }) {
   const d = useDashText();
@@ -160,6 +198,8 @@ export function EditableHeroEyebrow({
   const [draft, setDraft] = useState(value);
   const [color, setColor] = useState(initialColor);
   const [draftColor, setDraftColor] = useState(initialColor);
+  const [size, setSize] = useState(initialSize);
+  const [draftSize, setDraftSize] = useState(initialSize);
   const [elRef, readLook] = useThemeLook<HTMLParagraphElement>();
   const [look, setLook] = useState<ThemeLook>();
   const [, startTransition] = useTransition();
@@ -168,6 +208,7 @@ export function EditableHeroEyebrow({
     setLook(readLook());
     setDraft(current);
     setDraftColor(color);
+    setDraftSize(size);
     setEditing(true);
   };
 
@@ -180,11 +221,15 @@ export function EditableHeroEyebrow({
       setColor(draftColor);
       startTransition(() => saveHeroTextColor(pageId, 'eyebrow', draftColor));
     }
+    if (draftSize !== size) {
+      setSize(draftSize);
+      startTransition(() => saveHeroTextSize(pageId, 'eyebrow', draftSize));
+    }
   };
 
   return (
     <span className="theme-editable" style={{ display: 'block' }} {...editTarget(startEdit, d.editableSlots.editTopLine)}>
-      <p ref={elRef} className={className} style={{ whiteSpace: 'pre-line', ...heroTextStyle(color) }} onClick={startEdit}>{current}</p>
+      <p ref={elRef} className={className} style={{ whiteSpace: 'pre-line', ...heroTextStyle(color, size) }} onClick={startEdit}>{current}</p>
       {editing && (
         <TextSheet
           title={d.editableSlots.editTheLineAboveThe}
@@ -197,6 +242,8 @@ export function EditableHeroEyebrow({
           multiline
           color={draftColor}
           setColor={setDraftColor}
+          size={draftSize}
+          setSize={setDraftSize}
           onSave={save}
           onClose={() => setEditing(false)}
         />
@@ -301,11 +348,13 @@ export function EditableHeroName({
   pageId,
   value,
   initialColor = '',
+  initialSize = 100,
   className = 'hero-name',
 }: {
   pageId: number;
   value: string;
   initialColor?: string; // owner's text colour; '' = the theme's
+  initialSize?: number; // owner's text size in %; 100 = the theme's
   className?: string;
 }) {
   const d = useDashText();
@@ -314,6 +363,8 @@ export function EditableHeroName({
   const [draft, setDraft] = useState(value);
   const [color, setColor] = useState(initialColor);
   const [draftColor, setDraftColor] = useState(initialColor);
+  const [size, setSize] = useState(initialSize);
+  const [draftSize, setDraftSize] = useState(initialSize);
   const [elRef, readLook] = useThemeLook<HTMLHeadingElement>();
   const [look, setLook] = useState<ThemeLook>();
   const [, startTransition] = useTransition();
@@ -322,6 +373,7 @@ export function EditableHeroName({
     setLook(readLook());
     setDraft(current);
     setDraftColor(color);
+    setDraftSize(size);
     setEditing(true);
   };
 
@@ -334,11 +386,15 @@ export function EditableHeroName({
       setColor(draftColor);
       startTransition(() => saveHeroTextColor(pageId, 'name', draftColor));
     }
+    if (draftSize !== size) {
+      setSize(draftSize);
+      startTransition(() => saveHeroTextSize(pageId, 'name', draftSize));
+    }
   };
 
   return (
     <span className="theme-editable" style={{ display: 'block' }} {...editTarget(startEdit, d.editableSlots.editTitle)}>
-      <h1 ref={elRef} className={className} style={{ whiteSpace: 'pre-line', ...heroTextStyle(color) }} onClick={startEdit}>{current}</h1>
+      <h1 ref={elRef} className={className} style={{ whiteSpace: 'pre-line', ...heroTextStyle(color, size) }} onClick={startEdit}>{current}</h1>
       {editing && (
         <TextSheet
           title={d.editableSlots.editYourEventSMain}
@@ -352,6 +408,8 @@ export function EditableHeroName({
           maxLength={HEADING_MAX}
           color={draftColor}
           setColor={setDraftColor}
+          size={draftSize}
+          setSize={setDraftSize}
           previewLarge
           onSave={save}
           onClose={() => setEditing(false)}
@@ -390,6 +448,7 @@ export function EditableHeroDate({
   pageId,
   className = 'hero-date',
   initialColor = '',
+  initialSize = 100,
   displayText,
   eventDate,
   eventTime,
@@ -408,6 +467,7 @@ export function EditableHeroDate({
   asButton?: boolean;
   className?: string;
   initialColor?: string; // owner's text colour; '' = the theme's
+  initialSize?: number; // owner's text size in %; 100 = the theme's
   displayText: string;
   eventDate?: string;
   eventTime?: string;
@@ -425,6 +485,8 @@ export function EditableHeroDate({
   const [currentText, setCurrentText] = useState(displayText);
   const [color, setColor] = useState(initialColor);
   const [dColor, setDColor] = useState(initialColor);
+  const [size, setSize] = useState(initialSize);
+  const [dSize, setDSize] = useState(initialSize);
   const [elRef, readLook] = useThemeLook<HTMLParagraphElement>();
   const [look, setLook] = useState<ThemeLook>();
   const [, startTransition] = useTransition();
@@ -489,6 +551,10 @@ export function EditableHeroDate({
       setColor(dColor);
       startTransition(() => saveHeroTextColor(pageId, 'date', dColor));
     }
+    if (dSize !== size) {
+      setSize(dSize);
+      startTransition(() => saveHeroTextSize(pageId, 'date', dSize));
+    }
     startTransition(() =>
       updateEventDateTime(pageId, {
         date: dDate || undefined, time: dTime || undefined,
@@ -502,7 +568,7 @@ export function EditableHeroDate({
     );
   };
 
-  const openDialog = () => { if (!asButton) setLook(readLook()); setDColor(color); setOpen(true); };
+  const openDialog = () => { if (!asButton) setLook(readLook()); setDColor(color); setDSize(size); setOpen(true); };
   useOpenEditor('location', openDialog);
 
   return (
@@ -516,7 +582,7 @@ export function EditableHeroDate({
           <CalendarDaysIcon aria-hidden="true" />{d.editableSlots.editDateLocation}
         </button>
       ) : (
-        <p ref={elRef} className={className} style={heroTextStyle(color)} onClick={openDialog}>{currentText}</p>
+        <p ref={elRef} className={className} style={heroTextStyle(color, size)} onClick={openDialog}>{currentText}</p>
       )}
 
       {open && (
@@ -612,7 +678,8 @@ export function EditableHeroDate({
               current={look?.colorHex ?? look?.color}
               hint={d.editableSlots.clickTheColourSquareTo2}
             />
-            <TextPreview text={previewText || currentText} color={dColor} look={look} />
+            <HeroSizeField id="hd-size" value={dSize} onChange={setDSize} />
+            <TextPreview text={previewText || currentText} color={dColor} look={look} size={dSize} />
           </SheetSection>}
         </EditSheet>
       )}

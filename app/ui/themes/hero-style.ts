@@ -3,7 +3,8 @@
 // own label, button colour and text colour. Stored as page settings; any
 // value left unset falls back to the theme's own styling, so pages look
 // exactly as before until an owner changes something. "Restore default theme
-// colors" clears every colour (labels are kept).
+// colors" clears every colour (labels are kept). Each text line can also be
+// made bigger or smaller than the theme's size.
 
 import type React from 'react';
 
@@ -17,14 +18,27 @@ export const HERO_BUTTON_LABEL_MAX_LENGTH = 40;
 export type HeroButtonStyle = { label?: string; bg?: string; color?: string };
 export type HeroStyle = {
   text: Partial<Record<HeroTextKey, string>>;
+  // Text size as a percentage of the theme's own size (100 = unchanged).
+  size?: Partial<Record<HeroTextKey, number>>;
   buttons: Partial<Record<HeroButtonKey, HeroButtonStyle>>;
 };
 
 export const heroTextColorSetting = (key: HeroTextKey) => `hero_${key}_color`;
+export const heroTextSizeSetting = (key: HeroTextKey) => `hero_${key}_size`;
+export const HERO_TEXT_SIZE_MIN = 50;
+export const HERO_TEXT_SIZE_MAX = 200;
+export const HERO_TEXT_SIZE_STEP = 5;
 export const heroButtonSetting = (key: HeroButtonKey, part: 'label' | 'bg' | 'color') => `hero_btn_${key}_${part}`;
 
 export function isHeroColor(v: unknown): v is string {
   return typeof v === 'string' && /^#[0-9a-f]{6}$/i.test(v);
+}
+
+// A text size: a whole percentage from 50 to 200, as stored ('' = theme's).
+export function isHeroTextSize(v: unknown): v is string {
+  if (typeof v !== 'string' || !/^\d{2,3}$/.test(v)) return false;
+  const n = Number(v);
+  return n >= HERO_TEXT_SIZE_MIN && n <= HERO_TEXT_SIZE_MAX;
 }
 
 export function isHeroButtonKey(v: unknown): v is HeroButtonKey {
@@ -38,9 +52,12 @@ export function normalizeHeroButtonLabel(v: unknown): string {
 export function heroStyleFromSettings(settings: Record<string, string>): HeroStyle {
   const color = (name: string) => (isHeroColor(settings[name]) ? settings[name] : undefined);
   const text: HeroStyle['text'] = {};
+  const size: NonNullable<HeroStyle['size']> = {};
   for (const k of HERO_TEXT_KEYS) {
     const c = color(heroTextColorSetting(k));
     if (c) text[k] = c;
+    const sz = settings[heroTextSizeSetting(k)];
+    if (isHeroTextSize(sz) && sz !== '100') size[k] = Number(sz);
   }
   const buttons: HeroStyle['buttons'] = {};
   for (const k of HERO_BUTTON_KEYS) {
@@ -49,13 +66,20 @@ export function heroStyleFromSettings(settings: Record<string, string>): HeroSty
     const c = color(heroButtonSetting(k, 'color'));
     if (label || bg || c) buttons[k] = { label, bg, color: c };
   }
-  return { text, buttons };
+  return { text, size, buttons };
 }
 
-// Text colour for an eyebrow / name / date. Also sets the text fill so a
-// theme that paints its heading with a gradient shows the chosen colour.
-export function heroTextStyle(color?: string): React.CSSProperties | undefined {
-  return color ? { color, WebkitTextFillColor: color } : undefined;
+// Text colour and size for an eyebrow / name / date. The colour also sets the
+// text fill so a theme that paints its heading with a gradient shows it. The
+// size scales the line with `zoom`, so it works on top of whatever font size
+// (often responsive) the theme gives it, in every theme alike.
+export function heroTextStyle(color?: string, size?: number): React.CSSProperties | undefined {
+  const scaled = size && size !== 100 ? size / 100 : undefined;
+  if (!color && !scaled) return undefined;
+  return {
+    ...(color ? { color, WebkitTextFillColor: color } : {}),
+    ...(scaled ? { zoom: scaled } : {}),
+  };
 }
 
 // A button colour fills the button (outline buttons become filled) and

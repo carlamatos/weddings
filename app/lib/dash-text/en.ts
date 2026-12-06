@@ -1526,6 +1526,9 @@ export const en = {
     preview: 'Preview',
   },
   editableSlots: {
+    textSize: "Text size",
+    textSizeHint: "Slide to make this line bigger or smaller than the theme's size.",
+    textSizeReset: "Default size",
     textColour: 'Text colour',
     clickTheColourSquareTo: 'Click the colour square to choose a colour for this text. Pick one that stands out from the photo or background behind it.',
     editTopLine: 'Edit top line',

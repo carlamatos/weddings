@@ -709,8 +709,8 @@ export default function Sprinkles({
         <Balloon color={MINT} className="b" />
         <div className="hero-grid">
           <div className="hero-party">
-            {editSlots?.heroEyebrow ?? <p className="hero-eyebrow" style={{ whiteSpace: 'pre-line', ...heroTextStyle(heroStyle?.text.eyebrow) }}>{heroEyebrow || heroEyebrowDefault('sprinkles', language)}</p>}
-            {editSlots?.heroName ?? <h1 className="hero-name" style={{ whiteSpace: 'pre-line', ...heroTextStyle(heroStyle?.text.name) }}>{heading}</h1>}
+            {editSlots?.heroEyebrow ?? <p className="hero-eyebrow" style={{ whiteSpace: 'pre-line', ...heroTextStyle(heroStyle?.text.eyebrow, heroStyle?.size?.eyebrow) }}>{heroEyebrow || heroEyebrowDefault('sprinkles', language)}</p>}
+            {editSlots?.heroName ?? <h1 className="hero-name" style={{ whiteSpace: 'pre-line', ...heroTextStyle(heroStyle?.text.name, heroStyle?.size?.name) }}>{heading}</h1>}
 
             <div className="hero-row">
               <div className="polaroid">
@@ -748,7 +748,7 @@ export default function Sprinkles({
                 ) : (
                   <>
                     {(formattedTime || when.date) && (
-                      <span className="chip"><span className="chip-icon sun">{ICON.clock}</span><span className="hero-date" style={heroTextStyle(heroStyle?.text.date)}>{formattedTime || when.date}</span></span>
+                      <span className="chip"><span className="chip-icon sun">{ICON.clock}</span><span className="hero-date" style={heroTextStyle(heroStyle?.text.date, heroStyle?.size?.date)}>{formattedTime || when.date}</span></span>
                     )}
                     {showVenue && place && <span className="chip"><span className="chip-icon mint">{ICON.pin}</span><span className="hero-loc">{place}</span></span>}
                     {showVirtual && <span className="chip"><span className="chip-icon sky">{ICON.screen}</span><span className="hero-loc">{w.online}</span></span>}

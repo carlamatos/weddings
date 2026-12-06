@@ -533,8 +533,8 @@ export default function Champagne({
         <GoldDust />
         <div className="hero-grid">
           <div className="hero-couple">
-            {editSlots?.heroEyebrow ?? <p className="hero-eyebrow" style={{ whiteSpace: 'pre-line', ...heroTextStyle(heroStyle?.text.eyebrow) }}>{heroEyebrow || heroEyebrowDefault('champagne', language)}</p>}
-            {editSlots?.heroName ?? <h1 className="hero-name" style={{ whiteSpace: 'pre-line', ...heroTextStyle(heroStyle?.text.name) }}><Names heading={heading} /></h1>}
+            {editSlots?.heroEyebrow ?? <p className="hero-eyebrow" style={{ whiteSpace: 'pre-line', ...heroTextStyle(heroStyle?.text.eyebrow, heroStyle?.size?.eyebrow) }}>{heroEyebrow || heroEyebrowDefault('champagne', language)}</p>}
+            {editSlots?.heroName ?? <h1 className="hero-name" style={{ whiteSpace: 'pre-line', ...heroTextStyle(heroStyle?.text.name, heroStyle?.size?.name) }}><Names heading={heading} /></h1>}
 
             <Flourish />
 
@@ -552,7 +552,7 @@ export default function Champagne({
                   eventDate ? <div className="hero-place">{editSlots.heroDate}</div> : null
                 ) : (
                   <>
-                    {formattedTime && <p className="hero-when"><span className="hero-date" style={heroTextStyle(heroStyle?.text.date)}>{formattedTime}</span></p>}
+                    {formattedTime && <p className="hero-when"><span className="hero-date" style={heroTextStyle(heroStyle?.text.date, heroStyle?.size?.date)}>{formattedTime}</span></p>}
                     {showVenue && place && <p className="hero-place"><span className="hero-loc">{place}</span></p>}
                     {showVirtual && <p className="hero-place"><span className="hero-loc">{w.online}</span></p>}
                   </>

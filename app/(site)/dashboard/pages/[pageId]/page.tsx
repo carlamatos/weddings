@@ -100,6 +100,7 @@ export default async function Page({ params }: { params: Promise<{ pageId: strin
     pageId,
     displayText: heroDateText,
     initialColor: heroStyle.text.date,
+    initialSize: heroStyle.size?.date,
     eventDate: userPage.event_date || undefined,
     eventTime: userPage.event_time || undefined,
     eventEndDate: userPage.event_end_date || undefined,
@@ -137,6 +138,7 @@ export default async function Page({ params }: { params: Promise<{ pageId: strin
         value={ownEyebrow || themeEyebrowDefault}
         className={themeEyebrowClass}
         initialColor={heroStyle.text.eyebrow}
+        initialSize={heroStyle.size?.eyebrow}
       />
     ),
     heroName: (
@@ -144,6 +146,7 @@ export default async function Page({ params }: { params: Promise<{ pageId: strin
         pageId={pageId}
         value={userPage.heading || ''}
         initialColor={heroStyle.text.name}
+        initialSize={heroStyle.size?.name}
       />
     ),
     // Keyed on the text, so a save from the bar's button (below) shows here

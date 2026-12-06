@@ -138,14 +138,14 @@ export function SheetSection({ title, children }: { title: string; children: Rea
 // The text as it will look in the chosen colour — or, with none chosen, in
 // the theme's own colour and type as read from the page — on a light and a
 // dark background, since banner text sits on a photo that can be either.
-export function TextPreview({ text, color, look, large }: { text: string; color: string; look?: ThemeLook; large?: boolean }) {
+export function TextPreview({ text, color, look, large, size = 100 }: { text: string; color: string; look?: ThemeLook; large?: boolean; size?: number }) {
   const d = useDashText();
   const shown = color || look?.color;
   const style = (fallback: string): React.CSSProperties => ({
     ...look?.font,
     color: shown || fallback,
     WebkitTextFillColor: shown || fallback,
-    fontSize: large ? 30 : 19,
+    fontSize: Math.round(((large ? 30 : 19) * size) / 100),
   });
   return (
     <div className="theme-sheet-field">

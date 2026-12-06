@@ -1527,6 +1527,9 @@ export const fr: DashText = {
     preview: 'Aperçu',
   },
   editableSlots: {
+    textSize: "Taille du texte",
+    textSizeHint: "Faites glisser pour agrandir ou réduire cette ligne par rapport à la taille du thème.",
+    textSizeReset: "Taille par défaut",
     textColour: 'Couleur du texte',
     clickTheColourSquareTo: 'Cliquez sur le carré de couleur pour choisir la couleur de ce texte. Choisissez-en une qui ressort sur la photo ou l’arrière-plan.',
     editTopLine: 'Modifier la ligne du haut',
