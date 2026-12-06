@@ -23,7 +23,7 @@ export function SectionToggle({
   const d = useDashText();
   label ??= d.sectionToggle.showOnYourPage;
   const plus = usePlus();
-  const locked = !!plusSection && !plus.paid;
+  const locked = !!plusSection && !plus.has(plusSection);
   const [saved, setOn] = useState(initialOn);
   const on = saved && !locked;
   const [isPending, startTransition] = useTransition();

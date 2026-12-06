@@ -1070,6 +1070,11 @@ export const en = {
     extend: 'Extend',
     upgrade: 'Upgrade',
     this: 'This',
+    onlyThisFeature: "Only need {name}?",
+    onlyThisFeatureDetail: "Get it on its own for {price} + tax, for {months} months, on this event page. If you upgrade to Live Party later, what you paid comes off.",
+    buyOnlyThis: "Get {name} only",
+    showsOnceBoughtOrPlus: "{name} shows on your page once this event has it: on its own for {price}, or with Live Party.",
+    seeOptions: "See options",
   },
   potluckEntries: {
     removeSEntry: 'Remove {name}\'s entry?',

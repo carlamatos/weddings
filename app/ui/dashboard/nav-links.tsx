@@ -9,6 +9,7 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useState } from 'react';
 import { PLUS_FEATURES } from '@/app/lib/plus-features';
+import { usePlus } from './plus-gate';
 import { FREE_GUEST_PHOTO_LIMIT } from '@/app/lib/guest-photos';
 import type { SetupStep } from '@/app/lib/setup-progress';
 import { openProfile } from './user-menu';
@@ -97,7 +98,9 @@ export default function NavLinks({
   const pathname = usePathname();
   const base = `/dashboard/pages/${pageId}`;
 
-  const isPlus = (link: NavItem) => !isPaid && link.section in PLUS_FEATURES;
+  // A Live Party section this page doesn't have (Live Party, or bought on its own).
+  const plusGate = usePlus();
+  const isPlus = (link: NavItem) => !isPaid && link.section in PLUS_FEATURES && !plusGate.has(link.section);
 
   const item = (link: NavItem, groupIsPlus: boolean) => {
     const Icon = link.icon;

@@ -5,6 +5,8 @@ import { sql } from '@vercel/postgres';
 import { enablePlusSetting } from '@/app/lib/plus-enable';
 import { isDeadSubscription, subscriptionPeriodEnd } from '@/app/lib/subscriptions';
 import { planExpiryFromPayment } from '@/app/lib/plans';
+import { isFeatureKey } from '@/app/lib/plus-features';
+import { recordFeaturePurchase } from '@/app/lib/page-features';
 
 export async function POST(req: NextRequest) {
   const body = await req.text();
@@ -36,6 +38,14 @@ export async function POST(req: NextRequest) {
         const pageId = session.metadata?.pageId ? Number(session.metadata.pageId) : null;
         const customerId = session.customer as string | null;
         const paidExpiry = planExpiryFromPayment(session.created);
+        // One Live Party feature on its own (metadata.feature): recorded for
+        // the page, which stays on its plan.
+        if (isFeatureKey(session.metadata?.feature)) {
+          if (paidExpiry.getTime() > Date.now() && (await recordFeaturePurchase(session, paidExpiry)) && userId && pageId) {
+            await enablePlusSetting(pageId, userId, session.metadata?.enable);
+          }
+          break;
+        }
         if (userId && paidExpiry.getTime() > Date.now()) {
           const expiresAt = paidExpiry.toISOString();
           await sql`

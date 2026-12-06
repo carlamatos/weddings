@@ -25,6 +25,57 @@ export const PLUS_FEATURES: Record<string, PlusFeature> = {
   '/domain': { name: 'Custom Domain', goesLive: 'your own domain points to your page' },
 };
 
+// Live Party features also sold on their own, for one event page, in place
+// of the whole Live Party package (which keeps including them). Keyed like
+// PLUS_FEATURES by the section's dashboard path. To sell another feature
+// separately: add it here with its own key and price, create its product in
+// Stripe (one-off price, tax category "Software as a service (SaaS) –
+// personal use"), add its product ID to STRIPE_PRODUCTS in
+// app/lib/page-features.ts, and gate the feature with pageHasFeature
+// instead of the page's plan alone.
+export type FeatureKey = 'find_your_table';
+export type SoldFeature = {
+  key: FeatureKey;
+  // Price before tax, in PLAN_CURRENCY (CAD): what checkout charges.
+  price: number;
+  // What the buyer sees at checkout and on their receipt.
+  productName: string;
+  // For the pricing page, FAQ, structured data and llms.txt: its name, its
+  // feature page and one line on what it does.
+  name: string;
+  href: string;
+  summary: string;
+};
+export const SOLD_FEATURES: Record<string, SoldFeature> = {
+  '/seating': {
+    key: 'find_your_table', price: 9.99, productName: 'MyGala Find Your Table',
+    name: 'Find Your Table', href: '/features/find-your-table',
+    summary: 'A QR code seating chart: guests scan a sign at the entrance, type their name and see their table.',
+  },
+};
+// The features sold on their own, in order, for the public pages.
+export const SOLD_FEATURE_LIST: SoldFeature[] = Object.values(SOLD_FEATURES);
+export const isFeatureKey = (v: unknown): v is FeatureKey =>
+  Object.values(SOLD_FEATURES).some((f) => f.key === v);
+export function soldFeatureByKey(key: FeatureKey): SoldFeature & { section: string } {
+  const [section, f] = Object.entries(SOLD_FEATURES).find(([, f]) => f.key === key)!;
+  return { ...f, section };
+}
+// Whether a page has a Live Party feature: Live Party includes them all; a
+// feature sold on its own also counts once bought (features: the page's
+// still-running purchases, from fetchPageFeatures in page-features.ts).
+export function pageHasFeature(page: { plan_type?: string | null }, features: readonly string[], key: FeatureKey): boolean {
+  return page.plan_type === 'paid' || features.includes(key);
+}
+// The same for a dashboard section: true for a section bought on its own.
+export function sectionUnlocked(paid: boolean, features: readonly string[], section: string): boolean {
+  const sold = SOLD_FEATURES[section];
+  return paid || (!!sold && features.includes(sold.key));
+}
+
+// "$9.99 CAD", as prices are written everywhere ("$49.99 CAD").
+export const featurePriceLabel = (f: SoldFeature, currency = 'CAD') => `$${f.price.toFixed(2)} ${currency}`;
+
 // Settings checkout may switch on after payment.
 export const PLUS_ENABLE_SETTINGS = new Set(
   Object.values(PLUS_FEATURES).map((f) => f.setting).filter((s): s is string => !!s),

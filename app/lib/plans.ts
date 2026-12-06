@@ -41,7 +41,7 @@ export const PLAN_FEATURES = {
     'Live photo slideshow for a venue screen',
     'Up to 500 guest photos',
     'Livestream link & song requests',
-    'Find-your-table seating with a QR sign',
+    'Find-your-table seating with a QR sign (also $9.99 on its own)',
     'Automatic reminder emails to guests',
     'Sponsors',
     'Password-protected page',

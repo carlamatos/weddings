@@ -1538,6 +1538,19 @@ a.dash-user-menu-item { box-sizing: border-box; text-decoration: none; }
 .dash-plus-list li { display: flex; gap: 8px; font-size: 14px; line-height: 1.45; color: #4A4350; }
 .dash-plus-list svg { flex-shrink: 0; width: 18px; height: 18px; color: #3D6B46; stroke-width: 2.5; margin-top: 1px; }
 .dash-plus-error { color: #B91C1C; font-size: 14px; margin: -8px 0 14px; }
+/* "Only Find Your Table": a feature sold on its own, beside Live Party (SOLD_FEATURES). */
+.dash-plus-only {
+  display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin: 0 0 18px;
+  padding: 12px 14px; border: 1px solid #EDE8E3; border-radius: 10px; background: #FAF8F6;
+}
+.dash-plus-only p { flex: 1 1 220px; margin: 0; font-size: 14px; line-height: 1.5; color: #4A4350; }
+.dash-plus-only strong { color: #241F2B; }
+.dash-plus-only-btn {
+  padding: 9px 14px; border-radius: 9px; border: 1px solid #B6584A; background: #fff; color: #B6584A;
+  font: 600 14px system-ui, sans-serif; cursor: pointer; white-space: nowrap;
+}
+.dash-plus-only-btn:hover { background: #FBF0EC; }
+.dash-plus-only-btn:disabled { opacity: 0.7; cursor: default; }
 .dash-plus-actions { display: flex; gap: 10px; justify-content: flex-end; flex-wrap: wrap; }
 .dash-plus-later, .dash-plus-go {
   padding: 11px 18px; border-radius: 9px; font: 600 15px system-ui, sans-serif; cursor: pointer;

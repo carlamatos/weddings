@@ -7,12 +7,13 @@ import { useDashText } from '@/app/ui/dashboard/dash-text';
 // From inside a page's dashboard, checkout comes back to the same screen;
 // `enable` is a Live Party setting to switch on once paid (the section the host
 // was turning on).
-export async function startPlusCheckout(pageId?: number, { enable }: { enable?: string } = {}): Promise<boolean> {
+// `feature`: one feature sold on its own (SOLD_FEATURES) instead of Live Party.
+export async function startPlusCheckout(pageId?: number, { enable, feature }: { enable?: string; feature?: string } = {}): Promise<boolean> {
   try {
     const res = await fetch('/api/stripe/checkout', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(pageId !== undefined ? { pageId, returnPath: window.location.pathname, enable } : {}),
+      body: JSON.stringify(pageId !== undefined ? { pageId, returnPath: window.location.pathname, enable, feature } : {}),
     });
     const data = await res.json();
     if (data.url) { window.location.href = data.url; return true; }

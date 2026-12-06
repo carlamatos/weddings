@@ -1071,6 +1071,11 @@ export const fr: DashText = {
     extend: 'Prolonger',
     upgrade: 'Passer à Live Party',
     this: 'Ceci',
+    onlyThisFeature: "Besoin seulement de {name} ?",
+    onlyThisFeatureDetail: "Obtenez-le seul pour {price} + taxes, pour {months} mois, sur cette page d’événement. Si vous passez à Live Party plus tard, le montant payé est déduit.",
+    buyOnlyThis: "Obtenir {name} seulement",
+    showsOnceBoughtOrPlus: "{name} s’affiche sur votre page une fois cet événement équipé : seul pour {price}, ou avec Live Party.",
+    seeOptions: "Voir les options",
   },
   potluckEntries: {
     removeSEntry: 'Retirer l’inscription de {name} ?',

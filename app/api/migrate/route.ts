@@ -1,6 +1,7 @@
 import { addInviteColumns } from '@/app/lib/invite-tracking';
 import { ensureCronRunsTable } from '@/app/lib/cron-log';
 import { ensurePlusInterestTable } from '@/app/lib/plus-interest';
+import { ensurePageFeaturesTable } from '@/app/lib/page-features';
 import { NextResponse } from 'next/server';
 import { sql } from '@vercel/postgres';
 import { timingSafeStringEqual } from '@/app/lib/timing-safe-equal';
@@ -396,6 +397,8 @@ export async function POST(request: Request) {
   await ensureCronRunsTable();
   // Live Party box opens and checkouts started (app/lib/plus-interest.ts).
   await ensurePlusInterestTable();
+  // Live Party features bought on their own (app/lib/page-features.ts).
+  await ensurePageFeaturesTable();
   // Pages made before the date is picked (the create form's date is optional).
   await sql`ALTER TABLE user_page ALTER COLUMN event_date DROP NOT NULL`;
 

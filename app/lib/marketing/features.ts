@@ -199,7 +199,7 @@ export const FEATURES: Feature[] = [
     seo: {
       title: 'Find Your Table: QR Code Seating Chart for Weddings & Events',
       description:
-        'Skip the printed seating chart. Guests scan a QR sign at the entrance, type their name and see their table. Update tables any time, right up to the last minute.',
+        'Skip the printed seating chart. Guests scan a QR sign at the entrance, type their name and see their table. Update tables any time. $9.99 CAD on its own, or included in Live Party.',
       keywords: ['find your table', 'QR code seating chart', 'digital seating chart', 'wedding seating chart QR code', 'online seating chart for guests', 'table assignment lookup', 'escort card alternative'],
     },
     eyebrow: 'Find your table',
@@ -276,7 +276,7 @@ export const FEATURES: Feature[] = [
       },
     ],
     steps: [
-      { title: 'Upgrade your page to Live Party', text: 'Find Your Table is part of MyGala Live Party, a one-time payment with no subscription. You can seat your guests before upgrading; only the guest lookup needs Live Party.' },
+      { title: 'Get Find Your Table or Live Party', text: 'Get Find Your Table on its own for $9.99 CAD, or with every other feature in MyGala Live Party: either way a one-time payment per event, with no subscription. You can seat your guests before paying; only the guest lookup needs it.' },
       { title: 'Add your guests', text: 'Guests look up their table by the name on your guest list. Import them from a spreadsheet or your contacts, or add them one by one.', dashboard: '/dashboard/guest-list', linkLabel: 'Open Guests & RSVPs' },
       { title: 'Seat them', text: 'In Find Your Table, create your tables and drag your guests onto them, or use the List to type tables or paste your chart from a spreadsheet.', dashboard: '/dashboard/seating', linkLabel: 'Open Find Your Table' },
       { title: 'Switch it on and print the sign', text: 'Turn on “Let guests look up their table”, then print the QR sign (one large sign, or four smaller cards per page) or download the code as a PNG for your own design.' },
@@ -290,9 +290,9 @@ export const FEATURES: Feature[] = [
       { q: 'Can I use table names instead of numbers?', a: 'Yes. A table can be anything up to 60 characters: “Table 12”, “Sunflower”, “Head table” or “The Rockies”.' },
       { q: 'Can I paste my seating chart from Excel or Google Sheets?', a: 'Yes. Copy the guest name and table columns and paste them in. MyGala matches each name to your guest list and lists any it couldn’t find, so you can add them.' },
       { q: 'Does it work with my own domain and a password-protected page?', a: 'Yes. With a custom domain, the sign uses your own address, such as yournames.com/table. If your page is password protected, guests enter the password first.' },
-      { q: 'Is it free?', a: 'Find Your Table is part of MyGala Live Party, a one-time payment per event with no subscription. On a free page you can still seat all your guests, and the lookup turns on as soon as you upgrade.' },
+      { q: 'How much does it cost?', a: 'Find Your Table is $9.99 CAD (plus applicable tax) on its own, a one-time payment for one event page that lasts 12 months, with no subscription. It’s also included in MyGala Live Party, and if you upgrade to Live Party later, the $9.99 comes off. On a free page you can still seat all your guests; the lookup turns on as soon as you buy it.' },
     ],
-    cta: { title: 'Skip the seating chart this time', text: 'Create your event page, add your guests and seat them in minutes. Upgrade to Live Party to put the QR sign at the door.' },
+    cta: { title: 'Skip the seating chart this time', text: 'Create your event page, add your guests and seat them in minutes. Get Find Your Table for $9.99, or Live Party, to put the QR sign at the door.' },
     related: ['guest-photo-qr-code', 'invitations', 'password-protection'],
   },
 

@@ -1,7 +1,7 @@
 import { fetchGuests, fetchPageSettings } from '@/app/lib/data';
 import { pagePath, requireOwnedPage } from '@/app/lib/dashboard';
 import { publicPageUrl } from '@/app/lib/share';
-import { isPagePaidAndLive } from '@/app/lib/plans';
+import { fetchPageFeatures, pageHasFeature } from '@/app/lib/page-features';
 import { isSeatingOn, parseSeatingTables, SEATING_SETTING, SEATING_TABLES_SETTING } from '@/app/lib/seating';
 import { ensureSeatingColumn } from '@/app/lib/seating-data';
 import { SectionToggle } from '@/app/ui/dashboard/section-toggle';
@@ -15,16 +15,17 @@ import type { Metadata } from 'next';
 import { getDashText } from '@/app/lib/dash-text/server';
 export const metadata: Metadata = { title: 'Find Your Table' };
 
-// On the day → Find Your Table (Live Party): seat the guest list, then put the QR
-// sign at the entrance. Guests type their name at <page>/table and see their
-// table. The seating can be done on a free page; the lookup needs Live Party.
+// On the day → Find Your Table (Live Party, or bought on its own): seat the
+// guest list, then put the QR sign at the entrance. Guests type their name at
+// <page>/table and see their table. The seating can be done on a free page;
+// the lookup needs Live Party or Find Your Table.
 export default async function SeatingPage({ params }: { params: Promise<{ pageId: string }> }) {
   const d = await getDashText();
   const userPage = await requireOwnedPage(params);
   const pageId = Number(userPage.id);
   await ensureSeatingColumn().catch((error) => console.error('Failed to add the seating column:', error));
-  const [guests, settings] = await Promise.all([fetchGuests(pageId), fetchPageSettings(pageId)]);
-  const on = isSeatingOn(settings, isPagePaidAndLive(userPage));
+  const [guests, settings, features] = await Promise.all([fetchGuests(pageId), fetchPageSettings(pageId), fetchPageFeatures(pageId)]);
+  const on = isSeatingOn(settings, pageHasFeature(userPage, features, 'find_your_table'));
   const lookupUrl = `${publicPageUrl(userPage)}/table`;
 
   return (
