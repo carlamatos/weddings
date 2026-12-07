@@ -26,6 +26,11 @@ body:has(.dash-shell) {
 .dash-shell {
   display: flex;
   height: 100vh;
+  /* iPhone Safari: 100vh is the height with its toolbar hidden, so the shell
+     ran taller than the screen and Safari slid the page up under the top —
+     the top bar couldn't be scrolled back into view (the document is locked
+     above). dvh is the height actually visible. */
+  height: 100dvh;
   overflow: hidden;
   background: var(--paper);
   font-family: var(--font-sans);
@@ -40,6 +45,7 @@ body:has(.dash-shell) {
   display: flex;
   flex-direction: column;
   height: 100vh;
+  height: 100dvh;
   overflow-y: auto;
 }
 
