@@ -1,3 +1,5 @@
+import SectionOrder from './SectionOrder';
+import { Sec } from './section-layout';
 import type { ThemeProps, ThemePreviewProps } from './types';
 import { heroEyebrowDefault } from './hero-eyebrow';
 import type { Translations } from '@/app/lib/translations';
@@ -666,6 +668,7 @@ export default function Merry({
       {demo && <PreviewTopBar isLoggedIn={isLoggedIn} backToThemes />}
 
       {/* HERO — the invitation in a gold arch, gold snow falling */}
+      <Sec unit="banner">
       <div className="hero">
         {editSlots?.heroBg ?? (
           !heroSrc ? <MerryDefaultHero /> : isVideoUrl(heroSrc) ? (
@@ -696,9 +699,12 @@ export default function Merry({
           </div>
         </div>
       </div>
+      </Sec>
 
+      <SectionOrder>
+      <Sec unit="story">
       {/* STORY — gold stars drifting over warm cream */}
-      {(description || editSlots?.description || sectionText?.['story.title']) && (
+      {(
         <div id="story" className="section story">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img className="mr-stars top" src={`${IMG}/stars.webp`} alt="" aria-hidden="true" />
@@ -714,7 +720,9 @@ export default function Merry({
           </Reveal>
         </div>
       )}
+      </Sec>
 
+      <Sec unit="countdown">
       {/* COUNTDOWN — advent-calendar windows on deep blue */}
       {eventDate && (
         <div className="countdown-shell">
@@ -729,7 +737,9 @@ export default function Merry({
           />
         </div>
       )}
+      </Sec>
 
+      <Sec unit="details">
       {/* DATE / LOCATION — the invitation ticket */}
       {(showVenue || showVirtual) && (
         <Reveal>
@@ -772,7 +782,9 @@ export default function Merry({
           </div>
         </Reveal>
       )}
+      </Sec>
 
+      <Sec unit="livestream">
       {/* LIVE STREAM (Plus) */}
       {isPaid && livestream && (
         <Reveal>
@@ -786,7 +798,9 @@ export default function Merry({
           </div>
         </Reveal>
       )}
+      </Sec>
 
+      <Sec unit="custom">
       {/* CUSTOM SECTIONS (Plus) */}
       {customSections?.map((section, i) => (
         <Reveal key={`custom-${section.position}`}>
@@ -798,7 +812,9 @@ export default function Merry({
           </div>
         </Reveal>
       ))}
+      </Sec>
 
+      <Sec unit="program">
       {/* EVENT PROGRAM — a menu card */}
       {showEventProgram !== false && eventProgram && eventProgram.length > 0 && (
         <div className="section program-section section-center">
@@ -823,7 +839,9 @@ export default function Merry({
           </Reveal>
         </div>
       )}
+      </Sec>
 
+      <Sec unit="rsvp">
       {/* RSVP — glass baubles swinging around the card */}
       {showRsvp !== false && (
         <div id="rsvp" className="rsvp-section">
@@ -850,7 +868,9 @@ export default function Merry({
           </Reveal>
         </div>
       )}
+      </Sec>
 
+      <Sec unit="potluck">
       {/* POTLUCK (Plus, off by default) — plain deep teal */}
       {potluck && (
         <div id="potluck" className="rsvp-section">
@@ -865,7 +885,9 @@ export default function Merry({
           </Reveal>
         </div>
       )}
+      </Sec>
 
+      <Sec unit="gift">
       {/* GIFT EXCHANGE — Secret Santa (Plus, off by default), wrapped in the red ribbon */}
       {giftExchange && (
         <div id="gift-exchange" className="gift-section">
@@ -883,7 +905,9 @@ export default function Merry({
           </div>
         </div>
       )}
+      </Sec>
 
+      <Sec unit="gallery">
       {/* GALLERY — arched frames. Hidden on a live page until there are
           some; theme previews show the theme's own sample photos. */}
       {(() => {
@@ -901,7 +925,9 @@ export default function Merry({
           </Reveal>
         );
       })()}
+      </Sec>
 
+      <Sec unit="registry">
       {/* REGISTRY — a gift tag */}
       {(registryDescription || registryButtonLink) && (
         <div className={`registry-wrap${registryImage ? ' has-photo' : ''}`}>
@@ -917,7 +943,9 @@ export default function Merry({
           </Reveal>
         </div>
       )}
+      </Sec>
 
+      <Sec unit="sponsors">
       {/* SPONSORS (Plus) */}
       {isPaid && sponsors && sponsors.length > 0 && (
         <Reveal>
@@ -931,7 +959,9 @@ export default function Merry({
           </div>
         </Reveal>
       )}
+      </Sec>
 
+      <Sec unit="photos">
       {/* GUEST PHOTOS */}
       {galleryToken && showGuestPhotos !== false && (
         <Reveal>
@@ -952,7 +982,9 @@ export default function Merry({
           </div>
         </Reveal>
       )}
+      </Sec>
 
+      <Sec unit="songs">
       {/* SONG REQUESTS */}
       {isPaid && galleryToken && showSongRequests !== false && (
         <Reveal>
@@ -973,11 +1005,15 @@ export default function Merry({
           </div>
         </Reveal>
       )}
+      </Sec>
 
+      <Sec unit="share">
       {/* SHARE / HASHTAG — ribbon red */}
       {showShare !== false && shareUrl && (
         <ShareSection url={shareUrl} title={heading} hashtag={shareHashtag} t={t} eyebrowClassName="eyebrow on-dark" buttonClassName="btn btn-outline on-dark" sectionText={sectionTextCtx} />
       )}
+      </Sec>
+      </SectionOrder>
 
       {/* FOOTER — the paper village, snow falling */}
       <footer className="footer">

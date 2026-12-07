@@ -67,6 +67,7 @@ import { ensureSeatingColumn } from './seating-data';
 import { isHeroObjectPosition } from '@/app/ui/themes/hero-media';
 import { isHeroOverlayColor, isHeroOverlayOpacity } from '@/app/ui/themes/hero-overlay';
 import { heroButtonSetting, isHeroButtonKey, isHeroColor, normalizeHeroButtonLabel } from '@/app/ui/themes/hero-style';
+import { isSectionOrderValue, SECTION_ORDER_SETTING } from './section-layout';
 import { isCustomSectionLookKey, isTextLookSetting } from '@/app/ui/themes/text-look';
 import { rememberDashLang } from '@/app/lib/dash-text/server';
 import { firstBatchLeft, holdReasons, holdSend } from './send-hold';
@@ -490,6 +491,7 @@ function isWritableSetting(name: string, value: string): boolean {
   if (name === 'hero_overlay_color') return isHeroOverlayColor(value);
   if (name === 'hero_overlay_opacity') return isHeroOverlayOpacity(value);
   if (name === 'hero_theme_shade') return value === 'off' || value === '';
+  if (name === SECTION_ORDER_SETTING) return isSectionOrderValue(value);
   if (name === 'invitation_include_password') return value === 'true' || value === 'false';
   if (name === 'rsvp_notify_owner') return value === 'true' || value === 'false';
   if (name === 'rsvp_guest_list_only') return value === 'true' || value === 'false';

@@ -1,3 +1,5 @@
+import SectionOrder from './SectionOrder';
+import { Sec } from './section-layout';
 import type { ThemeProps, ThemePreviewProps } from './types';
 import { heroEyebrowDefault } from './hero-eyebrow';
 import type { Translations } from '@/app/lib/translations';
@@ -688,7 +690,6 @@ export default function Sprinkles({
 
   const showVenue = location === 'address';
   const showVirtual = location === 'virtual' && url;
-  const hasStory = !!(description || editSlots?.description || sectionText?.['story.title']);
   const rsvpOn = showRsvp !== false;
   const textStyle: React.CSSProperties = { fontFamily: 'var(--sp-font-sans)', fontSize: 17, fontWeight: 600, lineHeight: 1.8, color: 'var(--sp-ink-soft)' };
   const gallery = galleryImages?.length ? galleryImages : demo ? DEFAULT_GALLERY_IMAGES : [];
@@ -703,6 +704,7 @@ export default function Sprinkles({
       {demo && <PreviewTopBar isLoggedIn={isLoggedIn} backToThemes />}
 
       {/* HERO — the party on the left, the RSVP card on the right */}
+      <Sec unit="banner">
       <header className={`hero${rsvpOn ? '' : ' solo'}`}>
         <Confetti />
         <Balloon color={STRAWBERRY} className="a" />
@@ -785,7 +787,10 @@ export default function Sprinkles({
           )}
         </div>
       </header>
+      </Sec>
 
+      <SectionOrder>
+      <Sec unit="details">
       {/* WHERE & WHEN — sticker cards and the map */}
       {(showVenue || showVirtual) && (
         <section id="details" className="section sp-scallop bg-mint section-center">
@@ -835,7 +840,9 @@ export default function Sprinkles({
           </Reveal>
         </section>
       )}
+      </Sec>
 
+      <Sec unit="gallery">
       {/* GALLERY — scattered polaroids. Hidden on a live page until there are
           some; theme previews show sample photos. */}
       {(editSlots?.gallery || gallery.length > 0) && (
@@ -849,9 +856,11 @@ export default function Sprinkles({
           </Reveal>
         </section>
       )}
+      </Sec>
 
+      <Sec unit="story">
       {/* STORY */}
-      {hasStory && (
+      {(
         <section id="story" className="section sp-scallop bg-cream section-center">
           <Balloon color={SUNNY} className="a" />
           <Balloon color={GRAPE} className="b" />
@@ -863,7 +872,9 @@ export default function Sprinkles({
           </Reveal>
         </section>
       )}
+      </Sec>
 
+      <Sec unit="countdown">
       {/* COUNTDOWN — a sticker per number on grape */}
       {eventDate && (
         <section className="countdown-shell sp-scallop" style={{ position: 'relative' }}>
@@ -879,7 +890,9 @@ export default function Sprinkles({
           />
         </section>
       )}
+      </Sec>
 
+      <Sec unit="program">
       {/* EVENT PROGRAM — a row of tickets */}
       {showEventProgram !== false && eventProgram && eventProgram.length > 0 && (
         <section className="section sp-scallop bg-butter section-center">
@@ -906,7 +919,9 @@ export default function Sprinkles({
           </Reveal>
         </section>
       )}
+      </Sec>
 
+      <Sec unit="livestream">
       {/* LIVE STREAM (Plus) */}
       {isPaid && livestream && (
         <section id="livestream" className="section sp-scallop bg-cream section-center">
@@ -918,7 +933,9 @@ export default function Sprinkles({
           </Reveal>
         </section>
       )}
+      </Sec>
 
+      <Sec unit="custom">
       {/* CUSTOM SECTIONS (Plus) */}
       {customSections?.map((section, i) => (
         <section key={`custom-${section.position}`} className={`section sp-scallop section-center ${i % 2 ? 'bg-peach' : 'bg-cream'}`}>
@@ -928,7 +945,9 @@ export default function Sprinkles({
           </Reveal>
         </section>
       ))}
+      </Sec>
 
+      <Sec unit="potluck">
       {/* POTLUCK (Plus, off by default) */}
       {potluck && (
         <section id="potluck" className="section sp-scallop bg-peach">
@@ -942,7 +961,9 @@ export default function Sprinkles({
           </Reveal>
         </section>
       )}
+      </Sec>
 
+      <Sec unit="gift">
       {/* GIFT EXCHANGE (Plus, off by default) */}
       {giftExchange && (
         <section id="gift-exchange" className="section sp-scallop bg-mint">
@@ -956,7 +977,9 @@ export default function Sprinkles({
           </Reveal>
         </section>
       )}
+      </Sec>
 
+      <Sec unit="registry">
       {/* WISH LIST (registry) */}
       {(registryDescription || registryButtonLink) && (
         <section className="section sp-scallop bg-cream" style={{ paddingTop: 'calc(150px + var(--sp-sc))' }}>
@@ -973,7 +996,9 @@ export default function Sprinkles({
           </Reveal>
         </section>
       )}
+      </Sec>
 
+      <Sec unit="sponsors">
       {/* SPONSORS (Plus) */}
       {isPaid && sponsors && sponsors.length > 0 && (
         <section className="section sp-scallop bg-butter section-center">
@@ -985,7 +1010,9 @@ export default function Sprinkles({
           </Reveal>
         </section>
       )}
+      </Sec>
 
+      <Sec unit="photos">
       {/* GUEST PHOTOS */}
       {galleryToken && showGuestPhotos !== false && (
         <section id="photos" className="section sp-scallop bg-peach section-center">
@@ -1005,7 +1032,9 @@ export default function Sprinkles({
           </Reveal>
         </section>
       )}
+      </Sec>
 
+      <Sec unit="songs">
       {/* SONG REQUESTS — ink, a spinning record */}
       {isPaid && galleryToken && showSongRequests !== false && (
         <section className="section sp-scallop bg-ink song-section section-center">
@@ -1025,7 +1054,9 @@ export default function Sprinkles({
           </Reveal>
         </section>
       )}
+      </Sec>
 
+      <Sec unit="share">
       {/* SHARE / HASHTAG — sunshine */}
       {showShare !== false && shareUrl && (
         <div className="share-wrap sp-scallop" style={{ background: SUNNY }}>
@@ -1033,6 +1064,8 @@ export default function Sprinkles({
           <ShareSection url={shareUrl} title={heading} hashtag={shareHashtag} t={t} eyebrowClassName="eyebrow on-dark" buttonClassName="btn btn-outline" sectionText={sectionTextCtx} />
         </div>
       )}
+      </Sec>
+      </SectionOrder>
 
       {/* FOOTER — balloons drifting up from the ink */}
       <footer className="footer sp-scallop bg-ink">

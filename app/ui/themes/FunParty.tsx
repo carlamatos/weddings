@@ -1,3 +1,5 @@
+import SectionOrder from './SectionOrder';
+import { Sec } from './section-layout';
 import type { ThemeProps, ThemePreviewProps } from './types';
 import { heroEyebrowDefault } from './hero-eyebrow';
 import type { Translations } from '@/app/lib/translations';
@@ -345,6 +347,7 @@ export default function FunParty({
       {demo && <PreviewTopBar isLoggedIn={isLoggedIn} backToThemes />}
 
       {/* HERO */}
+      <Sec unit="banner">
       <div className="hero">
         {editSlots?.heroBg ?? (
           isVideoUrl(bannerImage || HERO_DEFAULTS['fun-party']) ? (
@@ -368,9 +371,12 @@ export default function FunParty({
           </div>
         </div>
       </div>
+      </Sec>
 
+      <SectionOrder>
+      <Sec unit="story">
       {/* STORY */}
-      {(description || editSlots?.description || sectionText?.['story.title']) && (
+      {(
         <Reveal>
           <div id="story" className="section section-center">
             <div className="wrap">
@@ -386,7 +392,9 @@ export default function FunParty({
           </div>
         </Reveal>
       )}
+      </Sec>
 
+      <Sec unit="countdown">
       {/* COUNTDOWN */}
       {eventDate && (
         <Countdown
@@ -399,7 +407,9 @@ export default function FunParty({
           sectionText={sectionTextCtx}
         />
       )}
+      </Sec>
 
+      <Sec unit="details">
       {/* DATE / LOCATION */}
       {(showVenue || showVirtual) && (
         <Reveal>
@@ -439,7 +449,9 @@ export default function FunParty({
           </div>
         </Reveal>
       )}
+      </Sec>
 
+      <Sec unit="livestream">
       {/* LIVE STREAM (Plus) */}
       {isPaid && livestream && (
         <Reveal>
@@ -452,7 +464,9 @@ export default function FunParty({
           </div>
         </Reveal>
       )}
+      </Sec>
 
+      <Sec unit="custom">
       {/* CUSTOM SECTIONS (Plus) */}
       {customSections?.map((section) => (
         <Reveal key={`custom-${section.position}`}>
@@ -463,7 +477,9 @@ export default function FunParty({
           </div>
         </Reveal>
       ))}
+      </Sec>
 
+      <Sec unit="program">
       {/* EVENT PROGRAM */}
       {showEventProgram !== false && eventProgram && eventProgram.length > 0 && (
         <Reveal>
@@ -491,7 +507,9 @@ export default function FunParty({
           </div>
         </Reveal>
       )}
+      </Sec>
 
+      <Sec unit="rsvp">
       {/* RSVP */}
       {showRsvp !== false && (
         <Reveal>
@@ -506,6 +524,8 @@ export default function FunParty({
           </div>
         </Reveal>
       )}
+      </Sec>
+      <Sec unit="potluck">
       {/* POTLUCK (Plus, off by default) */}
       {potluck && (
         <Reveal>
@@ -520,7 +540,9 @@ export default function FunParty({
           </div>
         </Reveal>
       )}
+      </Sec>
 
+      <Sec unit="gift">
       {/* GIFT EXCHANGE — Secret Santa (Plus, off by default) */}
       {giftExchange && (
         <Reveal>
@@ -535,7 +557,9 @@ export default function FunParty({
           </div>
         </Reveal>
       )}
+      </Sec>
 
+      <Sec unit="gallery">
       {/* GALLERY — the host's photos. Hidden on a live page until there
           are some; theme previews show the theme's own sample photos. */}
       {(() => {
@@ -552,7 +576,9 @@ export default function FunParty({
           </Reveal>
         );
       })()}
+      </Sec>
 
+      <Sec unit="registry">
       {/* WISHLIST (registry section, reframed) */}
       {(registryDescription || registryButtonLink) && (
         <Reveal>
@@ -572,7 +598,9 @@ export default function FunParty({
           </div>
         </Reveal>
       )}
+      </Sec>
 
+      <Sec unit="sponsors">
       {/* SPONSORS (Plus) */}
       {isPaid && sponsors && sponsors.length > 0 && (
         <Reveal>
@@ -585,7 +613,9 @@ export default function FunParty({
           </div>
         </Reveal>
       )}
+      </Sec>
 
+      <Sec unit="photos">
       {/* GUEST PHOTOS */}
       {galleryToken && showGuestPhotos !== false && (
         <Reveal>
@@ -605,7 +635,9 @@ export default function FunParty({
           </div>
         </Reveal>
       )}
+      </Sec>
 
+      <Sec unit="songs">
       {/* SONG REQUESTS */}
       {isPaid && galleryToken && showSongRequests !== false && (
         <Reveal>
@@ -625,11 +657,15 @@ export default function FunParty({
           </div>
         </Reveal>
       )}
+      </Sec>
 
+      <Sec unit="share">
       {/* SHARE / HASHTAG */}
       {showShare !== false && shareUrl && (
         <ShareSection url={shareUrl} title={heading} hashtag={shareHashtag} t={t} eyebrowClassName="eyebrow on-dark" buttonClassName="btn btn-outline" sectionText={sectionTextCtx} />
       )}
+      </Sec>
+      </SectionOrder>
 
       {/* FOOTER */}
       <footer className="footer">

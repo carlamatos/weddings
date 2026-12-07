@@ -1,3 +1,5 @@
+import SectionOrder from './SectionOrder';
+import { Sec } from './section-layout';
 import type { ThemeProps, ThemePreviewProps } from './types';
 import { heroEyebrowDefault } from './hero-eyebrow';
 import type { Translations } from '@/app/lib/translations';
@@ -634,6 +636,7 @@ export default function NewYearsEve({
       {demo && <PreviewTopBar isLoggedIn={isLoggedIn} backToThemes />}
 
       {/* HERO — sparklers, a sweep of gold, confetti and the new year in gold outline */}
+      <Sec unit="banner">
       <header className="hero">
         {editSlots?.heroBg ?? (
           isVideoUrl(heroSrc) ? (
@@ -665,10 +668,13 @@ export default function NewYearsEve({
           </div>
         </div>
       </header>
+      </Sec>
 
       <main>
+        <SectionOrder>
+        <Sec unit="story">
         {/* STORY — the champagne toast in a gold arch */}
-        {(description || editSlots?.description || sectionText?.['story.title']) && (
+        {(
           <section id="story" className="section story">
             <Reveal className="story-grid">
               <div className="story-arch">
@@ -684,7 +690,9 @@ export default function NewYearsEve({
             </Reveal>
           </section>
         )}
+        </Sec>
 
+        <Sec unit="countdown">
         {/* COUNTDOWN — to midnight, on gold glitter */}
         {eventDate && (
           <section className="countdown-shell" aria-label={t.untilWeSayIDo}>
@@ -700,7 +708,9 @@ export default function NewYearsEve({
             />
           </section>
         )}
+        </Sec>
 
+        <Sec unit="details">
         {/* DATE / LOCATION — a ticket on white wood and gold stars */}
         {(showVenue || showVirtual) && (
           <section className="light-section section-center on-light">
@@ -746,7 +756,9 @@ export default function NewYearsEve({
             </Reveal>
           </section>
         )}
+        </Sec>
 
+        <Sec unit="livestream">
         {/* LIVE STREAM (Plus) */}
         {isPaid && livestream && (
           <section id="livestream" className="section section-umber section-center">
@@ -758,7 +770,9 @@ export default function NewYearsEve({
             </Reveal>
           </section>
         )}
+        </Sec>
 
+        <Sec unit="custom">
         {/* CUSTOM SECTIONS (Plus) */}
         {customSections?.map((section, i) => (
           <section key={`custom-${section.position}`} className={`section section-center${i % 2 ? '' : ' section-umber'}`}>
@@ -768,7 +782,9 @@ export default function NewYearsEve({
             </Reveal>
           </section>
         ))}
+        </Sec>
 
+        <Sec unit="program">
         {/* EVENT PROGRAM — the night's timeline */}
         {showEventProgram !== false && eventProgram && eventProgram.length > 0 && (
           <section className="section section-umber section-dots section-center">
@@ -798,7 +814,9 @@ export default function NewYearsEve({
             </Reveal>
           </section>
         )}
+        </Sec>
 
+        <Sec unit="rsvp">
         {/* RSVP — gold glitter raining over the card */}
         {showRsvp !== false && (
           <section id="rsvp" className="rsvp-section">
@@ -816,7 +834,9 @@ export default function NewYearsEve({
             </Reveal>
           </section>
         )}
+        </Sec>
 
+        <Sec unit="potluck">
         {/* POTLUCK (Plus, off by default) — plain bronze */}
         {potluck && (
           <section id="potluck" className="rsvp-section">
@@ -831,7 +851,9 @@ export default function NewYearsEve({
             </Reveal>
           </section>
         )}
+        </Sec>
 
+        <Sec unit="gift">
         {/* GIFT EXCHANGE (Plus, off by default) — on gold-dotted umber */}
         {giftExchange && (
           <section id="gift-exchange" className="gift-section section-dots">
@@ -846,7 +868,9 @@ export default function NewYearsEve({
             </Reveal>
           </section>
         )}
+        </Sec>
 
+        <Sec unit="gallery">
         {/* GALLERY — gold frames. Hidden on a live page until there are
             some; theme previews show the theme's own sample photos. */}
         {(() => {
@@ -862,7 +886,9 @@ export default function NewYearsEve({
             </section>
           );
         })()}
+        </Sec>
 
+        <Sec unit="registry">
         {/* REGISTRY — a dark gift tag on the white wood */}
         {(registryDescription || registryButtonLink) && (
           <section className={`registry-wrap${registryImage ? ' has-photo' : ''}`}>
@@ -878,7 +904,9 @@ export default function NewYearsEve({
             </Reveal>
           </section>
         )}
+        </Sec>
 
+        <Sec unit="sponsors">
         {/* SPONSORS (Plus) */}
         {isPaid && sponsors && sponsors.length > 0 && (
           <section className="section section-umber section-center">
@@ -890,7 +918,9 @@ export default function NewYearsEve({
             </Reveal>
           </section>
         )}
+        </Sec>
 
+        <Sec unit="photos">
         {/* GUEST PHOTOS */}
         {galleryToken && showGuestPhotos !== false && (
           <section id="photos" className="section section-center">
@@ -909,7 +939,9 @@ export default function NewYearsEve({
             </Reveal>
           </section>
         )}
+        </Sec>
 
+        <Sec unit="songs">
         {/* SONG REQUESTS */}
         {isPaid && galleryToken && showSongRequests !== false && (
           <section id="songs" className="song-section">
@@ -928,11 +960,15 @@ export default function NewYearsEve({
             </Reveal>
           </section>
         )}
+        </Sec>
 
+        <Sec unit="share">
         {/* SHARE / HASHTAG — polished gold */}
         {showShare !== false && shareUrl && (
           <ShareSection url={shareUrl} title={heading} hashtag={shareHashtag} t={t} eyebrowClassName="eyebrow on-dark" buttonClassName="btn btn-outline on-dark" sectionText={sectionTextCtx} />
         )}
+        </Sec>
+        </SectionOrder>
       </main>
 
       {/* FOOTER — gold bokeh and a curling ribbon, confetti still falling */}

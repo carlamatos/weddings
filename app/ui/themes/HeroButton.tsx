@@ -4,6 +4,7 @@ import { heroButtonStyle, type HeroButtonKey, type HeroStyle } from './hero-styl
 import EditableHeroButton from './EditableHeroButton';
 import { useLiveOptions } from './live-options';
 import { getTranslations } from '@/app/lib/translations';
+import { useSectionLayout } from './section-layout';
 
 // One of the top banner's buttons (RSVP, Our story, Share your photo), with
 // the owner's label and colours when set. In the editor (editPageId set) it
@@ -31,6 +32,10 @@ export default function HeroButton({
   giftExchangeInstead?: boolean;
 }) {
   const { messagesOn, language } = useLiveOptions();
+  const layout = useSectionLayout();
+  // "Our story" points at the story section: not when the owner hid it (on
+  // the guests' page; the editor keeps it, as it keeps the section).
+  if (id === 'story' && layout && !layout.pageId && !editPageId && layout.hidden.has('story')) return null;
   if (id === 'photos' && messagesOn) label = getTranslations(language).heroPhotosOrMessage;
   const custom = heroStyle?.buttons[id];
   if (giftExchangeInstead) {

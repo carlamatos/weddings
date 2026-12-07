@@ -1,3 +1,5 @@
+import SectionOrder from './SectionOrder';
+import { Sec } from './section-layout';
 import type { ThemeProps, ThemePreviewProps } from './types';
 import { heroEyebrowDefault } from './hero-eyebrow';
 import type { Translations } from '@/app/lib/translations';
@@ -486,6 +488,7 @@ export default function WildFlores({
       {demo && <PreviewTopBar isLoggedIn={isLoggedIn} backToThemes />}
 
       {/* HERO — the names in the clearing of a wildflower frame */}
+      <Sec unit="banner">
       <div className="hero">
         {editSlots?.heroBg ?? (
           isVideoUrl(heroSrc) ? (
@@ -509,9 +512,12 @@ export default function WildFlores({
           </div>
         </div>
       </div>
+      </Sec>
 
+      <SectionOrder>
+      <Sec unit="story">
       {/* STORY — solid linen, flowing out of the banner */}
-      {(description || editSlots?.description || sectionText?.['story.title']) && (
+      {(
         <div id="story" className="section story section-center">
           <Reveal className="wrap">
             <SectionText ctx={sectionTextCtx} k="story.eyebrow" className="eyebrow" fallback={t.ourStoryLabel} />
@@ -521,7 +527,9 @@ export default function WildFlores({
           </Reveal>
         </div>
       )}
+      </Sec>
 
+      <Sec unit="countdown">
       {/* COUNTDOWN — lilac from the top, baby's breath in the corner, pastel blooms */}
       {eventDate && (
         <div className="countdown-shell">
@@ -540,7 +548,9 @@ export default function WildFlores({
           />
         </div>
       )}
+      </Sec>
 
+      <Sec unit="details">
       {/* DATE / LOCATION — a seed packet and the map in an organic frame */}
       {(showVenue || showVirtual) && (
         <Reveal>
@@ -577,7 +587,9 @@ export default function WildFlores({
           </div>
         </Reveal>
       )}
+      </Sec>
 
+      <Sec unit="livestream">
       {/* LIVE STREAM (Plus) */}
       {isPaid && livestream && (
         <Reveal>
@@ -591,7 +603,9 @@ export default function WildFlores({
           </div>
         </Reveal>
       )}
+      </Sec>
 
+      <Sec unit="custom">
       {/* CUSTOM SECTIONS (Plus) */}
       {customSections?.map((section, i) => (
         <Reveal key={`custom-${section.position}`}>
@@ -603,7 +617,9 @@ export default function WildFlores({
           </div>
         </Reveal>
       ))}
+      </Sec>
 
+      <Sec unit="program">
       {/* EVENT PROGRAM — a meadow stem with a bloom at each moment */}
       {showEventProgram !== false && eventProgram && eventProgram.length > 0 && (
         <Reveal>
@@ -635,7 +651,9 @@ export default function WildFlores({
           </div>
         </Reveal>
       )}
+      </Sec>
 
+      <Sec unit="rsvp">
       {/* RSVP — at the wildflower table */}
       {showRsvp !== false && (
         <div id="rsvp" className="rsvp-section">
@@ -652,7 +670,9 @@ export default function WildFlores({
           </div>
         </div>
       )}
+      </Sec>
 
+      <Sec unit="potluck">
       {/* POTLUCK (Plus, off by default) — plain sage */}
       {potluck && (
         <div id="potluck" className="rsvp-section">
@@ -666,7 +686,9 @@ export default function WildFlores({
           </PoppyCard>
         </div>
       )}
+      </Sec>
 
+      <Sec unit="gift">
       {/* GIFT EXCHANGE — Secret Santa (Plus, off by default) — plain lilac */}
       {giftExchange && (
         <div id="gift-exchange" className="rsvp-section">
@@ -680,7 +702,9 @@ export default function WildFlores({
           </PoppyCard>
         </div>
       )}
+      </Sec>
 
+      <Sec unit="gallery">
       {/* GALLERY — petal-soft shapes. Hidden on a live page until there are
           some; theme previews show sample photos. */}
       {(() => {
@@ -699,7 +723,9 @@ export default function WildFlores({
           </Reveal>
         );
       })()}
+      </Sec>
 
+      <Sec unit="registry">
       {/* REGISTRY — beside the card box on the lawn */}
       {(registryDescription || registryButtonLink) && (
         <div className="registry-wrap">
@@ -716,7 +742,9 @@ export default function WildFlores({
           </Reveal>
         </div>
       )}
+      </Sec>
 
+      <Sec unit="sponsors">
       {/* SPONSORS (Plus) */}
       {isPaid && sponsors && sponsors.length > 0 && (
         <Reveal>
@@ -730,7 +758,9 @@ export default function WildFlores({
           </div>
         </Reveal>
       )}
+      </Sec>
 
+      <Sec unit="photos">
       {/* GUEST PHOTOS */}
       {galleryToken && showGuestPhotos !== false && (
         <Reveal>
@@ -751,7 +781,9 @@ export default function WildFlores({
           </div>
         </Reveal>
       )}
+      </Sec>
 
+      <Sec unit="songs">
       {/* SONG REQUESTS */}
       {isPaid && galleryToken && showSongRequests !== false && (
         <Reveal>
@@ -772,11 +804,15 @@ export default function WildFlores({
           </div>
         </Reveal>
       )}
+      </Sec>
 
+      <Sec unit="share">
       {/* SHARE / HASHTAG — light clover */}
       {showShare !== false && shareUrl && (
         <ShareSection url={shareUrl} title={heading} hashtag={shareHashtag} t={t} eyebrowClassName="eyebrow on-dark" buttonClassName="btn btn-outline on-dark" sectionText={sectionTextCtx} />
       )}
+      </Sec>
+      </SectionOrder>
 
       {/* FOOTER — sage green, baby's breath at both sides */}
       <footer className="footer">

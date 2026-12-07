@@ -1,3 +1,5 @@
+import SectionOrder from './SectionOrder';
+import { Sec } from './section-layout';
 import type { ThemeProps, ThemePreviewProps } from './types';
 import { heroEyebrowDefault } from './hero-eyebrow';
 import type { Translations } from '@/app/lib/translations';
@@ -399,6 +401,7 @@ export default function Western({
   shareHashtag,
   shareUrl,
   sectionText,
+  storyShown,
   sectionTextPageId,
   customSections,
   sponsors,
@@ -437,7 +440,7 @@ export default function Western({
   const textStyle: React.CSSProperties = { fontFamily: 'var(--ww-font-serif)', fontSize: 17, lineHeight: 1.85, color: LEATHER };
 
   const gallery = galleryImages?.length ? galleryImages : demo ? DEFAULT_GALLERY_IMAGES : [];
-  const hasStory = !!(description || editSlots?.description || sectionText?.['story.title']);
+  const hasStory = storyShown ?? !!(description || editSlots?.description || sectionText?.['story.title']);
   const hasDetails = !!(showVenue || showVirtual);
   const hasProgram = showEventProgram !== false && !!eventProgram && eventProgram.length > 0;
   const hasRsvp = showRsvp !== false;
@@ -484,6 +487,7 @@ export default function Western({
       </nav>
 
       {/* HERO — the buttes at sundown, the names in Rye */}
+      <Sec unit="banner">
       <header id="top" className="hero">
         {editSlots?.heroBg ?? (
           isVideoUrl(heroSrc) ? (
@@ -507,10 +511,13 @@ export default function Western({
           </div>
         </div>
       </header>
+      </Sec>
 
       <main>
+        <SectionOrder>
+        <Sec unit="story">
         {/* STORY — on old paper */}
-        {hasStory && (
+        {(
           <section id="story" className="section section-paper section-center">
             <Reveal className="wrap">
               <SectionText ctx={sectionTextCtx} k="story.eyebrow" className="eyebrow" fallback={t.ourStoryLabel} />
@@ -520,7 +527,9 @@ export default function Western({
             </Reveal>
           </section>
         )}
+        </Sec>
 
+        <Sec unit="countdown">
         {/* COUNTDOWN — down the dirt road */}
         {eventDate && (
           <section className="countdown-shell" aria-label={t.countingDown}>
@@ -535,7 +544,9 @@ export default function Western({
             />
           </section>
         )}
+        </Sec>
 
+        <Sec unit="details">
         {/* DATE / LOCATION — a poster nailed up, the map in a double frame */}
         {hasDetails && (
           <section id="details" className="section section-center">
@@ -567,7 +578,9 @@ export default function Western({
             </Reveal>
           </section>
         )}
+        </Sec>
 
+        <Sec unit="livestream">
         {/* LIVE STREAM (Plus) */}
         {isPaid && livestream && (
           <section id="livestream" className="section section-hay section-center">
@@ -579,7 +592,9 @@ export default function Western({
             </Reveal>
           </section>
         )}
+        </Sec>
 
+        <Sec unit="custom">
         {/* CUSTOM SECTIONS (Plus) */}
         {customSections?.map((section, i) => (
           <section key={`custom-${section.position}`} className={`section section-center${i % 2 ? ' section-hay' : ' section-paper'}`}>
@@ -589,7 +604,9 @@ export default function Western({
             </Reveal>
           </section>
         ))}
+        </Sec>
 
+        <Sec unit="program">
         {/* EVENT PROGRAM — the day's roundup on saddle brown */}
         {hasProgram && (
           <section id="program" className="section section-dark section-center">
@@ -617,7 +634,9 @@ export default function Western({
             </Reveal>
           </section>
         )}
+        </Sec>
 
+        <Sec unit="rsvp">
         {/* RSVP — on a poster nailed to old paper */}
         {hasRsvp && (
           <section id="rsvp" className="rsvp-section">
@@ -631,7 +650,9 @@ export default function Western({
             </PosterCard>
           </section>
         )}
+        </Sec>
 
+        <Sec unit="potluck">
         {/* POTLUCK (Plus, off by default) — plain saddle brown */}
         {potluck && (
           <section id="potluck" className="rsvp-section">
@@ -645,7 +666,9 @@ export default function Western({
             </PosterCard>
           </section>
         )}
+        </Sec>
 
+        <Sec unit="gift">
         {/* GIFT EXCHANGE — Secret Santa (Plus, off by default) — plain rust */}
         {giftExchange && (
           <section id="gift-exchange" className="rsvp-section">
@@ -659,7 +682,9 @@ export default function Western({
             </PosterCard>
           </section>
         )}
+        </Sec>
 
+        <Sec unit="gallery">
         {/* GALLERY — prints pinned to the barn wall. Hidden on a live page
             until there are some; theme previews show sample photos. */}
         {hasGallery && (
@@ -673,7 +698,9 @@ export default function Western({
             </Reveal>
           </section>
         )}
+        </Sec>
 
+        <Sec unit="registry">
         {/* REGISTRY — a stitched card */}
         {hasRegistry && (
           <section id="registry" className="section section-paper section-center">
@@ -692,7 +719,9 @@ export default function Western({
             </Reveal>
           </section>
         )}
+        </Sec>
 
+        <Sec unit="sponsors">
         {/* SPONSORS (Plus) */}
         {isPaid && sponsors && sponsors.length > 0 && (
           <section className="section section-center">
@@ -704,7 +733,9 @@ export default function Western({
             </Reveal>
           </section>
         )}
+        </Sec>
 
+        <Sec unit="photos">
         {/* GUEST PHOTOS — a stitched card */}
         {hasPhotos && (
           <section id="photos" className="section section-hay section-center">
@@ -723,7 +754,9 @@ export default function Western({
             </Reveal>
           </section>
         )}
+        </Sec>
 
+        <Sec unit="songs">
         {/* SONG REQUESTS — the jukebox */}
         {hasSongs && (
           <section id="songs" className="song-section">
@@ -743,11 +776,15 @@ export default function Western({
             </Reveal>
           </section>
         )}
+        </Sec>
 
+        <Sec unit="share">
         {/* SHARE / HASHTAG — on old paper */}
         {showShare !== false && shareUrl && (
           <ShareSection url={shareUrl} title={heading} hashtag={shareHashtag} t={t} eyebrowClassName="eyebrow on-dark" buttonClassName="btn btn-outline on-dark" sectionText={sectionTextCtx} />
         )}
+        </Sec>
+        </SectionOrder>
       </main>
 
       {/* FOOTER — saddle brown, the rowel, the contact and the sign-off */}

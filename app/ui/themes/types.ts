@@ -67,6 +67,7 @@ export interface ThemeProps {
   showShare?: boolean;
   shareHashtag?: string; // normalized, no leading '#'
   shareUrl?: string; // public URL the share buttons send
+  storyShown?: boolean; // the story section is on the page (set where the page has a section layout)
   sectionText?: import('@/app/lib/section-text').SectionText; // owner's custom section eyebrows/titles
   // Plus only, already filtered by the page: switched on and non-empty.
   customSections?: import('@/app/lib/definitions').CustomSection[];

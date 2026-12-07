@@ -1,5 +1,6 @@
 'use client';
 
+import { isEditorMutation, sectionBar } from './section-bar';
 import { useCallback, useEffect, useRef, useState, useTransition } from 'react';
 import { createPortal } from 'react-dom';
 import { PhotoIcon, SwatchIcon } from '@heroicons/react/24/outline';
@@ -24,7 +25,7 @@ import { EARLY_STYLE_ID } from './section-backgrounds-early';
 // "Change background" button (top right) that opens the options.
 // Applied after the page loads: themes keep their own markup.
 
-type Target = { key: SectionBgKey; surface: HTMLElement };
+type Target = { key: SectionBgKey; surface: HTMLElement; bar?: HTMLElement };
 type Saved = {
   background: string; backgroundPriority: string; position: string; isolation: string;
   layer?: HTMLElement; // narrow sections: a full-width layer behind the section instead
@@ -35,8 +36,11 @@ const MAX_PHOTO_BYTES = 4 * 1024 * 1024;
 const GLOBAL_CSS = `
   [data-mg-bg-hide~="before"]::before { display: none !important; }
   [data-mg-bg-hide~="after"]::after { display: none !important; }
+  .mg-sec-bar { position: absolute; right: 14px; top: 14px; z-index: 40; display: flex; gap: 6px; align-items: center; }
+  .mg-sec-bar:empty { display: none; }
+  .theme-edit-canvas[data-mode="preview"] .mg-sec-bar { display: none; }
   .mg-bg-btn {
-    position: absolute; right: 14px; z-index: 40;
+    order: 2;
     display: inline-flex; align-items: center; gap: 6px; padding: 7px 14px 7px 11px; border: none; border-radius: 999px;
     background: rgba(255,255,255,0.94); box-shadow: 0 2px 10px rgba(0,0,0,0.22); cursor: pointer;
     font: 600 13px/1.2 system-ui, -apple-system, 'Segoe UI', sans-serif; color: #241F2B; -webkit-text-fill-color: #241F2B;
@@ -46,7 +50,6 @@ const GLOBAL_CSS = `
   .mg-bg-btn:hover { background: #fff; }
   .mg-bg-btn:focus-visible { outline: 3px solid #B6584A; outline-offset: 2px; }
   .mg-bg-btn svg { width: 16px; height: 16px; flex-shrink: 0; }
-  .theme-edit-canvas[data-mode="preview"] .mg-bg-btn { display: none; }
 `;
 
 const paints = (el: Element) => {
@@ -56,7 +59,7 @@ const paints = (el: Element) => {
   return !!m && (m.length < 4 || Number(m[3]) > 0);
 };
 
-function findSurface(heading: HTMLElement, root: HTMLElement, key: SectionBgKey): HTMLElement {
+export function findSurface(heading: HTMLElement, root: HTMLElement, key: SectionBgKey): HTMLElement {
   const marked = heading.closest<HTMLElement>(`[data-mg-bg-surface="${key}"]`);
   if (marked && root.contains(marked)) return marked;
   const width = root.getBoundingClientRect().width;
@@ -74,7 +77,7 @@ function coveringLayers(surface: HTMLElement): HTMLElement[] {
   const box = surface.getBoundingClientRect();
   const out: HTMLElement[] = [];
   surface.querySelectorAll<HTMLElement>(':scope > *, :scope > * > *').forEach((el) => {
-    if (el.matches('.mg-bg-btn') || el.querySelector('[data-section-heading], .mg-bg-btn')) return;
+    if (el.matches('.mg-bg-btn, .mg-sec-bar, .mg-hidden-veil') || el.querySelector('[data-section-heading], .mg-bg-btn')) return;
     const cs = getComputedStyle(el);
     if (cs.position !== 'absolute' && cs.position !== 'fixed') return;
     const r = el.getBoundingClientRect();
@@ -166,18 +169,19 @@ export default function SectionBackgrounds({ values = {}, pageId }: { values?: S
       surfaces.current = found;
       setTargets((prev) => {
         const same = prev.length === found.size && prev.every((t) => found.get(t.key) === t.surface);
-        return same ? prev : [...found].map(([key, surface]) => ({ key, surface }));
+        // The editor's button row (created here, not while rendering).
+        return same ? prev : [...found].map(([key, surface]) => ({ key, surface, bar: pageId ? sectionBar(surface) : undefined }));
       });
     };
     scan();
     const observer = new MutationObserver((records) => {
       // Our own buttons and styles don't count.
-      if (records.every((r) => [...r.addedNodes, ...r.removedNodes].every((n) => n instanceof Element && n.matches('.mg-bg-btn, .mg-bg-layer')))) return;
+      if (records.every(isEditorMutation)) return;
       if (!frame) frame = requestAnimationFrame(scan);
     });
     observer.observe(root, { childList: true, subtree: true });
     return () => { observer.disconnect(); if (frame) cancelAnimationFrame(frame); };
-  }, []);
+  }, [pageId]);
 
   const restore = useCallback((surface: HTMLElement) => {
     const o = originals.current.get(surface);
@@ -256,20 +260,18 @@ export default function SectionBackgrounds({ values = {}, pageId }: { values?: S
     <>
       <span ref={anchor} hidden />
       <style>{GLOBAL_CSS}</style>
-      {pageId && targets.map(({ key, surface }) => createPortal(
+      {pageId && targets.map(({ key, bar }) => bar && createPortal(
         <button
           key={key}
           type="button"
           className="mg-bg-btn"
-          // Below a wavy or masked top edge, where one would hide the button.
-          style={{ top: getComputedStyle(surface).maskImage && getComputedStyle(surface).maskImage !== 'none' ? 72 : 14 }}
           onClick={(e) => { e.preventDefault(); e.stopPropagation(); open(key); }}
           title={`Change the ${SECTION_BG_LABELS[key]} section’s background`}
         >
           <SwatchIcon aria-hidden="true" />
           <span>Change background</span>
         </button>,
-        surface,
+        bar,
         key,
       ))}
       {pageId && editing && (

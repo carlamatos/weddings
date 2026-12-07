@@ -1,3 +1,5 @@
+import SectionOrder from './SectionOrder';
+import { Sec } from './section-layout';
 import type { ThemeProps, ThemePreviewProps } from './types';
 import { heroEyebrowDefault } from './hero-eyebrow';
 import type { Translations } from '@/app/lib/translations';
@@ -687,6 +689,7 @@ export default function Fireworks({
       {demo && <PreviewTopBar isLoggedIn={isLoggedIn} backToThemes />}
 
       {/* HERO — a glowing tree spiralling up through the snow, fireworks going off above */}
+      <Sec unit="banner">
       <header className={bannerImage || editSlots?.heroBg ? 'hero' : 'hero hero--tree'}>
         {editSlots?.heroBg ?? (
           !bannerImage ? (
@@ -714,10 +717,13 @@ export default function Fireworks({
           </div>
         </div>
       </header>
+      </Sec>
 
       <main>
+        <SectionOrder>
+        <Sec unit="story">
         {/* STORY — on paper white, beside the champagne popping */}
-        {(description || editSlots?.description || sectionText?.['story.title']) && (
+        {(
           <section id="story" className="story on-light">
             <Reveal className="story-grid">
               <div>
@@ -733,7 +739,9 @@ export default function Fireworks({
             </Reveal>
           </section>
         )}
+        </Sec>
 
+        <Sec unit="countdown">
         {/* COUNTDOWN — beside the clock about to strike midnight */}
         {eventDate && (
           <section className="countdown-shell" aria-label={t.untilWeSayIDo}>
@@ -749,7 +757,9 @@ export default function Fireworks({
             />
           </section>
         )}
+        </Sec>
 
+        <Sec unit="details">
         {/* DATE / LOCATION — a ticket on paper white */}
         {(showVenue || showVirtual) && (
           <section className="details-section section-center on-light">
@@ -794,7 +804,9 @@ export default function Fireworks({
             </Reveal>
           </section>
         )}
+        </Sec>
 
+        <Sec unit="livestream">
         {/* LIVE STREAM (Plus) */}
         {isPaid && livestream && (
           <section id="livestream" className="section section-violet section-center">
@@ -806,7 +818,9 @@ export default function Fireworks({
             </Reveal>
           </section>
         )}
+        </Sec>
 
+        <Sec unit="custom">
         {/* CUSTOM SECTIONS (Plus) */}
         {customSections?.map((section, i) => (
           <section key={`custom-${section.position}`} className={`section section-center${i % 2 ? '' : ' section-violet'}`}>
@@ -816,7 +830,9 @@ export default function Fireworks({
             </Reveal>
           </section>
         ))}
+        </Sec>
 
+        <Sec unit="program">
         {/* EVENT PROGRAM — the night's timeline */}
         {showEventProgram !== false && eventProgram && eventProgram.length > 0 && (
           <section className="section section-plum section-dots section-center">
@@ -846,7 +862,9 @@ export default function Fireworks({
             </Reveal>
           </section>
         )}
+        </Sec>
 
+        <Sec unit="rsvp">
         {/* RSVP — the fireworks fill the sky above the card */}
         {showRsvp !== false && (
           <section id="rsvp" className="rsvp-section">
@@ -863,7 +881,9 @@ export default function Fireworks({
             </Reveal>
           </section>
         )}
+        </Sec>
 
+        <Sec unit="potluck">
         {/* POTLUCK (Plus, off by default) — plain plum */}
         {potluck && (
           <section id="potluck" className="rsvp-section">
@@ -878,7 +898,9 @@ export default function Fireworks({
             </Reveal>
           </section>
         )}
+        </Sec>
 
+        <Sec unit="gift">
         {/* GIFT EXCHANGE (Plus, off by default) — on confetti-dotted violet */}
         {giftExchange && (
           <section id="gift-exchange" className="gift-section section-dots">
@@ -893,7 +915,9 @@ export default function Fireworks({
             </Reveal>
           </section>
         )}
+        </Sec>
 
+        <Sec unit="gallery">
         {/* GALLERY — rounded photos, each glowing its own colour. Hidden on a
             live page until there are some; theme previews show samples. */}
         {(() => {
@@ -909,7 +933,9 @@ export default function Fireworks({
             </section>
           );
         })()}
+        </Sec>
 
+        <Sec unit="registry">
         {/* REGISTRY — a night-violet tag on confetti-dotted paper */}
         {(registryDescription || registryButtonLink) && (
           <section className={`registry-wrap${registryImage ? ' has-photo' : ''}`}>
@@ -925,7 +951,9 @@ export default function Fireworks({
             </Reveal>
           </section>
         )}
+        </Sec>
 
+        <Sec unit="sponsors">
         {/* SPONSORS (Plus) */}
         {isPaid && sponsors && sponsors.length > 0 && (
           <section className="section section-violet section-center">
@@ -937,7 +965,9 @@ export default function Fireworks({
             </Reveal>
           </section>
         )}
+        </Sec>
 
+        <Sec unit="photos">
         {/* GUEST PHOTOS */}
         {galleryToken && showGuestPhotos !== false && (
           <section id="photos" className="section section-center">
@@ -956,7 +986,9 @@ export default function Fireworks({
             </Reveal>
           </section>
         )}
+        </Sec>
 
+        <Sec unit="songs">
         {/* SONG REQUESTS */}
         {isPaid && galleryToken && showSongRequests !== false && (
           <section id="songs" className="song-section">
@@ -975,11 +1007,15 @@ export default function Fireworks({
             </Reveal>
           </section>
         )}
+        </Sec>
 
+        <Sec unit="share">
         {/* SHARE / HASHTAG — coral, peach and gold */}
         {showShare !== false && shareUrl && (
           <ShareSection url={shareUrl} title={heading} hashtag={shareHashtag} t={t} eyebrowClassName="eyebrow on-dark" buttonClassName="btn btn-outline on-dark" sectionText={sectionTextCtx} />
         )}
+        </Sec>
+        </SectionOrder>
       </main>
 
       {/* FOOTER — a glittering night of colour, confetti drifting down */}

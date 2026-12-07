@@ -1,3 +1,5 @@
+import SectionOrder from './SectionOrder';
+import { Sec } from './section-layout';
 import type { ThemeProps, ThemePreviewProps } from './types';
 import { heroEyebrowDefault } from './hero-eyebrow';
 import type { Translations } from '@/app/lib/translations';
@@ -514,7 +516,6 @@ export default function Champagne({
 
   const showVenue = location === 'address';
   const showVirtual = location === 'virtual' && url;
-  const hasStory = !!(description || editSlots?.description || sectionText?.['story.title']);
   const rsvpOn = showRsvp !== false;
   const textStyle: React.CSSProperties = { fontFamily: 'var(--cp-font-sans)', fontSize: 17, fontWeight: 300, lineHeight: 1.9, color: 'var(--cp-ink-soft)' };
   const gallery = galleryImages?.length ? galleryImages : demo ? DEFAULT_GALLERY_IMAGES : [];
@@ -528,6 +529,7 @@ export default function Champagne({
       {demo && <PreviewTopBar isLoggedIn={isLoggedIn} backToThemes />}
 
       {/* HERO — the couple on the left, the RSVP card on the right */}
+      <Sec unit="banner">
       <header className={`hero${rsvpOn ? '' : ' solo'}`}>
         <div className="hero-backdrop" aria-hidden="true" />
         <GoldDust />
@@ -586,7 +588,10 @@ export default function Champagne({
           )}
         </div>
       </header>
+      </Sec>
 
+      <SectionOrder>
+      <Sec unit="details">
       {/* WHERE & WHEN — letterpress cards beside the map in an arch */}
       {(showVenue || showVirtual) && (
         <section id="details" className="section bg-linen section-center">
@@ -630,7 +635,9 @@ export default function Champagne({
           </Reveal>
         </section>
       )}
+      </Sec>
 
+      <Sec unit="gallery">
       {/* GALLERY — portraits in fine gold frames. Hidden on a live page until
           there are some; theme previews show sample photos. */}
       {(editSlots?.gallery || gallery.length > 0) && (
@@ -643,9 +650,11 @@ export default function Champagne({
           </Reveal>
         </section>
       )}
+      </Sec>
 
+      <Sec unit="story">
       {/* STORY — a drop cap in gold */}
-      {hasStory && (
+      {(
         <section id="story" className="section bg-blush section-center">
           <Reveal className="wrap">
             <SectionText ctx={sectionTextCtx} k="story.eyebrow" className="eyebrow" fallback={t.ourStoryLabel} />
@@ -655,7 +664,9 @@ export default function Champagne({
           </Reveal>
         </section>
       )}
+      </Sec>
 
+      <Sec unit="countdown">
       {/* COUNTDOWN — sand, gold numbers in ivory arches, gold dust */}
       {eventDate && (
         <section className="countdown-shell bg-sand">
@@ -671,7 +682,9 @@ export default function Champagne({
           />
         </section>
       )}
+      </Sec>
 
+      <Sec unit="program">
       {/* EVENT PROGRAM — a gold line, a diamond at each moment */}
       {showEventProgram !== false && eventProgram && eventProgram.length > 0 && (
         <section className="section bg-ivory section-center">
@@ -699,7 +712,9 @@ export default function Champagne({
           </Reveal>
         </section>
       )}
+      </Sec>
 
+      <Sec unit="livestream">
       {/* LIVE STREAM (Plus) */}
       {isPaid && livestream && (
         <section id="livestream" className="section bg-linen section-center">
@@ -711,7 +726,9 @@ export default function Champagne({
           </Reveal>
         </section>
       )}
+      </Sec>
 
+      <Sec unit="custom">
       {/* CUSTOM SECTIONS (Plus) */}
       {customSections?.map((section, i) => (
         <section key={`custom-${section.position}`} className={`section section-center ${i % 2 ? 'bg-linen' : 'bg-ivory'}`}>
@@ -721,7 +738,9 @@ export default function Champagne({
           </Reveal>
         </section>
       ))}
+      </Sec>
 
+      <Sec unit="potluck">
       {/* POTLUCK (Plus, off by default) */}
       {potluck && (
         <section id="potluck" className="section bg-blush">
@@ -735,7 +754,9 @@ export default function Champagne({
           </Reveal>
         </section>
       )}
+      </Sec>
 
+      <Sec unit="gift">
       {/* GIFT EXCHANGE (Plus, off by default) */}
       {giftExchange && (
         <section id="gift-exchange" className="section bg-linen">
@@ -749,7 +770,9 @@ export default function Champagne({
           </Reveal>
         </section>
       )}
+      </Sec>
 
+      <Sec unit="registry">
       {/* REGISTRY — a letterpress card */}
       {(registryDescription || registryButtonLink) && (
         <section className="section bg-linen">
@@ -765,7 +788,9 @@ export default function Champagne({
           </Reveal>
         </section>
       )}
+      </Sec>
 
+      <Sec unit="sponsors">
       {/* SPONSORS (Plus) */}
       {isPaid && sponsors && sponsors.length > 0 && (
         <section className="section bg-ivory section-center">
@@ -777,7 +802,9 @@ export default function Champagne({
           </Reveal>
         </section>
       )}
+      </Sec>
 
+      <Sec unit="photos">
       {/* GUEST PHOTOS */}
       {galleryToken && showGuestPhotos !== false && (
         <section id="photos" className="section bg-ivory section-center">
@@ -796,7 +823,9 @@ export default function Champagne({
           </Reveal>
         </section>
       )}
+      </Sec>
 
+      <Sec unit="songs">
       {/* SONG REQUESTS — sand */}
       {isPaid && galleryToken && showSongRequests !== false && (
         <section className="section bg-sand song-section section-center">
@@ -816,13 +845,17 @@ export default function Champagne({
           </Reveal>
         </section>
       )}
+      </Sec>
 
+      <Sec unit="share">
       {/* SHARE / HASHTAG — ivory with a touch of blush, like the banner */}
       {showShare !== false && shareUrl && (
         <div className="share-wrap bg-blush">
           <ShareSection url={shareUrl} title={heading} hashtag={shareHashtag} t={t} eyebrowClassName="eyebrow on-dark" buttonClassName="btn btn-outline on-dark" sectionText={sectionTextCtx} />
         </div>
       )}
+      </Sec>
+      </SectionOrder>
 
       {/* FOOTER — sand, a gold rule, a script sign-off */}
       <footer className="footer bg-sand">

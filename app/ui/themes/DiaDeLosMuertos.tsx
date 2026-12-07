@@ -1,3 +1,5 @@
+import SectionOrder from './SectionOrder';
+import { Sec } from './section-layout';
 import type { ThemeProps, ThemePreviewProps } from './types';
 import { heroEyebrowDefault } from './hero-eyebrow';
 import type { Translations } from '@/app/lib/translations';
@@ -553,6 +555,7 @@ export default function DiaDeLosMuertos({
       {demo && <PreviewTopBar isLoggedIn={isLoggedIn} backToThemes />}
 
       {/* HERO */}
+      <Sec unit="banner">
       <div className="hero">
         {editSlots?.heroBg ?? (
           isVideoUrl(heroSrc) ? (
@@ -574,11 +577,14 @@ export default function DiaDeLosMuertos({
           </div>
         </div>
       </div>
+      </Sec>
 
       <PapelPicado />
 
+      <SectionOrder>
+      <Sec unit="story">
       {/* STORY */}
-      {(description || editSlots?.description || sectionText?.['story.title']) && (
+      {(
         <Reveal>
           <div id="story" className="section section-glow section-center">
             <PetalFall />
@@ -595,7 +601,9 @@ export default function DiaDeLosMuertos({
           </div>
         </Reveal>
       )}
+      </Sec>
 
+      <Sec unit="countdown">
       {/* COUNTDOWN */}
       {eventDate && (
         <div className="countdown-shell" style={{ backgroundImage: `url(${IMG}/countdown.jpeg)` }}>
@@ -612,7 +620,9 @@ export default function DiaDeLosMuertos({
       )}
 
       <SkullParade />
+      </Sec>
 
+      <Sec unit="details">
       {/* DATE / LOCATION */}
       {(showVenue || showVirtual) && (
         <Reveal>
@@ -653,7 +663,9 @@ export default function DiaDeLosMuertos({
           </div>
         </Reveal>
       )}
+      </Sec>
 
+      <Sec unit="livestream">
       {/* LIVE STREAM (Plus) */}
       {isPaid && livestream && (
         <Reveal>
@@ -667,7 +679,9 @@ export default function DiaDeLosMuertos({
           </div>
         </Reveal>
       )}
+      </Sec>
 
+      <Sec unit="custom">
       {/* CUSTOM SECTIONS (Plus) */}
       {customSections?.map((section) => (
         <Reveal key={`custom-${section.position}`}>
@@ -679,7 +693,9 @@ export default function DiaDeLosMuertos({
           </div>
         </Reveal>
       ))}
+      </Sec>
 
+      <Sec unit="program">
       {/* EVENT PROGRAM */}
       {showEventProgram !== false && eventProgram && eventProgram.length > 0 && (
         <Reveal>
@@ -710,7 +726,9 @@ export default function DiaDeLosMuertos({
       )}
 
       <PapelPicado />
+      </Sec>
 
+      <Sec unit="rsvp">
       {/* RSVP — the sugar-skull artwork beside the reply card */}
       {showRsvp !== false && (
         <div id="rsvp" className="rsvp-section">
@@ -732,6 +750,8 @@ export default function DiaDeLosMuertos({
           </Reveal>
         </div>
       )}
+      </Sec>
+      <Sec unit="potluck">
       {/* POTLUCK (Plus, off by default) */}
       {potluck && (
         <div id="potluck" className="rsvp-section">
@@ -751,7 +771,9 @@ export default function DiaDeLosMuertos({
           </Reveal>
         </div>
       )}
+      </Sec>
 
+      <Sec unit="gift">
       {/* GIFT EXCHANGE — Secret Santa (Plus, off by default) */}
       {giftExchange && (
         <div id="gift-exchange" className="rsvp-section">
@@ -771,7 +793,9 @@ export default function DiaDeLosMuertos({
           </Reveal>
         </div>
       )}
+      </Sec>
 
+      <Sec unit="gallery">
       {/* GALLERY — the host's photos. Hidden on a live page until there
           are some; theme previews show the theme's own sample photos. */}
       {(() => {
@@ -789,7 +813,9 @@ export default function DiaDeLosMuertos({
           </Reveal>
         );
       })()}
+      </Sec>
 
+      <Sec unit="registry">
       {/* REGISTRY (the ofrenda) */}
       {(registryDescription || registryButtonLink) && (
         <Reveal>
@@ -807,7 +833,9 @@ export default function DiaDeLosMuertos({
           </div>
         </Reveal>
       )}
+      </Sec>
 
+      <Sec unit="sponsors">
       {/* SPONSORS (Plus) */}
       {isPaid && sponsors && sponsors.length > 0 && (
         <Reveal>
@@ -821,7 +849,9 @@ export default function DiaDeLosMuertos({
           </div>
         </Reveal>
       )}
+      </Sec>
 
+      <Sec unit="photos">
       {/* GUEST PHOTOS */}
       {galleryToken && showGuestPhotos !== false && (
         <Reveal>
@@ -842,7 +872,9 @@ export default function DiaDeLosMuertos({
           </div>
         </Reveal>
       )}
+      </Sec>
 
+      <Sec unit="songs">
       {/* SONG REQUESTS */}
       {isPaid && galleryToken && showSongRequests !== false && (
         <Reveal>
@@ -863,11 +895,15 @@ export default function DiaDeLosMuertos({
           </div>
         </Reveal>
       )}
+      </Sec>
 
+      <Sec unit="share">
       {/* SHARE / HASHTAG */}
       {showShare !== false && shareUrl && (
         <ShareSection url={shareUrl} title={heading} hashtag={shareHashtag} t={t} eyebrowClassName="eyebrow" buttonClassName="btn btn-outline" sectionText={sectionTextCtx} />
       )}
+      </Sec>
+      </SectionOrder>
 
       {/* FOOTER */}
       <footer className="footer">

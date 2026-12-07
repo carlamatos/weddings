@@ -1,3 +1,5 @@
+import SectionOrder from './SectionOrder';
+import { Sec } from './section-layout';
 import type { ThemeProps, ThemePreviewProps } from './types';
 import { heroEyebrowDefault } from './hero-eyebrow';
 import type { Translations } from '@/app/lib/translations';
@@ -694,6 +696,7 @@ export default function Gnomes({
       {demo && <PreviewTopBar isLoggedIn={isLoggedIn} backToThemes />}
 
       {/* HERO — fairy lights, the greeting, the gnomes on a snowbank */}
+      <Sec unit="banner">
       <div className="hero">
         {editSlots?.heroBg ?? (
           !heroSrc ? <GnomesDefaultHero /> : isVideoUrl(heroSrc) ? (
@@ -727,9 +730,12 @@ export default function Gnomes({
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img className="gn-row" src={`${IMG}/gnome-row.jpeg`} alt="" aria-hidden="true" />
       </div>
+      </Sec>
 
+      <SectionOrder>
+      <Sec unit="story">
       {/* STORY — the watercolour gnome rocking, hearts floating up */}
-      {(description || editSlots?.description || sectionText?.['story.title']) && (
+      {(
         <div id="story" className="section story">
           <div className="story-grid">
             <div className="gnome-stage" aria-hidden="true">
@@ -748,7 +754,9 @@ export default function Gnomes({
           </div>
         </div>
       )}
+      </Sec>
 
+      <Sec unit="countdown">
       {/* COUNTDOWN — santa hats in the snow, snow falling */}
       {eventDate && (
         <div className="countdown-shell">
@@ -765,7 +773,9 @@ export default function Gnomes({
           <SantaHats />
         </div>
       )}
+      </Sec>
 
+      <Sec unit="details">
       {/* DATE / LOCATION — a postcard */}
       {(showVenue || showVirtual) && (
         <Reveal>
@@ -804,7 +814,9 @@ export default function Gnomes({
           </div>
         </Reveal>
       )}
+      </Sec>
 
+      <Sec unit="livestream">
       {/* LIVE STREAM (Plus) */}
       {isPaid && livestream && (
         <Reveal>
@@ -818,7 +830,9 @@ export default function Gnomes({
           </div>
         </Reveal>
       )}
+      </Sec>
 
+      <Sec unit="custom">
       {/* CUSTOM SECTIONS (Plus) */}
       {customSections?.map((section, i) => (
         <Reveal key={`custom-${section.position}`}>
@@ -830,7 +844,9 @@ export default function Gnomes({
           </div>
         </Reveal>
       ))}
+      </Sec>
 
+      <Sec unit="program">
       {/* EVENT PROGRAM — presents down a candy-cane card */}
       {showEventProgram !== false && eventProgram && eventProgram.length > 0 && (
         <div className="section program-section section-center">
@@ -862,7 +878,9 @@ export default function Gnomes({
           </Reveal>
         </div>
       )}
+      </Sec>
 
+      <Sec unit="rsvp">
       {/* RSVP — the knitted gnome on whitewashed wood */}
       {showRsvp !== false && (
         <div id="rsvp" className="rsvp-section">
@@ -878,7 +896,9 @@ export default function Gnomes({
           </div>
         </div>
       )}
+      </Sec>
 
+      <Sec unit="potluck">
       {/* POTLUCK (Plus, off by default) — plain holly green */}
       {potluck && (
         <div id="potluck" className="rsvp-section">
@@ -892,7 +912,9 @@ export default function Gnomes({
           </HatCard>
         </div>
       )}
+      </Sec>
 
+      <Sec unit="gift">
       {/* GIFT EXCHANGE — Secret Santa (Plus, off by default) — plain hat red */}
       {giftExchange && (
         <div id="gift-exchange" className="rsvp-section">
@@ -906,7 +928,9 @@ export default function Gnomes({
           </HatCard>
         </div>
       )}
+      </Sec>
 
+      <Sec unit="gallery">
       {/* GALLERY — polaroids with washi tape. Hidden on a live page until
           there are some; theme previews show sample photos. */}
       {(() => {
@@ -925,7 +949,9 @@ export default function Gnomes({
           </Reveal>
         );
       })()}
+      </Sec>
 
+      <Sec unit="registry">
       {/* REGISTRY — a wrapped present on kraft paper */}
       {(registryDescription || registryButtonLink) && (
         <div className={`registry-wrap${registryImage ? ' has-photo' : ''}`}>
@@ -942,7 +968,9 @@ export default function Gnomes({
           </Reveal>
         </div>
       )}
+      </Sec>
 
+      <Sec unit="sponsors">
       {/* SPONSORS (Plus) */}
       {isPaid && sponsors && sponsors.length > 0 && (
         <Reveal>
@@ -956,7 +984,9 @@ export default function Gnomes({
           </div>
         </Reveal>
       )}
+      </Sec>
 
+      <Sec unit="photos">
       {/* GUEST PHOTOS */}
       {galleryToken && showGuestPhotos !== false && (
         <Reveal>
@@ -977,7 +1007,9 @@ export default function Gnomes({
           </div>
         </Reveal>
       )}
+      </Sec>
 
+      <Sec unit="songs">
       {/* SONG REQUESTS */}
       {isPaid && galleryToken && showSongRequests !== false && (
         <Reveal>
@@ -998,11 +1030,15 @@ export default function Gnomes({
           </div>
         </Reveal>
       )}
+      </Sec>
 
+      <Sec unit="share">
       {/* SHARE / HASHTAG — hat red with snowy dots */}
       {showShare !== false && shareUrl && (
         <ShareSection url={shareUrl} title={heading} hashtag={shareHashtag} t={t} eyebrowClassName="eyebrow on-dark" buttonClassName="btn btn-outline on-dark" sectionText={sectionTextCtx} />
       )}
+      </Sec>
+      </SectionOrder>
 
       {/* FOOTER — pine, snow, and a gnome peeking up */}
       <footer className="footer">

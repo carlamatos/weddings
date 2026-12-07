@@ -1,3 +1,5 @@
+import SectionOrder from './SectionOrder';
+import { Sec } from './section-layout';
 import type { ThemeProps, ThemePreviewProps } from './types';
 import { heroEyebrowDefault } from './hero-eyebrow';
 import type { Translations } from '@/app/lib/translations';
@@ -397,7 +399,6 @@ export default function Simple({
   const textStyle: React.CSSProperties = { fontFamily: 'var(--smp-font-sans)', fontSize: 17, lineHeight: 1.85, color: STONE };
 
   const gallery = galleryImages?.length ? galleryImages : demo ? DEFAULT_GALLERY_IMAGES : [];
-  const hasStory = !!(description || editSlots?.description || sectionText?.['story.title']);
   const hasDetails = !!(showVenue || showVirtual);
   const hasProgram = showEventProgram !== false && !!eventProgram && eventProgram.length > 0;
   const hasRsvp = showRsvp !== false;
@@ -425,6 +426,7 @@ export default function Simple({
       {demo && <PreviewTopBar isLoggedIn={isLoggedIn} backToThemes />}
 
       {/* HERO — plain ivory in a thin frame, or the host's photo */}
+      <Sec unit="banner">
       <header id="top" className={`hero${hasPhoto ? ' has-photo' : ''}`}>
         {editSlots?.heroBg ?? (bannerImage ? (
           isVideoUrl(bannerImage) ? (
@@ -450,10 +452,13 @@ export default function Simple({
           </div>
         </div>
       </header>
+      </Sec>
 
       <main>
+        <SectionOrder>
+        <Sec unit="story">
         {/* ABOUT */}
-        {hasStory && (
+        {(
           <section id="story" className="section section-white section-center">
             <Reveal className="wrap">
               <SectionText ctx={sectionTextCtx} k="story.eyebrow" className="eyebrow" fallback={word('welcome')} />
@@ -463,7 +468,9 @@ export default function Simple({
             </Reveal>
           </section>
         )}
+        </Sec>
 
+        <Sec unit="countdown">
         {/* COUNTDOWN — on charcoal */}
         {eventDate && (
           <section className="countdown-shell" aria-label={t.countingDown}>
@@ -478,7 +485,9 @@ export default function Simple({
             />
           </section>
         )}
+        </Sec>
 
+        <Sec unit="details">
         {/* DATE / LOCATION — a white card, the map beside it */}
         {hasDetails && (
           <section id="details" className="section section-center">
@@ -512,7 +521,9 @@ export default function Simple({
             </Reveal>
           </section>
         )}
+        </Sec>
 
+        <Sec unit="livestream">
         {/* LIVE STREAM (Plus) */}
         {isPaid && livestream && (
           <section id="livestream" className="section section-sand section-center">
@@ -524,7 +535,9 @@ export default function Simple({
             </Reveal>
           </section>
         )}
+        </Sec>
 
+        <Sec unit="custom">
         {/* CUSTOM SECTIONS (Plus) */}
         {customSections?.map((section, i) => (
           <section key={`custom-${section.position}`} className={`section section-center${i % 2 ? ' section-sand' : ' section-white'}`}>
@@ -534,7 +547,9 @@ export default function Simple({
             </Reveal>
           </section>
         ))}
+        </Sec>
 
+        <Sec unit="program">
         {/* EVENT PROGRAM — a plain list with times */}
         {hasProgram && (
           <section id="program" className="section section-white section-center">
@@ -561,7 +576,9 @@ export default function Simple({
             </Reveal>
           </section>
         )}
+        </Sec>
 
+        <Sec unit="rsvp">
         {/* RSVP — a white card on sand */}
         {hasRsvp && (
           <section id="rsvp" className="rsvp-section">
@@ -575,7 +592,9 @@ export default function Simple({
             </Reveal>
           </section>
         )}
+        </Sec>
 
+        <Sec unit="potluck">
         {/* POTLUCK (Plus, off by default) */}
         {potluck && (
           <section id="potluck" className="rsvp-section">
@@ -589,7 +608,9 @@ export default function Simple({
             </Reveal>
           </section>
         )}
+        </Sec>
 
+        <Sec unit="gift">
         {/* GIFT EXCHANGE — Secret Santa (Plus, off by default) */}
         {giftExchange && (
           <section id="gift-exchange" className="rsvp-section">
@@ -603,7 +624,9 @@ export default function Simple({
             </Reveal>
           </section>
         )}
+        </Sec>
 
+        <Sec unit="gallery">
         {/* GALLERY — hidden on a live page until there are photos; theme
             previews show sample photos. */}
         {hasGallery && (
@@ -617,7 +640,9 @@ export default function Simple({
             </Reveal>
           </section>
         )}
+        </Sec>
 
+        <Sec unit="registry">
         {/* REGISTRY — an outlined card */}
         {hasRegistry && (
           <section id="registry" className="section section-sand section-center">
@@ -636,7 +661,9 @@ export default function Simple({
             </Reveal>
           </section>
         )}
+        </Sec>
 
+        <Sec unit="sponsors">
         {/* SPONSORS (Plus) */}
         {isPaid && sponsors && sponsors.length > 0 && (
           <section className="section section-white section-center">
@@ -648,7 +675,9 @@ export default function Simple({
             </Reveal>
           </section>
         )}
+        </Sec>
 
+        <Sec unit="photos">
         {/* GUEST PHOTOS — an outlined card */}
         {hasPhotos && (
           <section id="photos" className="section section-center">
@@ -667,7 +696,9 @@ export default function Simple({
             </Reveal>
           </section>
         )}
+        </Sec>
 
+        <Sec unit="songs">
         {/* SONG REQUESTS — on charcoal */}
         {hasSongs && (
           <section id="songs" className="song-section">
@@ -687,11 +718,15 @@ export default function Simple({
             </Reveal>
           </section>
         )}
+        </Sec>
 
+        <Sec unit="share">
         {/* SHARE / HASHTAG */}
         {showShare !== false && shareUrl && (
           <ShareSection url={shareUrl} title={heading} hashtag={shareHashtag} t={t} eyebrowClassName="eyebrow on-dark" buttonClassName="btn btn-outline on-dark" sectionText={sectionTextCtx} />
         )}
+        </Sec>
+        </SectionOrder>
       </main>
 
       {/* FOOTER — charcoal, the contact and the sign-off */}

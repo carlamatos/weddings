@@ -1,3 +1,4 @@
+import { sectionLayoutFromSettings } from '@/app/lib/section-layout';
 import { isThemeShadeOff } from '@/app/ui/themes/hero-overlay';
 import { usedFontKeys, withCustomSectionLooks } from '@/app/ui/themes/text-look';
 import { notFound } from 'next/navigation';
@@ -255,6 +256,7 @@ export default async function EventPage({ params }: { params: Promise<{ slug: st
         showShare={showShare}
         shareHashtag={shareHashtag}
         sectionText={sectionText}
+        sectionLayout={sectionLayoutFromSettings(pageSettings, !!(data.description || sectionText['story.title']))}
         sectionBackgrounds={sectionBackgroundsFromSettings(pageSettings)}
         storyTextColor={pageSettings.story_text_color}
         storyTextSize={pageSettings.story_text_size}

@@ -1,3 +1,5 @@
+import SectionOrder from './SectionOrder';
+import { Sec } from './section-layout';
 import type { ThemeProps, ThemePreviewProps } from './types';
 import { heroEyebrowDefault } from './hero-eyebrow';
 import { HERO_DEFAULTS } from './hero-defaults';
@@ -234,6 +236,7 @@ export default function QuietCoastal({
       {demo && <PreviewTopBar isLoggedIn={isLoggedIn} backToThemes />}
 
       {/* HERO */}
+      <Sec unit="banner">
       <div className="hero">
         {editSlots?.heroBg ?? (
           isVideoUrl(heroImg) ? (
@@ -255,11 +258,14 @@ export default function QuietCoastal({
           </div>
         </div>
       </div>
+      </Sec>
 
       <hr className="hairline" />
 
+      <SectionOrder>
+      <Sec unit="story">
       {/* STORY */}
-      {(description || editSlots?.description || sectionText?.['story.title']) && (
+      {(
         <div id="story" className="wrap">
           <div className="section split">
             <div className="col-wide">
@@ -274,9 +280,10 @@ export default function QuietCoastal({
           </div>
         </div>
       )}
-
+      </Sec>
       <hr className="hairline" />
 
+      <Sec unit="details">
       {/* DATE / LOCATION */}
       {(showVenue || showVirtual) && (
         <div className="wrap">
@@ -333,7 +340,9 @@ export default function QuietCoastal({
       )}
 
       <hr className="hairline" />
+      </Sec>
 
+      <Sec unit="livestream">
       {/* LIVE STREAM (Plus) */}
       {isPaid && livestream && (
         <div id="livestream" className="wrap">
@@ -344,7 +353,9 @@ export default function QuietCoastal({
           </div>
         </div>
       )}
+      </Sec>
 
+      <Sec unit="custom">
       {/* CUSTOM SECTIONS (Plus) */}
       {customSections?.map((section) => (
         <div className="wrap" key={`custom-${section.position}`}>
@@ -353,7 +364,9 @@ export default function QuietCoastal({
           </div>
         </div>
       ))}
+      </Sec>
 
+      <Sec unit="program">
       {/* EVENT PROGRAM */}
       {showEventProgram !== false && eventProgram && eventProgram.length > 0 && (
         <>
@@ -380,7 +393,9 @@ export default function QuietCoastal({
           <hr className="hairline" />
         </>
       )}
+      </Sec>
 
+      <Sec unit="rsvp">
       {/* RSVP */}
       {showRsvp !== false && (
         <>
@@ -394,6 +409,8 @@ export default function QuietCoastal({
           </div>
         </>
       )}
+      </Sec>
+      <Sec unit="potluck">
       {/* POTLUCK (Plus, off by default) */}
       {potluck && (
         <>
@@ -407,7 +424,9 @@ export default function QuietCoastal({
           </div>
         </>
       )}
+      </Sec>
 
+      <Sec unit="gift">
       {/* GIFT EXCHANGE — Secret Santa (Plus, off by default) */}
       {giftExchange && (
         <>
@@ -421,7 +440,9 @@ export default function QuietCoastal({
           </div>
         </>
       )}
+      </Sec>
 
+      <Sec unit="gallery">
       {/* GALLERY */}
       {(() => {
         const content = editSlots?.gallery ?? (galleryImages?.length ? <GalleryGrid images={galleryImages} /> : null);
@@ -438,7 +459,9 @@ export default function QuietCoastal({
           </>
         ) : null;
       })()}
+      </Sec>
 
+      <Sec unit="registry">
       {/* REGISTRY */}
       {(registryDescription || registryButtonLink) && (
         <>
@@ -459,7 +482,9 @@ export default function QuietCoastal({
           <hr className="hairline" />
         </>
       )}
+      </Sec>
 
+      <Sec unit="sponsors">
       {/* SPONSORS (Plus) */}
       {isPaid && sponsors && sponsors.length > 0 && (
         <div className="wrap">
@@ -470,7 +495,9 @@ export default function QuietCoastal({
           </div>
         </div>
       )}
+      </Sec>
 
+      <Sec unit="photos">
       {/* GUEST PHOTOS */}
       {galleryToken && showGuestPhotos !== false && (
         <div id="photos" className="wrap" style={{ padding: '80px 32px' }}>
@@ -486,7 +513,9 @@ export default function QuietCoastal({
           />
         </div>
       )}
+      </Sec>
 
+      <Sec unit="songs">
       {/* SONG REQUESTS */}
       {isPaid && galleryToken && showSongRequests !== false && (
         <>
@@ -505,11 +534,15 @@ export default function QuietCoastal({
           </div>
         </>
       )}
+      </Sec>
 
+      <Sec unit="share">
       {/* SHARE / HASHTAG */}
       {showShare !== false && shareUrl && (
         <ShareSection url={shareUrl} title={heading} hashtag={shareHashtag} t={t} eyebrowClassName="eyebrow" buttonClassName="btn btn-outline" lowercase sectionText={sectionTextCtx} />
       )}
+      </Sec>
+      </SectionOrder>
 
       {/* FOOTER */}
       <footer className="footer wrap" style={{ padding: '80px 32px' }}>

@@ -1,3 +1,4 @@
+import { sectionLayoutFromSettings } from '@/app/lib/section-layout';
 import { isThemeShadeOff } from '@/app/ui/themes/hero-overlay';
 import { ALL_FONT_KEYS, fontFrom, textSizeFrom, withCustomSectionLooks } from '@/app/ui/themes/text-look';
 import { fetchGalleryImages, fetchGuestPhotos, fetchGuestSongs, fetchPageSettings, fetchEventProgram, isSectionOn, fetchPlusContent, registryProps, potluckProps, giftExchangeProps } from '@/app/lib/data';
@@ -240,6 +241,7 @@ export default async function Page({ params }: { params: Promise<{ pageId: strin
         showShare={showShare}
         shareHashtag={shareHashtag}
         sectionText={sectionText}
+        sectionLayout={sectionLayoutFromSettings(pageSettings, !!(userPage.description || sectionText['story.title']))}
         sectionBackgrounds={sectionBackgroundsFromSettings(pageSettings)}
         fontKeys={ALL_FONT_KEYS}
         themeShadeOff={isThemeShadeOff(pageSettings)}

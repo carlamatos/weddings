@@ -17,6 +17,7 @@ import EditSheet, { SheetField, SheetSection, TextPreview } from './EditSheet';
 import { useThemeLook, type ThemeLook } from './theme-look';
 import { CalendarDaysIcon } from '@heroicons/react/24/outline';
 import { useOpenEditor } from './open-editor';
+import { useSectionLayout } from './section-layout';
 
 import { useDashText } from '@/app/ui/dashboard/dash-text';
 import { fill } from '@/app/lib/dash-text/fill';
@@ -911,6 +912,7 @@ export function EditableBannerBg({
   fallback?: React.ReactNode;
 }) {
   const d = useDashText();
+  const sectionLayout = useSectionLayout();
   const [hovered, setHovered] = useState(false);
   const [editing, setEditing] = useState(false);
   const [current, setCurrent] = useState(src);
@@ -1220,6 +1222,13 @@ export function EditableBannerBg({
                 {restoringColors ? d.editableSlots.restoring : d.editableSlots.restoreDefaultThemeColours}
               </button>
             </SheetField>
+            {sectionLayout?.pageId && (
+              <SheetField label={d.sectionLayout.sectionOrder} hint={d.sectionLayout.sectionOrderHint}>
+                <button type="button" className="theme-sheet-btn" onClick={sectionLayout.reset} disabled={!sectionLayout.order.length}>
+                  {d.sectionLayout.resetOrder}
+                </button>
+              </SheetField>
+            )}
           </SheetSection>
         </EditSheet>
       )}

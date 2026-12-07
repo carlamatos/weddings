@@ -9,6 +9,9 @@ import SectionBackgrounds from './SectionBackgrounds';
 import { EARLY_STYLE_ID, sectionBackgroundsScript } from './section-backgrounds-early';
 import type { SectionBackgrounds as SectionBgValues } from '@/app/lib/section-background';
 import { THEME_SHADE_LAYERS } from './hero-overlay';
+import { SectionLayoutProvider } from './section-layout';
+import SectionArrange from './SectionArrange';
+import type { SectionLayout } from '@/app/lib/section-layout';
 import { fontFrom, googleFontsHref, textLookCss, textSizeFrom } from './text-look';
 
 interface ThemeRendererProps extends ThemeProps {
@@ -34,9 +37,11 @@ interface ThemeRendererProps extends ThemeProps {
   fontKeys?: string[];
   // The owner switched off the theme's own shading over the banner photo.
   themeShadeOff?: boolean;
+  // The owner's section order and hidden sections (app/lib/section-layout.ts).
+  sectionLayout?: SectionLayout;
 }
 
-export default function ThemeRenderer({ themeSlug, rsvpGuestListOnly = false, rsvpMeals = null, rsvpAskSong = false, rsvpForm, guestMessagesOn = false, sectionBackgrounds, storyTextColor, storyTextSize, storyTextFont, fontKeys, themeShadeOff = false, ...props }: ThemeRendererProps) {
+export default function ThemeRenderer({ themeSlug, rsvpGuestListOnly = false, rsvpMeals = null, rsvpAskSong = false, rsvpForm, guestMessagesOn = false, sectionBackgrounds, storyTextColor, storyTextSize, storyTextFont, fontKeys, themeShadeOff = false, sectionLayout, ...props }: ThemeRendererProps) {
   const { Page } = getTheme(themeSlug);
   const hasBackgrounds = !!sectionBackgrounds && Object.keys(sectionBackgrounds).length > 0;
   // On the guests' page the backgrounds go on as the page is read (before
@@ -62,9 +67,13 @@ export default function ThemeRenderer({ themeSlug, rsvpGuestListOnly = false, rs
       {early && <style id={EARLY_STYLE_ID} dangerouslySetInnerHTML={{ __html: '' }} suppressHydrationWarning />}
       {/* The theme is the first element in here: the script and SectionBackgrounds find it from their place, right after. */}
       {/* lang: the page's own language (the site's <html> says English), for screen readers and search engines. */}
-      <div data-mg-theme data-theme-shade={themeShadeOff ? 'off' : undefined} lang={props.language || 'en'} style={{ display: 'contents' }}>
-        <Page {...props} />
-      </div>
+      <SectionLayoutProvider order={sectionLayout?.order ?? []} hidden={sectionLayout?.hidden ?? []} pageId={props.sectionTextPageId}>
+        <div data-mg-theme data-theme-shade={themeShadeOff ? 'off' : undefined} lang={props.language || 'en'} style={{ display: 'contents' }}>
+          <Page {...props} storyShown={sectionLayout ? !!props.sectionTextPageId || !sectionLayout.hidden.includes('story') : undefined} />
+        </div>
+        {/* The editor's ↑ / ↓ and hide buttons on each section. */}
+        {props.sectionTextPageId && <SectionArrange />}
+      </SectionLayoutProvider>
       {early && <script dangerouslySetInnerHTML={{ __html: sectionBackgroundsScript(sectionBackgrounds!) }} />}
       {/* "Happening now" on the program, on the event day (Live Party; guests' page only). */}
       {!props.sectionTextPageId && props.isPaid && props.eventProgram && props.eventProgram.length > 0 && (

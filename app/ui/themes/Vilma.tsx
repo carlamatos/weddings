@@ -1,3 +1,5 @@
+import SectionOrder from './SectionOrder';
+import { Sec } from './section-layout';
 import type { ThemeProps, ThemePreviewProps } from './types';
 import { heroEyebrowDefault } from './hero-eyebrow';
 import { HERO_DEFAULTS } from './hero-defaults';
@@ -300,6 +302,7 @@ export default function Vilma({
       {demo && <PreviewTopBar isLoggedIn={isLoggedIn} backToThemes />}
 
       {/* HERO */}
+      <Sec unit="banner">
       <div className="hero">
         {/* Watercolour wash */}
         <svg className="hero-watercolour" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
@@ -344,9 +347,12 @@ export default function Vilma({
           </div>
         </div>
       </div>
+      </Sec>
 
+      <SectionOrder>
+      <Sec unit="story">
       {/* STORY */}
-      {(description || editSlots?.description || sectionText?.['story.title']) && (
+      {(
         <div id="story" className="section section-center">
           <div className="wrap">
             <SectionText ctx={sectionTextCtx} k="story.eyebrow" className="eyebrow" fallback={t.ourStoryLabel} />
@@ -360,12 +366,16 @@ export default function Vilma({
           </div>
         </div>
       )}
+      </Sec>
 
+      <Sec unit="countdown">
       {/* COUNTDOWN */}
       {eventDate && (
         <VilmaCountdown eventDate={eventDate} eventTime={eventTime} translations={t} sectionText={sectionTextCtx} />
       )}
+      </Sec>
 
+      <Sec unit="details">
       {/* DATE / LOCATION */}
       {(showVenue || showVirtual) && (
         <div className="section section-center">
@@ -404,7 +414,9 @@ export default function Vilma({
           </div>
         </div>
       )}
+      </Sec>
 
+      <Sec unit="livestream">
       {/* LIVE STREAM (Plus) */}
       {isPaid && livestream && (
         <div id="livestream" className="section section-center">
@@ -415,7 +427,9 @@ export default function Vilma({
           </div>
         </div>
       )}
+      </Sec>
 
+      <Sec unit="custom">
       {/* CUSTOM SECTIONS (Plus) */}
       {customSections?.map((section) => (
         <div className="section section-center" key={`custom-${section.position}`}>
@@ -424,7 +438,9 @@ export default function Vilma({
           </div>
         </div>
       ))}
+      </Sec>
 
+      <Sec unit="program">
       {/* EVENT PROGRAM */}
       {showEventProgram !== false && eventProgram && eventProgram.length > 0 && (
         <div className="section section-center">
@@ -451,7 +467,9 @@ export default function Vilma({
           </div>
         </div>
       )}
+      </Sec>
 
+      <Sec unit="rsvp">
       {/* RSVP */}
       {showRsvp !== false && (
         <div id="rsvp" className="rsvp-section">
@@ -463,6 +481,8 @@ export default function Vilma({
           </div>
         </div>
       )}
+      </Sec>
+      <Sec unit="potluck">
       {/* POTLUCK (Plus, off by default) */}
       {potluck && (
         <div id="potluck" className="rsvp-section">
@@ -474,7 +494,9 @@ export default function Vilma({
           </div>
         </div>
       )}
+      </Sec>
 
+      <Sec unit="gift">
       {/* GIFT EXCHANGE — Secret Santa (Plus, off by default) */}
       {giftExchange && (
         <div id="gift-exchange" className="rsvp-section">
@@ -486,7 +508,9 @@ export default function Vilma({
           </div>
         </div>
       )}
+      </Sec>
 
+      <Sec unit="gallery">
       {/* GALLERY */}
       {(() => {
         const content = editSlots?.gallery ?? (galleryImages?.length ? <GalleryGrid images={galleryImages} /> : null);
@@ -501,7 +525,9 @@ export default function Vilma({
           </div>
         ) : null;
       })()}
+      </Sec>
 
+      <Sec unit="registry">
       {/* REGISTRY */}
       {(registryDescription || registryButtonLink) && (
         <div
@@ -519,7 +545,9 @@ export default function Vilma({
           </div>
         </div>
       )}
+      </Sec>
 
+      <Sec unit="sponsors">
       {/* SPONSORS (Plus) */}
       {isPaid && sponsors && sponsors.length > 0 && (
         <div className="section section-center">
@@ -530,7 +558,9 @@ export default function Vilma({
           </div>
         </div>
       )}
+      </Sec>
 
+      <Sec unit="photos">
       {/* GUEST PHOTOS */}
       {galleryToken && showGuestPhotos !== false && (
         <div id="photos" className="section section-center">
@@ -549,7 +579,9 @@ export default function Vilma({
           </div>
         </div>
       )}
+      </Sec>
 
+      <Sec unit="songs">
       {/* SONG REQUESTS */}
       {isPaid && galleryToken && showSongRequests !== false && (
         <div className="song-section">
@@ -569,11 +601,15 @@ export default function Vilma({
           </div>
         </div>
       )}
+      </Sec>
 
+      <Sec unit="share">
       {/* SHARE / HASHTAG */}
       {showShare !== false && shareUrl && (
         <ShareSection url={shareUrl} title={heading} hashtag={shareHashtag} t={t} eyebrowClassName="eyebrow on-dark" buttonClassName="btn btn-outline" sectionText={sectionTextCtx} />
       )}
+      </Sec>
+      </SectionOrder>
 
       {/* FOOTER */}
       <footer className="footer">

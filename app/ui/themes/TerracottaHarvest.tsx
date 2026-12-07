@@ -1,3 +1,5 @@
+import SectionOrder from './SectionOrder';
+import { Sec } from './section-layout';
 import { Fragment } from 'react';
 import { heroEyebrowDefault } from './hero-eyebrow';
 import type { ThemeProps, ThemePreviewProps } from './types';
@@ -279,6 +281,7 @@ export default function TerracottaHarvest({
       {demo && <PreviewTopBar isLoggedIn={isLoggedIn} backToThemes />}
 
       {/* HERO */}
+      <Sec unit="banner">
       <div className="hero">
         {editSlots?.heroBg ?? (bannerImage ? (
           isVideoUrl(bannerImage) ? (
@@ -304,11 +307,14 @@ export default function TerracottaHarvest({
           </div>
         </div>
       </div>
+      </Sec>
 
       <BandDivider />
 
+      <SectionOrder>
+      <Sec unit="story">
       {/* STORY */}
-      {(description || editSlots?.description || sectionText?.['story.title']) && (
+      {(
         <>
           <div id="story" className="section">
             <SectionText ctx={sectionTextCtx} k="story.eyebrow" className="section-label" fallback={t.ourStoryLabel} />
@@ -318,7 +324,9 @@ export default function TerracottaHarvest({
           <BandDivider thin />
         </>
       )}
+      </Sec>
 
+      <Sec unit="details">
       {/* DATE / LOCATION */}
       {(showVenue || showVirtual) && (
         <>
@@ -362,7 +370,9 @@ export default function TerracottaHarvest({
           <BandDivider thin />
         </>
       )}
+      </Sec>
 
+      <Sec unit="livestream">
       {/* LIVE STREAM (Plus) */}
       {isPaid && livestream && (
         <>
@@ -374,7 +384,9 @@ export default function TerracottaHarvest({
           <BandDivider thin />
         </>
       )}
+      </Sec>
 
+      <Sec unit="custom">
       {/* CUSTOM SECTIONS (Plus) */}
       {customSections?.map((section) => (
         <Fragment key={`custom-${section.position}`}>
@@ -384,7 +396,9 @@ export default function TerracottaHarvest({
           <BandDivider thin />
         </Fragment>
       ))}
+      </Sec>
 
+      <Sec unit="program">
       {/* EVENT PROGRAM */}
       {showEventProgram !== false && eventProgram && eventProgram.length > 0 && (
         <>
@@ -411,7 +425,9 @@ export default function TerracottaHarvest({
           <BandDivider thin />
         </>
       )}
+      </Sec>
 
+      <Sec unit="rsvp">
       {/* RSVP */}
       {showRsvp !== false && (
         <>
@@ -423,6 +439,8 @@ export default function TerracottaHarvest({
           <BandDivider thin />
         </>
       )}
+      </Sec>
+      <Sec unit="potluck">
       {/* POTLUCK (Plus, off by default) */}
       {potluck && (
         <>
@@ -434,7 +452,9 @@ export default function TerracottaHarvest({
           <BandDivider thin />
         </>
       )}
+      </Sec>
 
+      <Sec unit="gift">
       {/* GIFT EXCHANGE — Secret Santa (Plus, off by default) */}
       {giftExchange && (
         <>
@@ -446,7 +466,9 @@ export default function TerracottaHarvest({
           <BandDivider thin />
         </>
       )}
+      </Sec>
 
+      <Sec unit="gallery">
       {/* GALLERY */}
       {(() => {
         const content = editSlots?.gallery ?? (galleryImages?.length ? <GalleryGrid images={galleryImages} /> : null);
@@ -461,7 +483,9 @@ export default function TerracottaHarvest({
           </>
         ) : null;
       })()}
+      </Sec>
 
+      <Sec unit="registry">
       {/* REGISTRY */}
       {(registryDescription || registryButtonLink) && (
         <>
@@ -482,7 +506,9 @@ export default function TerracottaHarvest({
           <BandDivider thin />
         </>
       )}
+      </Sec>
 
+      <Sec unit="sponsors">
       {/* SPONSORS (Plus) */}
       {isPaid && sponsors && sponsors.length > 0 && (
         <>
@@ -494,7 +520,9 @@ export default function TerracottaHarvest({
           <BandDivider thin />
         </>
       )}
+      </Sec>
 
+      <Sec unit="photos">
       {/* GUEST PHOTOS */}
       {galleryToken && showGuestPhotos !== false && (
         <div id="photos" className="section-wide">
@@ -517,7 +545,9 @@ export default function TerracottaHarvest({
           />
         </div>
       )}
+      </Sec>
 
+      <Sec unit="songs">
       {/* SONG REQUESTS */}
       {isPaid && galleryToken && showSongRequests !== false && (
         <>
@@ -539,11 +569,15 @@ export default function TerracottaHarvest({
           <BandDivider thin />
         </>
       )}
+      </Sec>
 
+      <Sec unit="share">
       {/* SHARE / HASHTAG */}
       {showShare !== false && shareUrl && (
         <ShareSection url={shareUrl} title={heading} hashtag={shareHashtag} t={t} eyebrowClassName="section-label" buttonClassName="btn btn-outline" sectionText={sectionTextCtx} />
       )}
+      </Sec>
+      </SectionOrder>
 
       {/* FOOTER */}
       <footer className="footer">

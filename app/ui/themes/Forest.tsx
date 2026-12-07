@@ -1,3 +1,5 @@
+import SectionOrder from './SectionOrder';
+import { Sec } from './section-layout';
 import type { ThemeProps, ThemePreviewProps } from './types';
 import { heroEyebrowDefault } from './hero-eyebrow';
 import type { Translations } from '@/app/lib/translations';
@@ -571,6 +573,7 @@ export default function Forest({
   shareHashtag,
   shareUrl,
   sectionText,
+  storyShown,
   sectionTextPageId,
   customSections,
   sponsors,
@@ -606,7 +609,7 @@ export default function Forest({
 
   const showVenue = location === 'address';
   const showVirtual = location === 'virtual' && url;
-  const hasStory = !!(description || editSlots?.description || sectionText?.['story.title']);
+  const hasStory = storyShown ?? !!(description || editSlots?.description || sectionText?.['story.title']);
   const moreHref = showVenue || showVirtual ? '#details' : hasStory ? '#story' : null;
   const textStyle: React.CSSProperties = { fontFamily: 'var(--fr-font-sans)', fontSize: 16, lineHeight: 1.9, color: 'rgba(47,53,50,0.82)' };
 
@@ -620,6 +623,7 @@ export default function Forest({
       {demo && <PreviewTopBar isLoggedIn={isLoggedIn} backToThemes />}
 
       {/* HERO — the photo with the names, the invitation beside it */}
+      <Sec unit="banner">
       <div className="hero">
         <div className="hero-photo">
           {editSlots?.heroBg ?? (
@@ -663,10 +667,13 @@ export default function Forest({
           </div>
         </div>
       </div>
+      </Sec>
 
+      <SectionOrder>
+      <Sec unit="story">
       {/* STORY — the paper with its wash, eucalyptus hanging in from the right
           (the banner's berries are just above on the left) */}
-      {hasStory && (
+      {(
         <div id="story" className="section story section-center">
           <Leaves name="cascade-right" className="tr" />
           <Leaves name="corner-berries" className="bl" />
@@ -678,7 +685,9 @@ export default function Forest({
           </Reveal>
         </div>
       )}
+      </Sec>
 
+      <Sec unit="countdown">
       {/* COUNTDOWN — mist through the forest */}
       {eventDate && (
         <div className="countdown-shell">
@@ -694,7 +703,9 @@ export default function Forest({
           />
         </div>
       )}
+      </Sec>
 
+      <Sec unit="details">
       {/* DATE / LOCATION — an invitation card, the map in an arch */}
       {(showVenue || showVirtual) && (
         <div id="details" className="section section-mist section-center">
@@ -725,7 +736,9 @@ export default function Forest({
           </Reveal>
         </div>
       )}
+      </Sec>
 
+      <Sec unit="livestream">
       {/* LIVE STREAM (Plus) */}
       {isPaid && livestream && (
         <div id="livestream" className="section section-center">
@@ -737,7 +750,9 @@ export default function Forest({
           </Reveal>
         </div>
       )}
+      </Sec>
 
+      <Sec unit="custom">
       {/* CUSTOM SECTIONS (Plus) */}
       {customSections?.map((section, i) => (
         <div key={`custom-${section.position}`} className={`section section-center${i % 2 ? ' section-mist' : ''}`}>
@@ -747,7 +762,9 @@ export default function Forest({
           </Reveal>
         </div>
       ))}
+      </Sec>
 
+      <Sec unit="program">
       {/* EVENT PROGRAM — a fine line through the day, a leaf at each moment */}
       {showEventProgram !== false && eventProgram && eventProgram.length > 0 && (
         <div className="section program section-center">
@@ -780,7 +797,9 @@ export default function Forest({
           </Reveal>
         </div>
       )}
+      </Sec>
 
+      <Sec unit="rsvp">
       {/* RSVP — the paper carries on from the section before */}
       {showRsvp !== false && (
         <div id="rsvp" className="rsvp-section">
@@ -794,7 +813,9 @@ export default function Forest({
           </RoseCard>
         </div>
       )}
+      </Sec>
 
+      <Sec unit="potluck">
       {/* POTLUCK (Plus, off by default) — soft sage */}
       {potluck && (
         <div id="potluck" className="rsvp-section">
@@ -808,7 +829,9 @@ export default function Forest({
           </RoseCard>
         </div>
       )}
+      </Sec>
 
+      <Sec unit="gift">
       {/* GIFT EXCHANGE (Plus, off by default) — eucalyptus */}
       {giftExchange && (
         <div id="gift-exchange" className="rsvp-section">
@@ -822,7 +845,9 @@ export default function Forest({
           </RoseCard>
         </div>
       )}
+      </Sec>
 
+      <Sec unit="gallery">
       {/* GALLERY — square photos with rounded corners. Hidden on a live page until there are
           some; theme previews show sample photos. */}
       {(() => {
@@ -839,7 +864,9 @@ export default function Forest({
           </div>
         );
       })()}
+      </Sec>
 
+      <Sec unit="registry">
       {/* REGISTRY — a full-width card with berries and eucalyptus in its corners */}
       {(registryDescription || registryButtonLink) && (
         <div className="registry-wrap">
@@ -859,7 +886,9 @@ export default function Forest({
           </div>
         </div>
       )}
+      </Sec>
 
+      <Sec unit="sponsors">
       {/* SPONSORS (Plus) */}
       {isPaid && sponsors && sponsors.length > 0 && (
         <div className="section section-center">
@@ -871,7 +900,9 @@ export default function Forest({
           </Reveal>
         </div>
       )}
+      </Sec>
 
+      <Sec unit="photos">
       {/* GUEST PHOTOS */}
       {galleryToken && showGuestPhotos !== false && (
         <div id="photos" className="section section-mist section-center">
@@ -890,7 +921,9 @@ export default function Forest({
           </Reveal>
         </div>
       )}
+      </Sec>
 
+      <Sec unit="songs">
       {/* SONG REQUESTS — deep eucalyptus */}
       {isPaid && galleryToken && showSongRequests !== false && (
         <div className="song-section">
@@ -908,7 +941,9 @@ export default function Forest({
           </Reveal>
         </div>
       )}
+      </Sec>
 
+      <Sec unit="share">
       {/* SHARE / HASHTAG — paper, grasses growing up from the bottom */}
       {showShare !== false && shareUrl && (
         <div className="share-wrap">
@@ -916,6 +951,8 @@ export default function Forest({
           <ShareSection url={shareUrl} title={heading} hashtag={shareHashtag} t={t} eyebrowClassName="eyebrow on-dark" buttonClassName="btn btn-outline on-dark" sectionText={sectionTextCtx} />
         </div>
       )}
+      </Sec>
+      </SectionOrder>
 
       {/* FOOTER — the forest at dusk, a white rose, sunlight through the trees */}
       <footer className="footer">
