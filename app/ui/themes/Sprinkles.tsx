@@ -695,6 +695,22 @@ export default function Sprinkles({
   const gallery = galleryImages?.length ? galleryImages : demo ? DEFAULT_GALLERY_IMAGES : [];
   const heroSrc = bannerImage || '';
 
+  // The RSVP card, in the banner (or on its own when the banner is hidden).
+  const rsvpCard = rsvpOn ? (
+    <div id="rsvp" className="hero-rsvp">
+      <PartyHat />
+      <div className="sticker ticket">
+        <div className="ticket-head">
+          <SectionText ctx={sectionTextCtx} k="rsvp.eyebrow" className="eyebrow" fallback={w.rsvpEyebrow} />
+          <SectionText ctx={sectionTextCtx} k="rsvp.title" as="h2" className="section-title" fallback={w.rsvpTitle} />
+        </div>
+        <div className="ticket-body">
+          <RsvpForm userPageId={userPageId} translations={t} disabled={formsDisabled} />
+        </div>
+      </div>
+    </div>
+  ) : null;
+
   return (
     <div className="sp">
       {/* Each theme loads its own Google Fonts, only when it's rendered. */}
@@ -704,7 +720,8 @@ export default function Sprinkles({
       {demo && <PreviewTopBar isLoggedIn={isLoggedIn} backToThemes />}
 
       {/* HERO — the party on the left, the RSVP card on the right */}
-      <Sec unit="banner">
+      {/* Hidden banner: the RSVP card it holds stays, as a section of its own. */}
+      <Sec unit="banner" whenHidden={rsvpCard && <section className="section"><div style={{ maxWidth: 600, margin: '0 auto' }}>{rsvpCard}</div></section>}>
       <header className={`hero${rsvpOn ? '' : ' solo'}`}>
         <Confetti />
         <Balloon color={STRAWBERRY} className="a" />
@@ -771,20 +788,7 @@ export default function Sprinkles({
             </div>
           </div>
 
-          {rsvpOn && (
-            <div id="rsvp" className="hero-rsvp">
-              <PartyHat />
-              <div className="sticker ticket">
-                <div className="ticket-head">
-                  <SectionText ctx={sectionTextCtx} k="rsvp.eyebrow" className="eyebrow" fallback={w.rsvpEyebrow} />
-                  <SectionText ctx={sectionTextCtx} k="rsvp.title" as="h2" className="section-title" fallback={w.rsvpTitle} />
-                </div>
-                <div className="ticket-body">
-                  <RsvpForm userPageId={userPageId} translations={t} disabled={formsDisabled} />
-                </div>
-              </div>
-            </div>
-          )}
+          {rsvpCard}
         </div>
       </header>
       </Sec>

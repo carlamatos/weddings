@@ -241,12 +241,18 @@ const css = `
      (inside its padding, so the words stay clear) instead of stopping at a hard line */
   .fw { --fw-melt-h: 32px; --fw-melt-top: none; --fw-melt-bottom: none; }
   .fw .hero:has(+ main > .story:first-child),
-  .fw main > :has(+ :is(.story, .details-section, .registry-wrap:not(.has-photo))) { --fw-melt-bottom: linear-gradient(to top, ${PAPER} 0, rgba(251,246,238,0.72) calc(var(--fw-melt-h) * 0.25), rgba(251,246,238,0.36) calc(var(--fw-melt-h) * 0.55), rgba(251,246,238,0.1) calc(var(--fw-melt-h) * 0.8), rgba(251,246,238,0) var(--fw-melt-h)); }
-  .fw main > :is(.story, .details-section, .registry-wrap:not(.has-photo)) + * { --fw-melt-top: linear-gradient(to bottom, ${PAPER} 0, rgba(251,246,238,0.72) calc(var(--fw-melt-h) * 0.25), rgba(251,246,238,0.36) calc(var(--fw-melt-h) * 0.55), rgba(251,246,238,0.1) calc(var(--fw-melt-h) * 0.8), rgba(251,246,238,0) var(--fw-melt-h)); }
+  .fw .hero:has(+ template + main > template:first-child + .story),
+  .fw main > :has(+ :is(.story, .details-section, .registry-wrap:not(.has-photo))),
+  .fw main > :has(+ template + template + :is(.story, .details-section, .registry-wrap:not(.has-photo))) { --fw-melt-bottom: linear-gradient(to top, ${PAPER} 0, rgba(251,246,238,0.72) calc(var(--fw-melt-h) * 0.25), rgba(251,246,238,0.36) calc(var(--fw-melt-h) * 0.55), rgba(251,246,238,0.1) calc(var(--fw-melt-h) * 0.8), rgba(251,246,238,0) var(--fw-melt-h)); }
+  .fw main > :is(.story, .details-section, .registry-wrap:not(.has-photo)) + *,
+  .fw main > :is(.story, .details-section, .registry-wrap:not(.has-photo)) + template + template + :not(template) { --fw-melt-top: linear-gradient(to bottom, ${PAPER} 0, rgba(251,246,238,0.72) calc(var(--fw-melt-h) * 0.25), rgba(251,246,238,0.36) calc(var(--fw-melt-h) * 0.55), rgba(251,246,238,0.1) calc(var(--fw-melt-h) * 0.8), rgba(251,246,238,0) var(--fw-melt-h)); }
   .fw .hero:has(+ main > .story:first-child)::after,
+  .fw .hero:has(+ template + main > template:first-child + .story)::after,
   .fw main > :has(+ :is(.story, .details-section, .registry-wrap:not(.has-photo)))::after,
-  .fw main > :is(.story, .details-section, .registry-wrap:not(.has-photo)) + *::after { content: ''; position: absolute; inset: 0; z-index: 1; pointer-events: none; background-image: var(--fw-melt-top), var(--fw-melt-bottom); background-repeat: no-repeat; }
-  .fw .hero:has(+ main > .story:first-child), .fw main > :has(+ :is(.story, .details-section, .registry-wrap:not(.has-photo))), .fw main > :is(.story, .details-section, .registry-wrap:not(.has-photo)) + * { position: relative; }
+  .fw main > :has(+ template + template + :is(.story, .details-section, .registry-wrap:not(.has-photo)))::after,
+  .fw main > :is(.story, .details-section, .registry-wrap:not(.has-photo)) + *::after,
+  .fw main > :is(.story, .details-section, .registry-wrap:not(.has-photo)) + template + template + :not(template)::after { content: ''; position: absolute; inset: 0; z-index: 1; pointer-events: none; background-image: var(--fw-melt-top), var(--fw-melt-bottom); background-repeat: no-repeat; }
+  .fw .hero:has(+ main > .story:first-child), .fw main > :has(+ :is(.story, .details-section, .registry-wrap:not(.has-photo))), .fw main > :is(.story, .details-section, .registry-wrap:not(.has-photo)) + *, .fw .hero:has(+ template + main > template:first-child + .story), .fw main > :has(+ template + template + :is(.story, .details-section, .registry-wrap:not(.has-photo))), .fw main > :is(.story, .details-section, .registry-wrap:not(.has-photo)) + template + template + :not(template) { position: relative; }
   @media (max-width: 640px) { .fw { --fw-melt-h: 22px; } }
 
   /* buttons: peach to gold, with a light sweeping across now and then */

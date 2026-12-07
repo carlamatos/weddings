@@ -87,11 +87,13 @@ export function SectionLayoutProvider({
 // One section of a theme (or its banner): <Sec unit="story">…</Sec>. Hidden
 // ones aren't rendered on the guests' page. In the editor it is wrapped in
 // two empty <template> markers so the editor's controls can find it.
-export function Sec({ unit, children }: { unit: SectionUnitKey | 'banner'; children?: React.ReactNode }) {
+// whenHidden: what the guests' page shows in its place when it's hidden
+// (a banner that holds the RSVP card keeps the card).
+export function Sec({ unit, whenHidden, children }: { unit: SectionUnitKey | 'banner'; whenHidden?: React.ReactNode; children?: React.ReactNode }) {
   const layout = useContext(LayoutContext);
   if (!layout) return <>{children}</>;
   const hidden = layout.hidden.has(unit);
-  if (!layout.pageId) return hidden ? null : <>{children}</>;
+  if (!layout.pageId) return hidden ? <>{whenHidden}</> : <>{children}</>;
   return (
     <>
       <template data-mg-unit={unit} data-mg-unit-hidden={hidden ? '' : undefined} />

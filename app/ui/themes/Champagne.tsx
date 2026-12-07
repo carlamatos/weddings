@@ -520,6 +520,20 @@ export default function Champagne({
   const textStyle: React.CSSProperties = { fontFamily: 'var(--cp-font-sans)', fontSize: 17, fontWeight: 300, lineHeight: 1.9, color: 'var(--cp-ink-soft)' };
   const gallery = galleryImages?.length ? galleryImages : demo ? DEFAULT_GALLERY_IMAGES : [];
 
+  // The RSVP card, in the banner (or on its own when the banner is hidden).
+  const rsvpCard = rsvpOn ? (
+    <div id="rsvp" className="hero-rsvp">
+      <div className="card invite">
+        <div className="invite-head">
+          <SectionText ctx={sectionTextCtx} k="rsvp.eyebrow" className="eyebrow" fallback={t.kindlyRespond} />
+          <SectionText ctx={sectionTextCtx} k="rsvp.title" as="h2" className="section-title" fallback={t.rsvp} />
+          <Flourish />
+        </div>
+        <RsvpForm userPageId={userPageId} translations={t} disabled={formsDisabled} />
+      </div>
+    </div>
+  ) : null;
+
   return (
     <div className="cp">
       {/* Each theme loads its own Google Fonts, only when it's rendered. */}
@@ -529,7 +543,8 @@ export default function Champagne({
       {demo && <PreviewTopBar isLoggedIn={isLoggedIn} backToThemes />}
 
       {/* HERO — the couple on the left, the RSVP card on the right */}
-      <Sec unit="banner">
+      {/* Hidden banner: the RSVP card it holds stays, as a section of its own. */}
+      <Sec unit="banner" whenHidden={rsvpCard && <section className="section"><div style={{ maxWidth: 600, margin: '0 auto' }}>{rsvpCard}</div></section>}>
       <header className={`hero${rsvpOn ? '' : ' solo'}`}>
         <div className="hero-backdrop" aria-hidden="true" />
         <GoldDust />
@@ -574,18 +589,7 @@ export default function Champagne({
             </div>
           </div>
 
-          {rsvpOn && (
-            <div id="rsvp" className="hero-rsvp">
-              <div className="card invite">
-                <div className="invite-head">
-                  <SectionText ctx={sectionTextCtx} k="rsvp.eyebrow" className="eyebrow" fallback={t.kindlyRespond} />
-                  <SectionText ctx={sectionTextCtx} k="rsvp.title" as="h2" className="section-title" fallback={t.rsvp} />
-                  <Flourish />
-                </div>
-                <RsvpForm userPageId={userPageId} translations={t} disabled={formsDisabled} />
-              </div>
-            </div>
-          )}
+          {rsvpCard}
         </div>
       </header>
       </Sec>
