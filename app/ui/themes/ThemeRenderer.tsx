@@ -8,6 +8,7 @@ import HappeningNow from './happening-now';
 import SectionBackgrounds from './SectionBackgrounds';
 import { EARLY_STYLE_ID, sectionBackgroundsScript } from './section-backgrounds-early';
 import type { SectionBackgrounds as SectionBgValues } from '@/app/lib/section-background';
+import { THEME_SHADE_LAYERS } from './hero-overlay';
 import { fontFrom, googleFontsHref, textLookCss, textSizeFrom } from './text-look';
 
 interface ThemeRendererProps extends ThemeProps {
@@ -31,9 +32,11 @@ interface ThemeRendererProps extends ThemeProps {
   storyTextFont?: string;
   // The fonts the owner picked anywhere on the page, loaded from Google Fonts.
   fontKeys?: string[];
+  // The owner switched off the theme's own shading over the banner photo.
+  themeShadeOff?: boolean;
 }
 
-export default function ThemeRenderer({ themeSlug, rsvpGuestListOnly = false, rsvpMeals = null, rsvpAskSong = false, rsvpForm, guestMessagesOn = false, sectionBackgrounds, storyTextColor, storyTextSize, storyTextFont, fontKeys, ...props }: ThemeRendererProps) {
+export default function ThemeRenderer({ themeSlug, rsvpGuestListOnly = false, rsvpMeals = null, rsvpAskSong = false, rsvpForm, guestMessagesOn = false, sectionBackgrounds, storyTextColor, storyTextSize, storyTextFont, fontKeys, themeShadeOff = false, ...props }: ThemeRendererProps) {
   const { Page } = getTheme(themeSlug);
   const hasBackgrounds = !!sectionBackgrounds && Object.keys(sectionBackgrounds).length > 0;
   // On the guests' page the backgrounds go on as the page is read (before
@@ -52,12 +55,14 @@ export default function ThemeRenderer({ themeSlug, rsvpGuestListOnly = false, rs
     <RsvpOptionsProvider guestListOnly={rsvpGuestListOnly} meals={rsvpMeals} giftExchange={!!props.giftExchange && !props.giftExchange.drawn} askSong={rsvpAskSong} form={rsvpForm}
       ownPage={!props.isPaid && !props.sectionTextPageId && props.userPageId ? ownPageLinks(themeSlug, props.language) : null}>
       {fontsHref && <link rel="stylesheet" href={fontsHref} />}
+      {/* The theme's own banner shading, while the owner has it off (the editor's switch flips the attribute live). */}
+      <style>{`[data-mg-theme][data-theme-shade="off"] :is(${THEME_SHADE_LAYERS.join(',')}){display:none!important}`}</style>
       {storyCss && <style>{`[data-mg-theme] [data-story-text]{${storyCss}}`}</style>}
       {/* Filled by the early script below; emptied once SectionBackgrounds has taken over. */}
       {early && <style id={EARLY_STYLE_ID} dangerouslySetInnerHTML={{ __html: '' }} suppressHydrationWarning />}
       {/* The theme is the first element in here: the script and SectionBackgrounds find it from their place, right after. */}
       {/* lang: the page's own language (the site's <html> says English), for screen readers and search engines. */}
-      <div data-mg-theme lang={props.language || 'en'} style={{ display: 'contents' }}>
+      <div data-mg-theme data-theme-shade={themeShadeOff ? 'off' : undefined} lang={props.language || 'en'} style={{ display: 'contents' }}>
         <Page {...props} />
       </div>
       {early && <script dangerouslySetInnerHTML={{ __html: sectionBackgroundsScript(sectionBackgrounds!) }} />}

@@ -1531,6 +1531,9 @@ export const en = {
     preview: 'Preview',
   },
   editableSlots: {
+    themeShading: "Theme’s shading",
+    themeShadingHint: "This theme darkens your photo a little so the text stays easy to read. Untick to show the photo as it is (you can still add your own overlay above).",
+    themeShadingOn: "Darken the photo with the theme’s shading",
     font: "Font",
     fontHint: "The preview below shows how it looks.",
     themeFont: "Theme font",

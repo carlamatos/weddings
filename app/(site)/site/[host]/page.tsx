@@ -1,3 +1,4 @@
+import { isThemeShadeOff } from '@/app/ui/themes/hero-overlay';
 import { usedFontKeys, withCustomSectionLooks } from '@/app/ui/themes/text-look';
 import { notFound } from 'next/navigation';
 import { isDefaultHeroEyebrow } from '@/app/ui/themes/hero-eyebrow';
@@ -140,6 +141,7 @@ export default async function CustomDomainPage({ params }: { params: Promise<{ h
         storyTextSize={pageSettings.story_text_size}
         storyTextFont={pageSettings.story_text_font}
         fontKeys={usedFontKeys(pageSettings)}
+        themeShadeOff={isThemeShadeOff(pageSettings)}
         customSections={withCustomSectionLooks(plusContent.customSections, pageSettings)}
         sponsors={plusContent.sponsors}
         livestream={livestreamFromSettings(pageSettings, isPaid)}

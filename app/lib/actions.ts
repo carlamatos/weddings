@@ -489,6 +489,7 @@ function isWritableSetting(name: string, value: string): boolean {
   if (name === 'hero_object_position') return value === '' || isHeroObjectPosition(value);
   if (name === 'hero_overlay_color') return isHeroOverlayColor(value);
   if (name === 'hero_overlay_opacity') return isHeroOverlayOpacity(value);
+  if (name === 'hero_theme_shade') return value === 'off' || value === '';
   if (name === 'invitation_include_password') return value === 'true' || value === 'false';
   if (name === 'rsvp_notify_owner') return value === 'true' || value === 'false';
   if (name === 'rsvp_guest_list_only') return value === 'true' || value === 'false';

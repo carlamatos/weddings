@@ -5,6 +5,16 @@
 // them. Opacity 0 (the default) draws nothing, so pages look exactly as
 // before until an owner turns it on.
 
+// Most themes also draw their own shading over a banner photo (an empty
+// .hero-overlay / .hero-veil / .hero-shade layer) so the text stays readable.
+// The owner can switch it off (hero_theme_shade = 'off'); ThemeRenderer hides
+// those layers while its data-theme-shade attribute says so.
+export const HERO_THEME_SHADE_SETTING = 'hero_theme_shade';
+export const THEME_SHADE_LAYERS = ['.hero-overlay', '.hero-veil', '.hero-shade'];
+export function isThemeShadeOff(settings: Record<string, string>): boolean {
+  return settings[HERO_THEME_SHADE_SETTING] === 'off';
+}
+
 export type HeroOverlaySettings = { color: string; opacity: number }; // opacity: 0–100 (%)
 
 export const HERO_OVERLAY_DEFAULT_COLOR = '#000000';

@@ -1532,6 +1532,9 @@ export const fr: DashText = {
     preview: 'Aperçu',
   },
   editableSlots: {
+    themeShading: "Voile du thème",
+    themeShadingHint: "Ce thème assombrit un peu votre photo pour que le texte reste lisible. Décochez pour afficher la photo telle quelle (vous pouvez toujours ajouter votre propre voile ci-dessus).",
+    themeShadingOn: "Assombrir la photo avec le voile du thème",
     font: "Police",
     fontHint: "L’aperçu ci-dessous montre le résultat.",
     themeFont: "Police du thème",

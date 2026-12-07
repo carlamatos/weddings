@@ -1532,6 +1532,9 @@ export const es: DashText = {
     preview: 'Vista previa',
   },
   editableSlots: {
+    themeShading: "Sombreado del tema",
+    themeShadingHint: "Este tema oscurece un poco tu foto para que el texto se lea bien. Desmárcalo para mostrar la foto tal cual (aún puedes añadir tu propia capa arriba).",
+    themeShadingOn: "Oscurecer la foto con el sombreado del tema",
     font: "Fuente",
     fontHint: "La vista previa de abajo muestra cómo se ve.",
     themeFont: "Fuente del tema",

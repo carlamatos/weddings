@@ -1,3 +1,4 @@
+import { isThemeShadeOff } from '@/app/ui/themes/hero-overlay';
 import { ALL_FONT_KEYS, fontFrom, textSizeFrom, withCustomSectionLooks } from '@/app/ui/themes/text-look';
 import { fetchGalleryImages, fetchGuestPhotos, fetchGuestSongs, fetchPageSettings, fetchEventProgram, isSectionOn, fetchPlusContent, registryProps, potluckProps, giftExchangeProps } from '@/app/lib/data';
 import { heroEyebrowDefault, isDefaultHeroEyebrow } from '@/app/ui/themes/hero-eyebrow';
@@ -132,6 +133,7 @@ export default async function Page({ params }: { params: Promise<{ pageId: strin
         initialObjectPosition={heroObjectPosition}
         initialOverlayColor={pageSettings['hero_overlay_color']}
         initialOverlayOpacity={pageSettings['hero_overlay_opacity']}
+        initialThemeShadeOff={isThemeShadeOff(pageSettings)}
       />
     ),
     heroEyebrow: (
@@ -240,6 +242,7 @@ export default async function Page({ params }: { params: Promise<{ pageId: strin
         sectionText={sectionText}
         sectionBackgrounds={sectionBackgroundsFromSettings(pageSettings)}
         fontKeys={ALL_FONT_KEYS}
+        themeShadeOff={isThemeShadeOff(pageSettings)}
         customSections={withCustomSectionLooks(plusContent.customSections, pageSettings)}
         sponsors={plusContent.sponsors}
         livestream={livestreamFromSettings(pageSettings, isPaid)}

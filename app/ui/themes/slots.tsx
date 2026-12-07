@@ -9,7 +9,7 @@ import { formatDateRange } from './event-when';
 import { compressImageFile, isHeicFile } from '@/app/lib/compress-image';
 import { isValidOptionalPhone, PHONE_INVALID_MESSAGE, PHONE_MAX_LENGTH } from '@/app/lib/phone';
 import { HERO_OBJECT_POSITIONS, heroMediaStyle, type HeroObjectPosition } from './hero-media';
-import { HeroOverlay, HERO_OVERLAY_DEFAULT_COLOR, isHeroOverlayColor, isHeroOverlayOpacity } from './hero-overlay';
+import { HeroOverlay, HERO_OVERLAY_DEFAULT_COLOR, HERO_THEME_SHADE_SETTING, isHeroOverlayColor, isHeroOverlayOpacity, THEME_SHADE_LAYERS } from './hero-overlay';
 import { type HeroTextKey } from './hero-style';
 import { FONT_CHOICES, textLookStyle, TEXT_SIZE_MAX, TEXT_SIZE_MIN, TEXT_SIZE_STEP, type FontCategory } from './text-look';
 import HeroColorField from './HeroColorField';
@@ -891,6 +891,7 @@ export function EditableBannerBg({
   initialObjectPosition,
   initialOverlayColor,
   initialOverlayOpacity,
+  initialThemeShadeOff = false,
   defaultSrc,
   fallback,
 }: {
@@ -902,6 +903,8 @@ export function EditableBannerBg({
   // Saved banner overlay (hero_overlay_color / hero_overlay_opacity settings).
   initialOverlayColor?: string;
   initialOverlayOpacity?: string;
+  // The owner switched off the theme's own shading over the photo (hero-overlay.tsx).
+  initialThemeShadeOff?: boolean;
   // What the current theme shows when there is no banner (its default image, or
   // a custom element such as Terracotta's illustration).
   defaultSrc?: string;
@@ -920,9 +923,24 @@ export function EditableBannerBg({
   const [objectPosition, setObjectPosition] = useState<HeroObjectPosition | undefined>(initialObjectPosition);
   const [overlayColor, setOverlayColor] = useState(isHeroOverlayColor(initialOverlayColor) ? initialOverlayColor : HERO_OVERLAY_DEFAULT_COLOR);
   const [overlayOpacity, setOverlayOpacity] = useState(isHeroOverlayOpacity(initialOverlayOpacity) ? Number(initialOverlayOpacity) : 0);
+  const [themeShadeOff, setThemeShadeOff] = useState(initialThemeShadeOff);
+  // Whether this theme draws shading of its own (found when the editor opens).
+  const [themeHasShade, setThemeHasShade] = useState(false);
+  const rootRef = useRef<HTMLSpanElement>(null);
   const [, startTransition] = useTransition();
   const fileInputRef = useRef<HTMLInputElement>(null);
-  useOpenEditor('banner', () => setEditing(true));
+  const themeRoot = () => rootRef.current?.closest<HTMLElement>('[data-mg-theme]') ?? null;
+  const openEditor = () => {
+    setThemeHasShade(!!themeRoot()?.querySelector(THEME_SHADE_LAYERS.join(',')));
+    setEditing(true);
+  };
+  useOpenEditor('banner', openEditor);
+  const toggleThemeShade = (on: boolean) => {
+    setThemeShadeOff(!on);
+    const root = themeRoot();
+    if (root) { if (on) root.removeAttribute('data-theme-shade'); else root.setAttribute('data-theme-shade', 'off'); }
+    startTransition(() => updatePageSetting(pageId, HERO_THEME_SHADE_SETTING, on ? '' : 'off'));
+  };
   const overlaySaveTimers = useRef<Record<string, ReturnType<typeof setTimeout>>>({});
 
   // Back to the theme's own default hero (only offered while a custom banner is set).
@@ -1058,6 +1076,7 @@ export function EditableBannerBg({
 
   return (
     <span
+      ref={rootRef}
       style={{ position: 'absolute', inset: 0, display: 'block' }}
       onMouseEnter={() => setHovered(true)}
       onMouseLeave={() => setHovered(false)}
@@ -1094,7 +1113,7 @@ export function EditableBannerBg({
       <button
         type="button"
         className="theme-banner-overlay"
-        onClick={() => setEditing(true)}
+        onClick={openEditor}
         title={d.editableSlots.changeTheBannerPhotoIts}
         style={{ border: 'none', font: 'inherit', opacity: hovered || uploading ? 1 : 0.85 }}
       >
@@ -1185,6 +1204,14 @@ export function EditableBannerBg({
                 <span className="theme-sheet-range-value">{overlayOpacity}%</span>
               </div>
             </SheetField>
+            {themeHasShade && (
+              <SheetField label={d.editableSlots.themeShading} hint={d.editableSlots.themeShadingHint}>
+                <label className="theme-sheet-row" style={{ cursor: 'pointer', gap: 8 }}>
+                  <input type="checkbox" checked={!themeShadeOff} onChange={(e) => toggleThemeShade(e.target.checked)} />
+                  <span>{d.editableSlots.themeShadingOn}</span>
+                </label>
+              </SheetField>
+            )}
           </SheetSection>
 
           <SheetSection title={d.editableSlots.startOver}>
