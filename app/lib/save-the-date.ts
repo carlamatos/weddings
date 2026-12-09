@@ -17,7 +17,7 @@ export const SAVE_THE_DATE_COPY: Record<Lang, {
 }> = {
   en: {
     saveTheDate: 'Save the date', invitationToFollow: 'Invitation to follow', addToCalendar: 'Add it to your calendar',
-    google: 'Google Calendar', apple: 'Apple Calendar', seePage: 'See the event page', open: 'Open the save-the-date',
+    google: 'Google Calendar', apple: 'Apple Calendar', seePage: 'See the event page', open: 'Open the save the date',
     metaTitle: (n) => `Save the date: ${n}`, metaDescription: (d) => `${d}. Invitation to follow.`,
     calendarNote: 'Invitation to follow. Event page:',
   },

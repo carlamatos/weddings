@@ -9,6 +9,7 @@ import { rsvpFormFromSettings } from '@/app/lib/rsvp-form-options';
 import { requireOwnedPage } from '@/app/lib/dashboard';
 import { signPageId } from '@/app/lib/page-token';
 import { isPagePaidAndLive } from '@/app/lib/plans';
+import { fetchPageFeatures, pageHasFeature } from '@/app/lib/page-features';
 import ThemeRenderer from '@/app/ui/themes/ThemeRenderer';
 import { livestreamFromSettings } from '@/app/lib/livestream';
 import { sectionTextFromSettings } from '@/app/lib/section-text';
@@ -31,6 +32,11 @@ import { isHeroObjectPosition } from '@/app/ui/themes/hero-media';
 import { heroOverlayFromSettings } from '@/app/ui/themes/hero-overlay';
 import { heroStyleFromSettings } from '@/app/ui/themes/hero-style';
 import EditorCanvas from '@/app/ui/themes/EditorCanvas';
+import { PREMIUM_THEMES, premiumThemePriceLabel } from '@/app/lib/premium-themes';
+import { THEME_PHOTO_DEFAULTS, themePhotosFromSettings } from '@/app/lib/theme-photos';
+import { weddingPartyFromSettings } from '@/app/lib/wedding-party';
+import EditableThemePhoto from '@/app/ui/themes/EditableThemePhoto';
+import { pageMayUseTheme } from '@/app/lib/theme-purchases';
 import { auth } from '@/auth';
 import { UNVERIFIED_UPLOADS_PER_DAY } from '@/app/lib/require-verified';
 import { isRsvpGuestListOnly } from '@/app/lib/rsvp-settings';
@@ -46,10 +52,13 @@ export default async function Page({ params }: { params: Promise<{ pageId: strin
   const verifiedEmail = (await auth())?.user?.verifiedEmail ?? true;
   const pageId = Number(userPage.id);
   const isPaid = isPagePaidAndLive(userPage);
+  // Live Party, or each feature bought on its own (app/lib/plus-features.ts SOLD_FEATURES).
+  const features = await fetchPageFeatures(pageId);
+  const has = (key: Parameters<typeof pageHasFeature>[2]) => isPaid || pageHasFeature(userPage, features, key);
   const [galleryImages, guestPhotosResult, guestSongsResult, pageSettings, eventProgram] = await Promise.all([
     fetchGalleryImages(pageId),
     fetchGuestPhotos(userPage.id, 0),
-    isPaid ? fetchGuestSongs(userPage.id, 0) : Promise.resolve({ songs: [], hasMore: false }),
+    has('song_requests') ? fetchGuestSongs(userPage.id, 0) : Promise.resolve({ songs: [], hasMore: false }),
     fetchPageSettings(userPage.id),
     fetchEventProgram(pageId),
   ]);
@@ -58,7 +67,7 @@ export default async function Page({ params }: { params: Promise<{ pageId: strin
   const heroOverlay = heroOverlayFromSettings(pageSettings);
   const heroStyle = heroStyleFromSettings(pageSettings);
   const showEventProgram = isSectionOn(pageSettings, 'show_event_program');
-  const showSongRequests = areSongRequestsOn(pageSettings);
+  const showSongRequests = has('song_requests') && areSongRequestsOn(pageSettings);
   // Free pages get Guest Photos too (up to FREE_GUEST_PHOTO_LIMIT).
   const showGuestPhotos = areGuestPhotosOn(pageSettings, isPaid);
   const showRsvp = isSectionOn(pageSettings, 'show_rsvp');
@@ -67,7 +76,7 @@ export default async function Page({ params }: { params: Promise<{ pageId: strin
   const sectionText = sectionTextFromSettings(pageSettings);
 
   const [plusContent, potluck, giftExchange] = await Promise.all([
-    fetchPlusContent(pageId, isPaid, pageSettings),
+    fetchPlusContent(pageId, has('sponsors'), pageSettings),
     potluckProps(pageId, isPaid, pageSettings),
     giftExchangeProps(pageId, isPaid, pageSettings),
   ]);
@@ -123,6 +132,8 @@ export default async function Page({ params }: { params: Promise<{ pageId: strin
     },
   };
 
+  const themePhotos = themePhotosFromSettings(pageSettings);
+  const photoDefaults = (userPage.theme_slug && THEME_PHOTO_DEFAULTS[userPage.theme_slug]) || {};
   const editSlots = {
     heroEditPageId: pageId,
     heroBg: (
@@ -182,7 +193,17 @@ export default async function Page({ params }: { params: Promise<{ pageId: strin
         }
       />
     ),
+    // A premium theme's own section photos, swappable (app/lib/theme-photos.ts)
+    portraitPhoto: photoDefaults.portrait ? <EditableThemePhoto pageId={pageId} photoKey="portrait" src={themePhotos.portrait} defaultSrc={photoDefaults.portrait} position={themePhotos.portraitPos} imgClassName="portrait-img" centered /> : undefined,
+    rsvpPhoto: photoDefaults.rsvp ? <EditableThemePhoto pageId={pageId} photoKey="rsvp" src={themePhotos.rsvp} defaultSrc={photoDefaults.rsvp} position={themePhotos.rsvpPos} /> : undefined,
+    songsPhoto: photoDefaults.songs ? <EditableThemePhoto pageId={pageId} photoKey="songs" src={themePhotos.songs} defaultSrc={photoDefaults.songs} position={themePhotos.songsPos} /> : undefined,
   };
+
+  // A premium theme this page may not use (not bought, no Live Party): the editor says so, with the Buy button.
+  const premiumTheme = userPage.theme_slug ? PREMIUM_THEMES[userPage.theme_slug] : undefined;
+  const premium = premiumTheme && !(await pageMayUseTheme(pageId, premiumTheme.slug))
+    ? { pageId, slug: premiumTheme.slug, name: premiumTheme.name, price: premiumThemePriceLabel(premiumTheme) }
+    : undefined;
 
   return (
     <div className="dash-editor-bleed">
@@ -191,13 +212,14 @@ export default async function Page({ params }: { params: Promise<{ pageId: strin
         // Keyed on what it edits, so it starts from the saved values again
         // after a save refreshes the page.
         dateButton={<EditableHeroDate key={JSON.stringify(heroDateProps)} {...heroDateProps} asButton />}
+        premium={premium}
       >
       <ThemeRenderer
         rsvpGuestListOnly={isRsvpGuestListOnly(pageSettings)}
         rsvpMeals={mealOptionsFromSettings(pageSettings, userPage.language)}
         rsvpAskSong={isRsvpSongOn(pageSettings)}
         rsvpForm={rsvpFormFromSettings(pageSettings)}
-        guestMessagesOn={isPaid && areGuestMessagesOn(pageSettings)}
+        guestMessagesOn={has('slideshow') && areGuestMessagesOn(pageSettings)}
         themeSlug={userPage.theme_slug}
         heading={userPage.heading || ''}
         description={userPage.description || undefined}
@@ -241,13 +263,15 @@ export default async function Page({ params }: { params: Promise<{ pageId: strin
         showShare={showShare}
         shareHashtag={shareHashtag}
         sectionText={sectionText}
+        themePhotos={themePhotos}
+        weddingParty={weddingPartyFromSettings(pageSettings)}
         sectionLayout={sectionLayoutFromSettings(pageSettings, !!(userPage.description || sectionText['story.title']))}
         sectionBackgrounds={sectionBackgroundsFromSettings(pageSettings)}
         fontKeys={ALL_FONT_KEYS}
         themeShadeOff={isThemeShadeOff(pageSettings)}
         customSections={withCustomSectionLooks(plusContent.customSections, pageSettings)}
         sponsors={plusContent.sponsors}
-        livestream={livestreamFromSettings(pageSettings, isPaid)}
+        livestream={livestreamFromSettings(pageSettings, has('livestream'))}
         potluck={potluck}
         giftExchange={giftExchange}
         sectionTextPageId={pageId}

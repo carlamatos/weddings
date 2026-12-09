@@ -18,7 +18,10 @@ export async function GET(req: Request) {
   const ornament = findOrnament(kind, params.get('id'));
   if (!ornament) return new Response('Not found', { status: 404 });
 
-  const png = await sharp(Buffer.from(ornamentSvg(kind, ornament, `#${color}`, WIDTH[kind]))).png().toBuffer();
+  // A picture ornament (the gold acanthus): the picture itself, as a PNG.
+  const png = ornament.image
+    ? await sharp(Buffer.from(await (await fetch(new URL(ornament.image, req.url))).arrayBuffer())).resize(WIDTH[kind]).png().toBuffer()
+    : await sharp(Buffer.from(ornamentSvg(kind, ornament, `#${color}`, WIDTH[kind]))).png().toBuffer();
   return new Response(new Uint8Array(png), {
     headers: { 'Content-Type': 'image/png', 'Cache-Control': 'public, max-age=31536000, immutable' },
   });

@@ -21,6 +21,8 @@ export const HERO_DEFAULTS = {
   nature: '/images/themes/nature/hero.jpeg',
   'wild-flores': '/images/themes/wild-flores/hero.jpeg',
   forest: '/images/themes/forest/hero.jpeg',
+  // The photo inside Antique's gold frame (a portrait, so it fills the oval).
+  antique: '/images/themes/heirloom/couple.webp',
   western: '/images/themes/western/hero.jpeg',
   'christmas-party': '/images/themes/christmas-party/hero.jpeg',
   'white-christmas': '/images/themes/white-christmas/hero.jpeg',

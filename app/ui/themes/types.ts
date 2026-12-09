@@ -16,6 +16,10 @@ export interface ThemeSlots {
   description?: React.ReactNode;
   gallery?: React.ReactNode;
   footerContact?: React.ReactNode;
+  // Premium themes' own section photos, editable (app/lib/theme-photos.ts)
+  portraitPhoto?: React.ReactNode;
+  rsvpPhoto?: React.ReactNode;
+  songsPhoto?: React.ReactNode;
   heroEditPageId?: number; // editor only: makes the banner buttons editable
 }
 
@@ -69,6 +73,8 @@ export interface ThemeProps {
   shareUrl?: string; // public URL the share buttons send
   storyShown?: boolean; // the story section is on the page (set where the page has a section layout)
   sectionText?: import('@/app/lib/section-text').SectionText; // owner's custom section eyebrows/titles
+  themePhotos?: import('@/app/lib/theme-photos').ThemePhotos; // owner's own photos for a premium theme's sections
+  weddingParty?: import('@/app/lib/wedding-party').PartyMember[]; // premium themes: the people beside the couple
   // Plus only, already filtered by the page: switched on and non-empty.
   customSections?: import('@/app/lib/definitions').CustomSection[];
   sponsors?: import('@/app/lib/definitions').Sponsor[];

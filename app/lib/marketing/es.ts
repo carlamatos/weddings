@@ -150,7 +150,7 @@ export const ES_HOME = {
     { q: '¿Mis invitados necesitan una cuenta o una aplicación?', a: 'No. Tus invitados solo abren tu enlace para confirmar su asistencia, ver los detalles o subir sus fotos. No tienen que registrarse ni instalar nada.' },
     { q: '¿Qué pasa con mi página después del evento?', a: `Se queda en línea como recuerdo. Las páginas gratis siguen visibles, y las páginas Live Party tienen todas las funciones durante ${PLAN_TERM_MONTHS} meses desde tu compra.` },
     { q: '¿Live Party es una suscripción?', a: `No. Es un solo pago de ${ES_PRICE} más impuestos por evento, que desbloquea todas las funciones durante ${PLAN_TERM_MONTHS} meses. Sin cargos recurrentes y sin guardar tu tarjeta.` },
-    { q: '¿Puedo comprar solo Find Your Table?', a: `Sí. Find Your Table cuesta $9.99 ${PLAN_CURRENCY} más impuestos por separado, un solo pago por evento, durante ${PLAN_TERM_MONTHS} meses. Live Party lo incluye, y si más adelante pasas a Live Party, lo que pagaste se descuenta.` },
+    { q: '¿Puedo comprar solo una función?', a: `Sí. Cada función de pago también se vende por separado, en ${PLAN_CURRENCY} más impuestos: Find Your Table ($9.99), recordatorios por correo ($9.99), presentación de fotos + muro de mensajes ($9.99), página con contraseña ($9.99), tu propio dominio ($9.99), patrocinadores ($5.99), peticiones de canciones ($5.99) y transmisión en vivo ($5.99). Cada una es un solo pago por evento, durante ${PLAN_TERM_MONTHS} meses. Los temas premium como Antique cuestan $9.99 cada uno. Live Party las incluye todas, y si más adelante pasas a Live Party, lo que pagaste se descuenta.` },
   ] satisfies Faq[],
   themes: [
     { slug: 'alegria', name: 'Alegría', desc: 'Rosa, lila y dorado. Romántico y alegre, pensado para quinceañeras y dulces dieciséis.' },
@@ -201,9 +201,9 @@ export const ES_QUINCE = {
   faqs: [
     { q: '¿Puedo poner la misa y la fiesta en la misma página?', a: 'Sí. Agrega cada momento al programa del evento, con su hora y su lugar, y tus invitados ven el mapa y las indicaciones de cada uno.' },
     { q: '¿Mis invitados pueden confirmar cuántas personas vienen?', a: 'Sí. Al confirmar, cada invitado dice si viene y con cuántas personas, y tú lo ves todo en tu lista de invitados.' },
-    { q: '¿Puedo presentar a mi corte de honor?', a: 'Sí. Con Live Party puedes agregar tus propias secciones, con texto y fotos, para presentar a tus damas, chambelanes y padrinos.' },
+    { q: '¿Puedo presentar a mi corte de honor?', a: 'Sí, gratis: agrega tus propias secciones, con texto y fotos, para presentar a tus damas, chambelanes y padrinos. Con un tema premium como Antique también tienes una sección para tu cortejo, con la foto, el papel y unas palabras de cada persona.' },
     { q: '¿La página puede estar en español y en inglés?', a: 'Tu página se muestra en el idioma que elijas, y tus propios textos se muestran tal como los escribes. Muchas familias escriben sus textos en los dos idiomas para sus invitados.' },
-    { q: '¿Cuánto cuesta?', a: `Crear tu página, enviar invitaciones y recibir confirmaciones es gratis. Live Party, con todo para el día de la fiesta (mesas, presentación de fotos, transmisión en vivo y hasta 500 fotos), es un solo pago de ${ES_PRICE} más impuestos por evento.` },
+    { q: '¿Cuánto cuesta?', a: `Crear tu página, enviar invitaciones y recibir confirmaciones es gratis. Live Party, con todo para el día de la fiesta (mesas, presentación de fotos, transmisión en vivo y hasta 500 fotos), es un solo pago de ${ES_PRICE} más impuestos por evento. Si solo necesitas una función, cada una también se vende por separado, desde $5.99.` },
   ] satisfies Faq[],
 };
 
@@ -218,6 +218,8 @@ export type EsFeature = {
   text: string;
   bullets: string[];
   plan: 'Gratis' | 'Live Party';
+  // A Live Party feature also sold on its own: its price, beside the plan.
+  alone?: string;
   video: EsVideoKey;
 };
 
@@ -260,18 +262,18 @@ export const ES_FEATURES = {
     },
   ] satisfies EsFeature[],
   more: [
-    { icon: 'mail', title: 'Invitaciones', text: 'Invitaciones a juego con tu página, por correo, mensaje de texto o WhatsApp.', plan: 'Gratis' },
+    { icon: 'mail', title: 'Invitaciones', text: 'Invitaciones, tarjetas de reserva la fecha y de agradecimiento a juego con tu página, por correo, mensaje de texto o WhatsApp.', plan: 'Gratis' },
     { icon: 'rsvp', title: 'Confirmación de asistencia', text: 'Tus invitados confirman con un toque y dicen cuántos vienen.', plan: 'Gratis' },
     { icon: 'guests', title: 'Lista de invitados', text: 'Importa tu lista desde una hoja de cálculo o tus contactos.', plan: 'Gratis' },
     { icon: 'program', title: 'Programa del evento', text: 'La ceremonia, la recepción y cada momento, con hora y lugar.', plan: 'Gratis' },
-    { icon: 'bell', title: 'Recordatorios por correo', text: 'Un mes, una semana o un día antes, en el idioma de tu página.', plan: 'Live Party' },
-    { icon: 'video', title: 'Transmisión en vivo', text: 'Para que la familia que está lejos no se pierda nada.', plan: 'Live Party' },
-    { icon: 'music', title: 'Peticiones de canciones', text: 'Tus invitados piden y votan las canciones de la pista de baile.', plan: 'Live Party' },
+    { icon: 'bell', title: 'Recordatorios por correo', text: 'Un mes, una semana o un día antes, en el idioma de tu página.', plan: 'Live Party', alone: '$9.99' },
+    { icon: 'video', title: 'Transmisión en vivo', text: 'Para que la familia que está lejos no se pierda nada.', plan: 'Live Party', alone: '$5.99' },
+    { icon: 'music', title: 'Peticiones de canciones', text: 'Tus invitados piden y votan las canciones de la pista de baile.', plan: 'Live Party', alone: '$5.99' },
     { icon: 'potluck', title: 'Lista de platillos', text: 'Cada invitado se anota con lo que va a llevar a la fiesta.', plan: 'Gratis' },
     { icon: 'sections', title: 'Secciones propias y padrinos', text: 'Hospedaje, código de vestimenta, tu corte de honor y tus padrinos.', plan: 'Gratis' },
     { icon: 'gift', title: 'Mesa de regalos', text: 'Comparte tu mesa de regalos o tu lluvia de sobres.', plan: 'Gratis' },
-    { icon: 'lock', title: 'Página con contraseña', text: 'Solo tus invitados pueden ver los detalles de tu evento.', plan: 'Live Party' },
-    { icon: 'domain', title: 'Tu propio dominio', text: 'Usa tu propia dirección, como sofiaxv.com.', plan: 'Live Party' },
+    { icon: 'lock', title: 'Página con contraseña', text: 'Solo tus invitados pueden ver los detalles de tu evento.', plan: 'Live Party', alone: '$9.99' },
+    { icon: 'domain', title: 'Tu propio dominio', text: 'Usa tu propia dirección, como sofiaxv.com.', plan: 'Live Party', alone: '$9.99' },
   ],
 };
 
@@ -285,7 +287,7 @@ export const ES_PLAN_FEATURES = {
     'Confirmación de asistencia y número de invitados',
     'Elección de menú y alergias en la confirmación',
     'Lista de invitados (desde una hoja de cálculo o tus contactos)',
-    'Invitaciones por correo, mensaje de texto y WhatsApp',
+    'Invitaciones, reserva la fecha y tarjetas de agradecimiento por correo, mensaje de texto y WhatsApp',
     'Cuenta regresiva y detalles del evento',
     'Programa del evento',
     'Presupuesto y recordatorios de fechas de confirmación',
@@ -297,14 +299,16 @@ export const ES_PLAN_FEATURES = {
   ],
   plus: [
     'Todo lo del plan Gratis',
-    'Presentación de fotos en vivo para la pantalla',
+    'Presentación de fotos en vivo para la pantalla y muro de mensajes (también por separado: $9.99 CAD)',
     'Hasta 500 fotos de tus invitados',
-    'Transmisión en vivo y peticiones de canciones',
+    'Transmisión en vivo (también por separado: $5.99 CAD)',
+    'Peticiones de canciones (también por separado: $5.99 CAD)',
     'Find Your Table, con letrero de código QR (también por separado: $9.99 CAD)',
-    'Recordatorios automáticos por correo',
-    'Patrocinadores',
-    'Página con contraseña',
-    'Tu propio dominio',
+    'Recordatorios automáticos por correo (también por separado: $9.99 CAD)',
+    'Patrocinadores (también por separado: $5.99 CAD)',
+    'Página con contraseña (también por separado: $9.99 CAD)',
+    'Tu propio dominio (también por separado: $9.99 CAD)',
+    'Todos los temas premium, como Antique (también por separado: $9.99 CAD cada uno)',
     'Soporte prioritario',
   ],
 };

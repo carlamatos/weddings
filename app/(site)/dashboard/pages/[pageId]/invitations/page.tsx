@@ -15,7 +15,9 @@ import { isPagePaidAndLive } from '@/app/lib/plans';
 import { isCardImage, plainDescription, publicPageUrl, socialImageFor, socialImagePathFor } from '@/app/lib/share';
 import { QuickShare, ShareLocked } from '@/app/ui/dashboard/quick-share';
 import { shareLockOf } from '@/app/lib/page-status';
-import { hasSaveTheDate, isSaveTheDateTime, saveTheDateUrl } from '@/app/lib/save-the-date';
+import { hasSaveTheDate, isSaveTheDateTime, saveTheDateCopy, saveTheDateUrl } from '@/app/lib/save-the-date';
+import { isCardKind } from '@/app/lib/card-kind';
+import { THANK_YOU_SETTING, thankYouPhotosUrl, thankYouCopy } from '@/app/lib/thank-you';
 import { SectionToggle } from '@/app/ui/dashboard/section-toggle';
 import { HashtagForm } from '@/app/ui/dashboard/hashtag-form';
 import { ShareButtons } from '@/app/ui/dashboard/share-buttons';
@@ -23,6 +25,7 @@ import { HelpLink } from '@/app/ui/dashboard/help-link';
 import type { Metadata } from 'next';
 
 import { getDashText } from '@/app/lib/dash-text/server';
+import { usablePremiumThemes } from '@/app/lib/theme-purchases';
 import { rich } from '@/app/ui/dashboard/rich';
 export const metadata: Metadata = { title: 'Invite' };
 
@@ -33,10 +36,11 @@ export const metadata: Metadata = { title: 'Invite' };
 // (designed here, sent to the guest list), and last the switches for what
 // the event page shows: its Share section and search engines. Paid pages
 // with a verified custom domain share that domain.
-export default async function InvitationsPage({ params, searchParams }: { params: Promise<{ pageId: string }>; searchParams: Promise<{ step?: string }> }) {
+export default async function InvitationsPage({ params, searchParams }: { params: Promise<{ pageId: string }>; searchParams: Promise<{ step?: string; kind?: string }> }) {
   const d = await getDashText();
   // ?step=send (the guest list's "Send invitations"): open on that step.
-  const { step } = await searchParams;
+  // ?kind=save_the_date|thank_you: the card being made (app/lib/card-kind.ts).
+  const { step, kind } = await searchParams;
   const page = await requireOwnedPage(params);
   const pageId = Number(page.id);
 
@@ -93,13 +97,18 @@ export default async function InvitationsPage({ params, searchParams }: { params
       <InvitationDesigner
         pageId={pageId}
         themeSlug={page.theme_slug ?? null}
+        usablePremium={await usablePremiumThemes(pageId)}
         language={page.language}
         initial={design}
         details={details}
         editPageHref={pagePath(pageId)}
         initialStep={isInvitationStep(step) ? step : sentAlready ? 'send' : 'design'}
+        initialKind={isCardKind(kind) ? kind : 'invitation'}
+        saveTheDateWords={{ saveTheDate: saveTheDateCopy(page.language).saveTheDate, invitationToFollow: saveTheDateCopy(page.language).invitationToFollow }}
+        thankYou={{ message: settings[THANK_YOU_SETTING] ?? '', defaultMessage: thankYouCopy(page.language).defaultMessage }}
         sendStep={<InvitationSender pageId={pageId} guests={guests} design={design} details={withInvitationText(details, design)} language={page.language} hostName={hostName} guestListHref={pagePath(pageId, '/guest-list')} locked={!session?.user?.verifiedEmail} inviteLinks={inviteLinks} scheduled={scheduled}
-          saveTheDate={hasSaveTheDate(page) ? { url: saveTheDateUrl(page), place: page.location === 'virtual' ? details.venue : [page.city, page.country].filter(Boolean).join(', ') } : undefined} />}
+          saveTheDate={hasSaveTheDate(page) ? { url: saveTheDateUrl(page), place: page.location === 'virtual' ? details.venue : [page.city, page.country].filter(Boolean).join(', ') } : undefined}
+          thankYou={{ photosUrl: thankYouPhotosUrl(publicPageUrl(page), isPaid) }} />}
       />
 
       <div style={{ marginTop: 32 }} />

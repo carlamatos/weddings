@@ -7,6 +7,8 @@ import { pagePath } from '@/app/lib/dashboard';
 import { enablePlusSetting } from '@/app/lib/plus-enable';
 import { isFeatureKey, isPageReturnPath } from '@/app/lib/plus-features';
 import { recordFeaturePurchase } from '@/app/lib/page-features';
+import { recordThemePurchase } from '@/app/lib/theme-purchases';
+import { isPremiumTheme } from '@/app/lib/premium-themes';
 
 export async function GET(req: NextRequest) {
   const session = await auth();
@@ -39,9 +41,12 @@ export async function GET(req: NextRequest) {
       const customerId = checkoutSession.customer as string | null;
       const pageId = checkoutSession.metadata?.pageId ? Number(checkoutSession.metadata.pageId) : null;
       const expiresAt = paidExpiry.toISOString();
-      // One feature on its own: recorded for the page; the plan is unchanged.
-      const feature = isFeatureKey(checkoutSession.metadata?.feature);
-      if (feature) await recordFeaturePurchase(checkoutSession, paidExpiry);
+      // A premium theme, or one feature on its own: recorded for the page;
+      // the plan is unchanged.
+      const theme = isPremiumTheme(checkoutSession.metadata?.theme);
+      const feature = theme || isFeatureKey(checkoutSession.metadata?.feature);
+      if (theme) await recordThemePurchase(checkoutSession);
+      else if (feature) await recordFeaturePurchase(checkoutSession, paidExpiry);
       else await sql`
         INSERT INTO user_plans (user_id, plan_type, plan_expires_at, stripe_customer_id, updated_at)
         VALUES (${session.user.id}, 'paid', ${expiresAt}, ${customerId}, NOW())
@@ -55,7 +60,7 @@ export async function GET(req: NextRequest) {
           SET plan_type = 'paid', plan_expires_at = GREATEST(plan_expires_at, ${expiresAt}::timestamp), stripe_customer_id = ${customerId}
           WHERE id = ${pageId} AND user_id = ${session.user.id}
         `;
-        await enablePlusSetting(pageId, session.user.id, checkoutSession.metadata?.enable);
+        if (!theme) await enablePlusSetting(pageId, session.user.id, checkoutSession.metadata?.enable);
         const returnPath = checkoutSession.metadata?.returnPath;
         landing = isPageReturnPath(returnPath, pageId) ? returnPath : pagePath(pageId);
       }

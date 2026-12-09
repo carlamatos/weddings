@@ -164,7 +164,7 @@ export default function DomainForm({
               style={{ flex: '1 1 240px', padding: '10px 14px', borderRadius: 8, border: '1px solid #D8D3CE', fontSize: 14, color: '#241F2B', fontFamily: 'system-ui', background: '#fff' }}
             />
             <button type="submit" style={{ padding: '10px 20px', borderRadius: 8, border: 'none', background: '#241F2B', color: '#fff', fontSize: 14, fontWeight: 500, cursor: 'pointer' }}>
-              <PlusLock />{d.domainDomainForm.connectDomain}
+              <PlusLock section="/domain" />{d.domainDomainForm.connectDomain}
             </button>
           </div>
         </form>

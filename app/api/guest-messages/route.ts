@@ -8,17 +8,19 @@ import { clientIp, overRateLimit } from '@/app/lib/rate-limit';
 import { ensureLiveTables } from '@/app/lib/live-db';
 import { areGuestMessagesOn, GUEST_MESSAGE_BODY_MAX, GUEST_MESSAGE_NAME_MAX } from '@/app/lib/guest-messages';
 import { fetchGuestMessages } from '@/app/lib/guest-messages-data';
+import { pageHasFeatureNow } from '@/app/lib/page-features';
 
 const HOUR_MS = 60 * 60 * 1000;
 const clean = (v: unknown, max: number) => (typeof v === 'string' ? v.replace(/\r\n/g, '\n').trim().slice(0, max) : '');
 
-// Guests post to the wall only on a Live Party page with messages switched on.
+// Guests post to the wall only with the Slideshow + Message Wall (Live Party, or
+// bought on its own) and messages switched on.
 async function wallOpen(pageId: number): Promise<boolean> {
   const [page, settings] = await Promise.all([
-    sql<{ plan_type: string | null }>`SELECT plan_type FROM user_page WHERE id = ${pageId} AND COALESCE(status, 'active') NOT IN ('inactive', 'suspended', 'draft') LIMIT 1`,
+    sql<{ id: number; plan_type: string | null }>`SELECT id, plan_type FROM user_page WHERE id = ${pageId} AND COALESCE(status, 'active') NOT IN ('inactive', 'suspended', 'draft') LIMIT 1`,
     fetchPageSettings(pageId),
   ]);
-  return page.rows[0]?.plan_type === 'paid' && areGuestMessagesOn(settings);
+  return !!page.rows[0] && areGuestMessagesOn(settings) && (await pageHasFeatureNow(page.rows[0], 'slideshow'));
 }
 
 // The wall for the slideshow and memories page (signed page token ?t=).

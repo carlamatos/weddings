@@ -190,7 +190,7 @@ export async function fetchCustomSections(pageId: number | string): Promise<Cust
 export async function fetchSponsors(pageId: number | string): Promise<Sponsor[]> {
   try {
     const data = await sql<Sponsor>`
-      SELECT id, user_page_id, image_url, image_bg, description, position FROM page_sponsors
+      SELECT id, user_page_id, image_url, image_bg, image_fill, description, position FROM page_sponsors
       WHERE user_page_id = ${pageId}
       ORDER BY position ASC, created_at ASC
     `;
@@ -222,12 +222,13 @@ export function registryProps(
 // only on a paid page.
 export async function fetchPlusContent(
   pageId: number | string,
-  isPaid: boolean,
+  // Sponsors unlocked: Live Party, or Sponsors bought on its own.
+  sponsorsUnlocked: boolean,
   settings: Record<string, string>,
 ): Promise<{ customSections: CustomSection[]; sponsors: Sponsor[] }> {
   const [customSections, sponsors] = await Promise.all([
     isSectionOn(settings, 'show_custom_sections') ? fetchCustomSections(pageId) : Promise.resolve([]),
-    isPaid && areSponsorsOn(settings) ? fetchSponsors(pageId) : Promise.resolve([]),
+    sponsorsUnlocked && areSponsorsOn(settings) ? fetchSponsors(pageId) : Promise.resolve([]),
   ]);
   return { customSections: customSections.filter(hasCustomSectionContent), sponsors };
 }

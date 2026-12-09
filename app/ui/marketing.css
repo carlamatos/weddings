@@ -750,6 +750,13 @@
 .marketing-page .mk-list li { font-size: 16px; line-height: 1.65; color: var(--ink); }
 .marketing-page .mk-list li::marker { color: var(--rose); }
 .marketing-page .mk-list--cols { display: grid; grid-template-columns: repeat(2, 1fr); column-gap: 32px; }
+.marketing-page .mk-eyebrow-gap, .marketing-page .eyebrow .mk-badge + .mk-badge { margin-left: 6px; }
+/* A feature sold on its own: its price, beside Live Party (feature pages). */
+.marketing-page .mk-only { display: flex; align-items: center; gap: 24px; flex-wrap: wrap; background: #FFF8F4; border: 1px solid #F0D9CF; border-radius: 14px; padding: 22px 26px; margin: 28px 0 8px; scroll-margin-top: 90px; }
+.marketing-page .mk-only > div { flex: 1 1 380px; }
+.marketing-page .mk-only h2 { font-size: 19px; font-weight: 600; color: var(--ink); margin: 0 0 6px; }
+.marketing-page .mk-only p { font-size: 15px; line-height: 1.65; color: var(--ink-soft); margin: 0; }
+.marketing-page .mk-only p a { color: var(--rose); }
 .marketing-page .mk-note { font-size: 14px !important; color: var(--ink-soft) !important; background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; margin: 20px 0 0 !important; }
 
 .marketing-page .mk-steps { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 18px; }
@@ -1330,3 +1337,35 @@
 .marketing-page a.mk-badge--link { text-decoration: none; }
 .marketing-page a.mk-badge--link:hover { background: var(--rose); color: #fff; }
 .marketing-page .mk-h2 a, .marketing-page .mk-compare th a { color: inherit; text-decoration-color: var(--rose); text-underline-offset: 4px; }
+
+/* ---------- premium themes (app/lib/premium-themes.ts) ---------- */
+/* "Premium · $9.99" over a premium theme's card */
+.marketing-page .theme-card { position: relative; }
+.premium-badge {
+  position: absolute; top: 12px; left: 12px; z-index: 3; pointer-events: none;
+  padding: 5px 11px; border-radius: 999px; font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
+  font-size: 11px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #fff;
+  background: linear-gradient(100deg, #7D5E2B, #B08D4F 50%, #7D5E2B); box-shadow: 0 4px 12px -4px rgba(61, 44, 18, 0.55);
+}
+/* The homepage band introducing a premium theme: its page on the left, what
+   it brings and its price on the right, on the theme's own aged paper. */
+.marketing-page .premium-feature {
+  display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: clamp(28px, 4vw, 56px); align-items: center;
+  margin: 8px 0 56px; padding: clamp(22px, 3.4vw, 44px);
+  background: linear-gradient(rgba(248, 239, 225, 0.55), rgba(248, 239, 225, 0.55)), url(/images/themes/heirloom/paper-light-tile.webp) center top / 100% auto repeat-y, #F8F3EA;
+  border: 1px solid #D9C08C; border-radius: 18px; position: relative;
+  box-shadow: 0 30px 60px -40px rgba(61, 44, 18, 0.5);
+}
+.marketing-page .premium-feature::before { content: ''; position: absolute; inset: 9px; border: 1px solid rgba(176, 141, 79, 0.35); border-radius: 12px; pointer-events: none; }
+.marketing-page .premium-feature-media { display: block; border-color: #D9C08C; box-shadow: 0 18px 36px -20px rgba(61, 44, 18, 0.55); }
+.marketing-page .premium-feature-eyebrow { margin: 0 0 6px; font-size: 12px; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: #7D5E2B; }
+.marketing-page .premium-feature-title { margin: 0 0 12px; font-family: 'Cormorant Garamond', Garamond, Georgia, serif; font-weight: 400; font-size: clamp(40px, 5vw, 60px); line-height: 1; color: #33281F; }
+.marketing-page .premium-feature-lead { margin: 0 0 16px; font-size: 16px; line-height: 1.65; color: #4A3D31; }
+.marketing-page .premium-feature-list { margin: 0 0 18px; padding: 0; list-style: none; display: grid; gap: 8px; }
+.marketing-page .premium-feature-list li { position: relative; padding-left: 22px; font-size: 15px; line-height: 1.5; color: #33281F; }
+.marketing-page .premium-feature-list li::before { content: '✦'; position: absolute; left: 0; top: 0; color: #B08D4F; font-size: 13px; }
+.marketing-page .premium-feature-price { margin: 0 0 18px; font-size: 15px; color: #4A3D31; }
+.marketing-page .premium-feature-price strong { font-size: 20px; color: #7D5E2B; }
+.marketing-page .premium-feature-actions { display: flex; gap: 12px; flex-wrap: wrap; }
+.marketing-page .premium-feature-note { margin: 12px 0 0; font-size: 13px; color: #6B5B4B; }
+@media (max-width: 860px) { .marketing-page .premium-feature { grid-template-columns: 1fr; } }

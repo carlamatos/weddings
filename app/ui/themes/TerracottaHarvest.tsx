@@ -374,7 +374,7 @@ export default function TerracottaHarvest({
 
       <Sec unit="livestream">
       {/* LIVE STREAM (Plus) */}
-      {isPaid && livestream && (
+      {livestream && (
         <>
           <div id="livestream" className="section-wide">
             <SectionText ctx={sectionTextCtx} k="livestream.eyebrow" className="section-label" fallback={t.livestreamLabel} />
@@ -510,7 +510,7 @@ export default function TerracottaHarvest({
 
       <Sec unit="sponsors">
       {/* SPONSORS (Plus) */}
-      {isPaid && sponsors && sponsors.length > 0 && (
+      {sponsors && sponsors.length > 0 && (
         <>
           <div className="section-wide">
             <SectionText ctx={sectionTextCtx} k="sponsors.eyebrow" className="section-label" fallback={t.sponsorsLabel} />
@@ -549,7 +549,7 @@ export default function TerracottaHarvest({
 
       <Sec unit="songs">
       {/* SONG REQUESTS */}
-      {isPaid && galleryToken && showSongRequests !== false && (
+      {galleryToken && (showSongRequests ?? isPaid) && (
         <>
           <BandDivider thin />
           <div className="section-tinted">

@@ -65,6 +65,8 @@ export function CustomSectionContent({
 }
 
 // A grid of sponsor cards: the logo or photo, then the short description.
+// A sponsor's image can fill the card (image_fill): edge to edge across the
+// top, cropped to fit (the whole card when there's no description).
 export function SponsorGrid({
   sponsors,
   cardStyle,
@@ -86,7 +88,7 @@ export function SponsorGrid({
         margin: align === 'center' ? '8px auto 0' : '8px 0 0',
       }}
     >
-      {sponsors.map((s) => (
+      {sponsors.map((s) => { const filled = !!(s.image_fill && s.image_url); return (
         <div
           key={s.id}
           style={{
@@ -101,9 +103,14 @@ export function SponsorGrid({
             justifyContent: 'center',
             gap: 14,
             ...cardStyle,
+            ...(filled ? { padding: 0, overflow: 'hidden', justifyContent: 'flex-start' } : {}),
           }}
         >
-          {s.image_url && (
+          {filled && (
+            // eslint-disable-next-line @next/next/no-img-element
+            <img src={s.image_url!} alt="" loading="lazy" style={{ display: 'block', width: '100%', height: s.description ? 160 : '100%', minHeight: 160, objectFit: 'cover', flex: s.description ? 'none' : '1 1 auto' }} />
+          )}
+          {s.image_url && !filled && (
             // The owner's background colour sits behind transparent logos.
             <div style={{ width: '100%', borderRadius: 8, background: s.image_bg ?? undefined, padding: s.image_bg ? 14 : 0 }}>
               {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -116,12 +123,12 @@ export function SponsorGrid({
             </div>
           )}
           {s.description && (
-            <p style={{ fontSize: 14, lineHeight: 1.6, margin: 0, whiteSpace: 'pre-line', ...textStyle }}>
+            <p style={{ fontSize: 14, lineHeight: 1.6, margin: 0, whiteSpace: 'pre-line', ...(filled ? { padding: '0 20px 22px' } : {}), ...textStyle }}>
               {s.description}
             </p>
           )}
         </div>
-      ))}
+      ); })}
     </div>
   );
 }

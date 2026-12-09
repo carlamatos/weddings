@@ -4,7 +4,7 @@ import type { RsvpTimelinePlan } from './saved-plans';
 // The saved RSVP timeline's steps, each with the dashboard screen where
 // it's done. Shared by the Timeline screen and the reminder emails.
 export const STEP_SCREENS: Record<string, { section: string; label: string }> = {
-  save: { section: '/invitations', label: 'Send save-the-dates' },
+  save: { section: '/invitations', label: 'Send save the dates' },
   invite: { section: '/invitations', label: 'Send your invitations' },
   reminder: { section: '/reminders', label: 'Set up reminder emails' },
   deadline: { section: '/guest-list', label: 'See who’s replied' },

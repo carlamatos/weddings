@@ -41,7 +41,7 @@ export const FEATURES: Feature[] = [
     h1: 'Design your invitation, then send it to every guest',
     lead:
       'Create an invitation that matches your event page’s theme — fonts, wording, colours and a background photo — then print it, save it as a PDF, or send it straight to your guest list by email, text message or WhatsApp. Every invitation links to your page, so guests RSVP in one tap.',
-    summary: 'Design a matching invitation and send it by email, text or WhatsApp.',
+    summary: 'Design a matching invitation, save the date and thank you card, and send them by email, text or WhatsApp.',
     highlights: [
       { title: 'Matches your page', text: 'The first design uses your theme’s colours and fonts. Change anything, or reset to the theme style in one click.' },
       { title: 'Email, text or WhatsApp', text: 'Email the designed invitation to the guests you tick, or send a ready-made text from your own phone.' },
@@ -59,6 +59,13 @@ export const FEATURES: Feature[] = [
           'Pick text and accent colours, a background colour, or upload a photo with an optional colour wash.',
           'Add a QR code that opens your event page, for printed invitations.',
           'Print it or save it as a PDF at 5×7 inches.',
+        ],
+      },
+      {
+        heading: 'A save the date and a thank you card to match',
+        paragraphs: [
+          'The same design makes all three cards. In the first step, choose **Invitation**, **Save the date** or **Thank you card**: the preview and the wording change to match. A save the date shows your event’s name, date and place with “Invitation to follow”. A thank you card carries your own message and a button to your photos.',
+          'Send each one the same way as the invitation, by email, text or WhatsApp, and see who received it in your guest list.',
         ],
       },
       {
@@ -84,7 +91,7 @@ export const FEATURES: Feature[] = [
     ],
     steps: [
       { title: 'Build your guest list', text: 'In your dashboard, open Guests & RSVPs and import or add your guests.', dashboard: '/dashboard/guest-list', linkLabel: 'Open Guests & RSVPs' },
-      { title: 'Design your invitation', text: 'Open Invite and, under Send personal invitations, adjust the fonts, wording, colours and background. Save your design.', dashboard: '/dashboard/invitations', linkLabel: 'Open Invite' },
+      { title: 'Design your invitation', text: 'Open Invite and, under Send personal invitations, choose an invitation, save the date or thank you card, then adjust the wording, fonts, colours and background. Save your design.', dashboard: '/dashboard/invitations', linkLabel: 'Open Invite' },
       { title: 'Send yourself a test', text: 'Click “Send me a test” to see the email in your own inbox.' },
       { title: 'Send it to your guests', text: 'Tick guests and click Email, or tap Text or WhatsApp next to a guest’s phone number.' },
       { title: 'Watch the RSVPs come in', text: 'Replies appear in Guests & RSVPs as guests answer on your page.' },
@@ -363,7 +370,7 @@ export const FEATURES: Feature[] = [
       { q: 'Can I paste an iframe embed code?', a: 'Yes. Paste the embed code from YouTube, Vimeo or Facebook and MyGala keeps only the video address from it.' },
       { q: 'Should I paste the link before the stream starts?', a: 'Yes. Most services give you the link when you schedule the stream. Add it ahead of time so it’s on your page when guests arrive.' },
       { q: 'Can I hide the live stream section?', a: 'Yes. Switch the section off in your dashboard at any time — for example, after the event — without deleting the link.' },
-      { q: 'Is the livestream section available on the free plan?', a: 'The Live Stream section is part of MyGala Live Party, a one-time payment that unlocks every premium feature for 12 months.' },
+      { q: 'Is the livestream section available on the free plan?', a: 'The Live Stream section is $5.99 CAD on its own, or part of MyGala Live Party, which unlocks every paid feature. Either way it’s a one-time payment for 12 months.' },
     ],
     cta: { title: 'Let everyone be part of the day', text: 'Create your event page and add your live stream in under a minute.' },
     related: ['event-reminder-emails', 'event-page-translations', 'guest-photo-qr-code'],
@@ -440,7 +447,7 @@ export const FEATURES: Feature[] = [
       { q: 'Do guests need an app to add photos?', a: 'No. Guests scan the QR code on the screen or on your table cards with their phone camera and upload photos from the browser, with no app and no account.' },
       { q: 'Can I remove a photo from the slideshow?', a: 'Yes. Delete it in Guest Photos in your dashboard and it leaves the slideshow within seconds, without restarting it.' },
       { q: 'How many photos can the slideshow play?', a: 'Every photo on your Guest Photo Wall — up to 500 with MyGala Live Party.' },
-      { q: 'Is the photo slideshow free?', a: 'The slideshow is part of MyGala Live Party, a one-time payment with no subscription. You can open it and try it before upgrading; only you can see it until your page is on Live Party.' },
+      { q: 'Is the photo slideshow free?', a: 'The slideshow and message wall are $9.99 CAD on their own, or part of MyGala Live Party: a one-time payment with no subscription. You can open it and try it before upgrading; only you can see it until your page is on Live Party.' },
       { q: 'Can people outside the venue open the slideshow?', a: 'The slideshow link shows the same photos as your Guest Photo Wall. If your page has a password, the slideshow asks for it too.' },
     ],
     cta: { title: 'Put the party on the big screen', text: 'Create your event page, switch on Guest Photos, and open the slideshow on any TV or projector.' },
@@ -582,7 +589,7 @@ export const FEATURES: Feature[] = [
       { q: 'What if I change my event date?', a: 'Reminders follow the date on your page. Update the date and the remaining reminders move with it.' },
       { q: 'Can guests stop receiving reminders?', a: 'Yes. Every reminder includes a one-click unsubscribe link.' },
       { q: 'Which email address are reminders sent from?', a: 'Reminders are sent by MyGala from no-reply@mygala.ca, with your event name and note in the email.' },
-      { q: 'Are reminders included in the free plan?', a: 'Event reminders are part of MyGala Live Party, a one-time payment — no monthly subscription.' },
+      { q: 'Are reminders included in the free plan?', a: 'Event reminders are $9.99 CAD on their own, or part of MyGala Live Party. Either way it’s a one-time payment, with no monthly subscription.' },
     ],
     cta: { title: 'Fewer no-shows, zero chasing', text: 'Create your event page, collect RSVPs, and let reminders go out on their own.' },
     related: ['event-page-translations', 'livestream', 'custom-sections'],
@@ -740,23 +747,23 @@ export const FEATURES: Feature[] = [
     seo: {
       title: 'RSVP Timeline with Email Reminders for Your Event',
       description:
-        'Save your RSVP dates from the free calculator and get an email on each one: save-the-dates, invitations, the RSVP deadline and the final count for your caterer.',
+        'Save your RSVP dates from the free calculator and get an email on each one: save the dates, invitations, the RSVP deadline and the final count for your caterer.',
       keywords: ['RSVP timeline', 'wedding RSVP timeline', 'when to send wedding invitations', 'RSVP deadline reminder', 'wedding planning timeline', 'final headcount reminder', 'wedding invitation timeline'],
     },
     eyebrow: 'RSVP timeline',
     h1: 'Your RSVP dates, with a reminder on each one',
     lead:
-      'The free RSVP deadline calculator works out when to send save-the-dates and invitations, when to set the RSVP deadline and when your caterer needs the final count. Click “Save to my MyGala” and those dates become a timeline in your dashboard, with an email on the morning of each step.',
+      'The free RSVP deadline calculator works out when to send save the dates and invitations, when to set the RSVP deadline and when your caterer needs the final count. Click “Save to my MyGala” and those dates become a timeline in your dashboard, with an email on the morning of each step.',
     summary: 'Every RSVP date from the free calculator, with an email reminder on the morning of each step.',
     highlights: [
-      { title: 'Every date worked out', text: 'Save-the-dates, invitations, a nudge for late replies, the RSVP deadline and the final count.' },
+      { title: 'Every date worked out', text: 'Save the dates, invitations, a nudge for late replies, the RSVP deadline and the final count.' },
       { title: 'An email on the day', text: 'A short reminder on the morning of each step, with a link to the screen where it’s done.' },
       { title: 'Moves with your event', text: 'Change your event date and the timeline offers to move every step with it.' },
     ],
     screenshot: {
       src: '/images/features/rsvp-timeline-reminders.webp',
-      alt: 'The MyGala RSVP timeline: the RSVP deadline and next step at the top, then dated steps from sending save-the-dates and invitations to the final count for the caterer, each with a link to the screen where it’s done',
-      caption: 'The timeline: every date from save-the-dates to the final count, with a reminder email on each one.',
+      alt: 'The MyGala RSVP timeline: the RSVP deadline and next step at the top, then dated steps from sending save the dates and invitations to the final count for the caterer, each with a link to the screen where it’s done',
+      caption: 'The timeline: every date from save the dates to the final count, with a reminder email on each one.',
       width: 900,
       height: 1072,
     },
@@ -764,7 +771,7 @@ export const FEATURES: Feature[] = [
       {
         heading: 'From calculator to timeline',
         paragraphs: [
-          'Enter your event date and the kind of event in the RSVP deadline calculator, and it lays out every date that matters: when to send save-the-dates, when to send invitations, when to remind guests who haven’t replied, the RSVP deadline, when to finish your seating chart, and when to give the final count to your caterer and venue.',
+          'Enter your event date and the kind of event in the RSVP deadline calculator, and it lays out every date that matters: when to send save the dates, when to send invitations, when to remind guests who haven’t replied, the RSVP deadline, when to finish your seating chart, and when to give the final count to your caterer and venue.',
           'Click “Save to my MyGala” and the dates are saved to your event page as a timeline. New to MyGala? Sign up for free and the plan is waiting for you in your dashboard.',
         ],
       },
@@ -791,7 +798,7 @@ export const FEATURES: Feature[] = [
       { title: 'Tick off each step', text: 'Mark each step done as you go. Its reminder won’t be sent.' },
     ],
     faqs: [
-      { q: 'When should I send wedding invitations?', a: 'Send invitations about eight weeks before the wedding (twelve for a destination wedding), and save-the-dates about six months ahead (nine for a destination wedding). The free RSVP deadline calculator works out the exact dates for your event.' },
+      { q: 'When should I send wedding invitations?', a: 'Send invitations about eight weeks before the wedding (twelve for a destination wedding), and save the dates about six months ahead (nine for a destination wedding). The free RSVP deadline calculator works out the exact dates for your event.' },
       { q: 'When should the RSVP deadline be?', a: 'A few days before your caterer or venue needs the final count, which is usually one to three weeks before the event. That leaves time to chase late replies. The calculator works it out from the date your caterer gives you.' },
       { q: 'How do I get reminders for my RSVP dates?', a: 'Click “Save to my MyGala” under the RSVP deadline calculator and save the dates to your event page. MyGala emails you on the morning of each step.' },
       { q: 'Is the RSVP timeline free?', a: 'Yes. The calculator, the timeline and the reminder emails are free with every MyGala event page.' },
@@ -897,7 +904,7 @@ export const FEATURES: Feature[] = [
     summary: 'Add up to three sections of your own, plus Sponsors and Registry.',
     highlights: [
       { title: 'Your own sections', text: 'Up to three custom sections, each with a title and any mix of text and images.' },
-      { title: 'Sponsors', text: 'Thank up to 30 sponsors with their logo and a short description.' },
+      { title: 'Sponsors', text: 'Thank up to 30 sponsors with their logo or a photo, shown whole or filling the card, and a short description.' },
       { title: 'Registry', text: 'Link to your gift registry or wish list, with your own message about gifts.' },
     ],
     blocks: [
@@ -944,7 +951,7 @@ export const FEATURES: Feature[] = [
       { q: 'Where do custom sections appear on my page?', a: 'Right after your date and location. Sponsors appear after the gallery, and the registry has its own section.' },
       { q: 'Can I add images to a custom section?', a: 'Yes. Upload images and place them between paragraphs in any order.' },
       { q: 'Can I hide a section temporarily?', a: 'Yes. Each section type has a show/hide switch, so you can prepare content before revealing it.' },
-      { q: 'Are custom sections included in the free plan?', a: 'Yes. Custom sections and the registry are free on every page. Sponsors are part of MyGala Live Party, a one-time payment.' },
+      { q: 'Are custom sections included in the free plan?', a: 'Yes. Custom sections and the registry are free on every page. Sponsors are $5.99 CAD on their own, or part of MyGala Live Party: a one-time payment.' },
     ],
     cta: { title: 'Answer guests’ questions before they ask', text: 'Create your event page and add the sections your event needs.' },
     related: ['event-templates', 'guest-photo-qr-code', 'custom-domain'],
@@ -1158,7 +1165,7 @@ export const FEATURES: Feature[] = [
       },
     ],
     steps: [
-      { title: 'Upgrade your page to Live Party', text: 'Password protection is part of MyGala Live Party — a one-time payment, no subscription.' },
+      { title: 'Get Password Protection or Live Party', text: 'Password protection is $9.99 CAD on its own, or part of MyGala Live Party. Either way it’s a one-time payment, with no subscription.' },
       { title: 'Open Password', text: 'In your dashboard, choose Password in the left menu.', dashboard: '/dashboard/password', linkLabel: 'Open Password' },
       { title: 'Set a password', text: 'Choose a password that’s easy to share and type — at least 4 characters — and switch protection on.' },
       { title: 'Share it with your link', text: 'Add the password to your invitations, next to your page’s link.' },
@@ -1170,7 +1177,7 @@ export const FEATURES: Feature[] = [
       { q: 'What happens if I change the password?', a: 'Everyone is asked for the new password the next time they open your page.' },
       { q: 'Does it work with my custom domain?', a: 'Yes. Protection applies to your page at its mygala.ca address and on your own domain.' },
     ],
-    cta: { title: 'Share your event only with your guests', text: 'Create your event page, upgrade to Live Party, and switch on password protection.' },
+    cta: { title: 'Share your event only with your guests', text: 'Create your event page, get Password Protection on its own or with Live Party, and switch it on.' },
     related: ['custom-domain', 'invitations', 'guest-photo-qr-code'],
   },
 
@@ -1233,9 +1240,9 @@ export const FEATURES: Feature[] = [
       { q: 'Is HTTPS included?', a: 'Yes. MyGala issues a free SSL certificate for your domain once the DNS records are verified.' },
       { q: 'Will my MyGala link stop working?', a: 'No. Your mygala.ca link keeps working, and share links switch to your domain once it’s active.' },
       { q: 'Can I use a subdomain like party.mydomain.com?', a: 'The dashboard is set up for a root domain and its www version. Contact us if you need a different setup.' },
-      { q: 'What happens to my domain if my Live Party term ends?', a: 'Your page stays live at its mygala.ca address. Extend Live Party to bring your custom domain back.' },
+      { q: 'What happens to my domain when my 12 months end?', a: 'Your page stays live at its mygala.ca address. Get Custom Domain again, on its own ($9.99 CAD) or with Live Party, to bring your domain back.' },
     ],
-    cta: { title: 'Give your event its own address', text: 'Create your page, upgrade to Live Party, and connect your domain in minutes.' },
+    cta: { title: 'Give your event its own address', text: 'Create your page, get Custom Domain on its own ($9.99 CAD) or with Live Party, and connect your domain in minutes.' },
     related: ['guest-photo-qr-code', 'event-templates', 'custom-sections'],
   },
 ];

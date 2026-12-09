@@ -219,7 +219,7 @@ const PHOTO_WASH: Partial<Record<string, number>> = { love: 0.85, 'fun-party': 0
 // The framed wedding designs: a frame (and a divider to go with it) from the
 // same line-art set, chosen for each theme's mood.
 const FRAMED: Partial<Record<string, Partial<InvitationLook>>> = {
-  'the-day': { headingFont: 'great-vibes', bodyFont: 'cormorant', divider: 'flourish-7', frame: 'wedding-ribbon' }, // Looped ribbon
+  'the-day': { headingFont: 'great-vibes', bodyFont: 'cormorant', divider: 'flourish-7', frame: 'wedding-dotted-rule' }, // Looped ribbon divider; a fine frame with corner dots
   love: { divider: 'flourish-17', frame: 'wedding-floral' }, // Dotted scroll
   nature: { background: { kind: 'color', color: '#F4F1EA', imageUrl: '', overlay: false, overlayColor: '#000000', overlayOpacity: 0 }, divider: 'flourish-21', frame: 'wedding-arch' }, // Swash
   'wild-flores': { divider: 'flourish-8', frame: 'wedding-floral' }, // Scroll line

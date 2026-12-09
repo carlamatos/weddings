@@ -22,7 +22,7 @@ export const BUDGET_CATEGORIES: BudgetCategory[] = [
   { id: 'planner', label: 'Planner or coordinator', share: 3, covers: 'Full planner or a day-of coordinator', color: '#6F86A6' },
   { id: 'rings', label: 'Wedding rings', share: 3, covers: 'Both wedding bands', color: '#A7B6CB' },
   { id: 'cake', label: 'Cake and desserts', share: 2, covers: 'Wedding cake, dessert table and late-night snacks', color: '#8E6C8A' },
-  { id: 'paper', label: 'Invitations and stationery', share: 2, covers: 'Save-the-dates, invitations, postage, signs and menus', color: '#C2A9BF' },
+  { id: 'paper', label: 'Invitations and stationery', share: 2, covers: 'Save the dates, invitations, postage, signs and menus', color: '#C2A9BF' },
   { id: 'transport', label: 'Transportation', share: 2, covers: 'Car for the couple and guest shuttles', color: '#9C8C7A' },
   { id: 'favours', label: 'Favours and gifts', share: 2, covers: 'Guest favours and gifts for the wedding party and parents', color: '#CDBFAE' },
   { id: 'ceremony', label: 'Officiant and licence', share: 1, covers: 'Officiant’s fee, marriage licence and ceremony fees', color: '#5E5A66' },

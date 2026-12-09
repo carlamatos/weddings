@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { PremiumBadge } from '@/app/ui/marketing/premium-badge';
 import type { Metadata } from 'next';
 import { appHref } from '@/app/lib/app-url';
 import { EVENT_TYPES } from '@/app/lib/marketing/events';
@@ -35,7 +36,8 @@ export default function EventsIndex() {
           <h1 className="mk-h1">An event website for every occasion</h1>
           <p className="mk-lead">
             Weddings, birthdays, baby showers, conferences, galas, holiday parties and neighbourhood get-togethers: pick a theme
-            made for your kind of event. Every theme is free and includes every feature, and you can switch at any time.
+            made for your kind of event. Every theme includes every feature, and you can switch at any time. Almost all are free;
+            our premium themes add a full matching set of invitations and printables.
           </p>
           <div className="mk-cta-row">
             <Link href={appHref('/register')} className="btn-primary">Create your free event page</Link>
@@ -55,6 +57,7 @@ export default function EventsIndex() {
             <div className="theme-grid">
               {themeCardsFor(type.category).map((t) => (
                 <a key={t.slug} href={`/themes/${t.slug}`} target="_blank" rel="noopener noreferrer" className="theme-card" style={{ textDecoration: 'none' }}>
+                  <PremiumBadge slug={t.slug} />
                   <ThemePagePicture slug={t.slug} />
                   <div className="theme-info">
                     <h3 className="theme-name">{t.name}</h3>

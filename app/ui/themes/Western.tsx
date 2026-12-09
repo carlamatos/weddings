@@ -447,7 +447,7 @@ export default function Western({
   const hasGallery = !!editSlots?.gallery || gallery.length > 0;
   const hasRegistry = !!(registryDescription || registryButtonLink);
   const hasPhotos = !!galleryToken && showGuestPhotos !== false;
-  const hasSongs = !!(isPaid && galleryToken && showSongRequests !== false);
+  const hasSongs = !!(galleryToken && (showSongRequests ?? isPaid));
 
   // The menu lists only the sections this page shows.
   const menu = [
@@ -582,7 +582,7 @@ export default function Western({
 
         <Sec unit="livestream">
         {/* LIVE STREAM (Plus) */}
-        {isPaid && livestream && (
+        {livestream && (
           <section id="livestream" className="section section-hay section-center">
             <Reveal className="wrap-wide">
               <SectionText ctx={sectionTextCtx} k="livestream.eyebrow" className="eyebrow" fallback={t.livestreamLabel} />
@@ -723,7 +723,7 @@ export default function Western({
 
         <Sec unit="sponsors">
         {/* SPONSORS (Plus) */}
-        {isPaid && sponsors && sponsors.length > 0 && (
+        {sponsors && sponsors.length > 0 && (
           <section className="section section-center">
             <Reveal className="wrap-wide">
               <SectionText ctx={sectionTextCtx} k="sponsors.eyebrow" className="eyebrow" fallback={t.sponsorsLabel} />

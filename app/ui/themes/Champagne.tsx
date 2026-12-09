@@ -720,7 +720,7 @@ export default function Champagne({
 
       <Sec unit="livestream">
       {/* LIVE STREAM (Plus) */}
-      {isPaid && livestream && (
+      {livestream && (
         <section id="livestream" className="section bg-linen section-center">
           <Reveal className="wrap-wide">
             <SectionText ctx={sectionTextCtx} k="livestream.eyebrow" className="eyebrow" fallback={t.livestreamLabel} />
@@ -796,7 +796,7 @@ export default function Champagne({
 
       <Sec unit="sponsors">
       {/* SPONSORS (Plus) */}
-      {isPaid && sponsors && sponsors.length > 0 && (
+      {sponsors && sponsors.length > 0 && (
         <section className="section bg-ivory section-center">
           <Reveal className="wrap-wide">
             <SectionText ctx={sectionTextCtx} k="sponsors.eyebrow" className="eyebrow" fallback={t.sponsorsLabel} />
@@ -831,7 +831,7 @@ export default function Champagne({
 
       <Sec unit="songs">
       {/* SONG REQUESTS — sand */}
-      {isPaid && galleryToken && showSongRequests !== false && (
+      {galleryToken && (showSongRequests ?? isPaid) && (
         <section className="section bg-sand song-section section-center">
           <GoldDust />
           <Reveal className="wrap">

@@ -1,4 +1,5 @@
 import { sql } from '@vercel/postgres';
+import { THANK_YOU_SETTING } from './thank-you';
 import { moneyRequestSignals, scamSignalsIn, type ScamSignal } from './scam-check';
 import { superAdminEmails } from './admin-notify';
 import { INVITATION_SETTING } from './invitation';
@@ -61,6 +62,7 @@ async function pageSignals(pageId: number): Promise<{ page: PageText; signals: S
     if (name.startsWith('text:')) fields.push({ label: 'Section text', text: value });
     else if (/^hero_btn_[a-z]+_label$/.test(name)) fields.push({ label: 'Banner button', text: value });
     else if (name.startsWith('livestream_')) fields.push({ label: 'Livestream', text: value });
+    else if (name === THANK_YOU_SETTING) fields.push({ label: 'Thank-you message', text: value });
   }
   try {
     const design = JSON.parse(settings[INVITATION_SETTING] ?? 'null') as Record<string, unknown> | null;

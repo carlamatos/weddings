@@ -33,7 +33,7 @@ export const PLUS_FEATURES: Record<string, PlusFeature> = {
 // personal use"), add its product ID to STRIPE_PRODUCTS in
 // app/lib/page-features.ts, and gate the feature with pageHasFeature
 // instead of the page's plan alone.
-export type FeatureKey = 'find_your_table';
+export type FeatureKey = 'find_your_table' | 'sponsors' | 'reminders' | 'slideshow' | 'song_requests' | 'livestream' | 'password' | 'custom_domain';
 export type SoldFeature = {
   key: FeatureKey;
   // Price before tax, in PLAN_CURRENCY (CAD): what checkout charges.
@@ -52,9 +52,51 @@ export const SOLD_FEATURES: Record<string, SoldFeature> = {
     name: 'Find Your Table', href: '/features/find-your-table',
     summary: 'A QR code seating chart: guests scan a sign at the entrance, type their name and see their table.',
   },
+  '/slideshow': {
+    key: 'slideshow', price: 9.99, productName: 'MyGala Photo Slideshow + Message Wall',
+    name: 'Photo Slideshow + Message Wall', href: '/features/live-photo-slideshow',
+    summary: 'Guests’ photos and messages play as a live slideshow on any screen at your event.',
+  },
+  // The same purchase as the slideshow: the messages rotate on it.
+  '/messages': {
+    key: 'slideshow', price: 9.99, productName: 'MyGala Photo Slideshow + Message Wall',
+    name: 'Photo Slideshow + Message Wall', href: '/features/live-photo-slideshow',
+    summary: 'Guests’ photos and messages play as a live slideshow on any screen at your event.',
+  },
+  '/reminders': {
+    key: 'reminders', price: 9.99, productName: 'MyGala Event Reminders',
+    name: 'Event Reminders', href: '/features/event-reminder-emails',
+    summary: 'Reminder emails go out to your guests before the event, on the schedule you set.',
+  },
+  '/password': {
+    key: 'password', price: 9.99, productName: 'MyGala Password Protection',
+    name: 'Password Protection', href: '/features/password-protection',
+    summary: 'Only guests with the password can open your event page.',
+  },
+  '/domain': {
+    key: 'custom_domain', price: 9.99, productName: 'MyGala Custom Domain',
+    name: 'Custom Domain', href: '/features/custom-domain',
+    summary: 'Your event page on your own domain, like ourwedding.com.',
+  },
+  '/sponsors': {
+    key: 'sponsors', price: 5.99, productName: 'MyGala Sponsors',
+    name: 'Sponsors', href: '/live-party',
+    summary: 'Thank the people and businesses supporting your event, with their logos on your page.',
+  },
+  '/song-requests': {
+    key: 'song_requests', price: 5.99, productName: 'MyGala Song Requests',
+    name: 'Song Requests', href: '/live-party',
+    summary: 'Guests request and vote for songs on your page, and your DJ gets the queue.',
+  },
+  '/livestream': {
+    key: 'livestream', price: 5.99, productName: 'MyGala Live Stream',
+    name: 'Live Stream', href: '/features/livestream',
+    summary: 'Your live stream on your event page, for guests who can’t be there.',
+  },
 };
-// The features sold on their own, in order, for the public pages.
-export const SOLD_FEATURE_LIST: SoldFeature[] = Object.values(SOLD_FEATURES);
+// The features sold on their own, in order, for the public pages (once each:
+// the slideshow and the message wall are one purchase).
+export const SOLD_FEATURE_LIST: SoldFeature[] = Object.values(SOLD_FEATURES).filter((f, i, all) => all.findIndex((g) => g.key === f.key) === i);
 export const isFeatureKey = (v: unknown): v is FeatureKey =>
   Object.values(SOLD_FEATURES).some((f) => f.key === v);
 export function soldFeatureByKey(key: FeatureKey): SoldFeature & { section: string } {
@@ -67,6 +109,9 @@ export function soldFeatureByKey(key: FeatureKey): SoldFeature & { section: stri
 export function pageHasFeature(page: { plan_type?: string | null }, features: readonly string[], key: FeatureKey): boolean {
   return page.plan_type === 'paid' || features.includes(key);
 }
+// The dashboard sections a purchase unlocks (the slideshow's covers Messages too).
+export const sectionsOfFeature = (key: FeatureKey): string[] =>
+  Object.entries(SOLD_FEATURES).filter(([, f]) => f.key === key).map(([section]) => section);
 // The same for a dashboard section: true for a section bought on its own.
 export function sectionUnlocked(paid: boolean, features: readonly string[], section: string): boolean {
   const sold = SOLD_FEATURES[section];

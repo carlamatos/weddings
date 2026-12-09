@@ -4,7 +4,8 @@ import type { Metadata } from 'next';
 import { appHref } from '@/app/lib/app-url';
 import { FEATURES, getFeature } from '@/app/lib/marketing/features';
 import { breadcrumbJsonLd, faqPageJsonLd, marketingMetadata, videoObjectJsonLd, webPageJsonLd } from '@/app/lib/marketing/seo';
-import { PLAN_PRICE_PLUS_TAX } from '@/app/lib/plans';
+import { PLAN_CURRENCY, PLAN_PRICE_PLUS_TAX, PLAN_TERM_MONTHS } from '@/app/lib/plans';
+import { featurePriceLabel, SOLD_FEATURE_LIST } from '@/app/lib/plus-features';
 import MarketingShell from '@/app/ui/marketing/marketing-shell';
 import { Breadcrumbs } from '@/app/ui/marketing/breadcrumbs';
 import { Blocks, FeatureCards, FinalCta, Steps } from '@/app/ui/marketing/content-blocks';
@@ -28,6 +29,9 @@ export default async function FeaturePage({ params }: { params: Promise<{ slug: 
   const feature = getFeature((await params).slug);
   if (!feature) notFound();
   const path = `/features/${feature.slug}`;
+  // A Live Party feature also sold on its own (app/lib/plus-features.ts SOLD_FEATURES).
+  const sold = SOLD_FEATURE_LIST.find((f) => f.href === path);
+  const soldPrice = sold ? featurePriceLabel(sold, PLAN_CURRENCY) : '';
   const crumbs = [
     { name: 'Home', path: '/' },
     { name: 'Features', path: '/features' },
@@ -49,6 +53,7 @@ export default async function FeaturePage({ params }: { params: Promise<{ slug: 
             {feature.plan === 'Free'
               ? <span className="mk-badge mk-badge--free">Free on every plan</span>
               : <Link href="/live-party" className="mk-badge mk-badge--link">Live Party feature</Link>}
+            {sold && <a href="#on-its-own" className="mk-badge mk-badge--link">or {soldPrice} on its own</a>}
           </p>
           <h1 className="mk-h1">{feature.h1}</h1>
           <p className="mk-lead">{feature.lead}</p>
@@ -75,6 +80,19 @@ export default async function FeaturePage({ params }: { params: Promise<{ slug: 
           ))}
         </div>
 
+        {sold && (
+          <section className="mk-only" id="on-its-own" aria-labelledby="on-its-own-title">
+            <div>
+              <h2 id="on-its-own-title">Only need {sold.name}?</h2>
+              <p>
+                Get it on its own for <strong>{soldPrice} + tax</strong>: one payment for one event page, for {PLAN_TERM_MONTHS} months, with no subscription.
+                {' '}Or get every paid feature with <Link href="/live-party">Live Party</Link> ({PLAN_PRICE_PLUS_TAX}). If you upgrade later, what you paid for {sold.name} comes off.
+              </p>
+            </div>
+            <Link href={appHref(`/register${feature.signup?.query ?? ''}`)} className="btn-primary">Get started free</Link>
+          </section>
+        )}
+
         {feature.video && <FeatureVideo video={feature.video} />}
 
         {feature.screenshot && <ZoomableScreenshot shot={feature.screenshot} />}
@@ -85,7 +103,13 @@ export default async function FeaturePage({ params }: { params: Promise<{ slug: 
           <section className="mk-block" id="how-to">
             <h2 className="mk-h2">How to set it up</h2>
             <Steps steps={feature.steps} />
-            {feature.plan === 'Live Party' && (
+            {feature.plan === 'Live Party' && sold && (
+              <p className="mk-note">
+                Set it all up for free, then get {sold.name} on its own for {soldPrice} + tax, or with every paid feature in <Link href="/live-party">MyGala Live Party</Link> ({PLAN_PRICE_PLUS_TAX}).
+                {' '}One payment per event page, for {PLAN_TERM_MONTHS} months. No subscription. <Link href="/pricing">Compare plans</Link>.
+              </p>
+            )}
+            {feature.plan === 'Live Party' && !sold && (
               <p className="mk-note">
                 {feature.navLabel} is part of <Link href="/live-party">MyGala Live Party</Link>: a one-time payment of {PLAN_PRICE_PLUS_TAX} per event page that unlocks every
                 premium feature for 12 months. No subscription. <Link href="/pricing">Compare plans</Link>.

@@ -5,6 +5,7 @@ import QRCode from 'qrcode';
 
 import { useDashText } from '@/app/ui/dashboard/dash-text';
 import { fill } from '@/app/lib/dash-text/fill';
+import type { SignLook } from '@/app/lib/sign-looks';
 const inputStyle: React.CSSProperties = {
   padding: '9px 12px', border: '1px solid #EDE8E3', borderRadius: 8, fontSize: 14,
   fontFamily: 'inherit', color: '#241F2B', outline: 'none', width: '100%', boxSizing: 'border-box',
@@ -27,7 +28,7 @@ function escapeHtml(value: string): string {
 
 // A printable QR code that opens the page's Guest Photos section, for hosts
 // to put on the tables.
-export function PhotoQrCard({ uploadUrl, heading, sectionOn }: { uploadUrl: string; heading: string; sectionOn: boolean }) {
+export function PhotoQrCard({ uploadUrl, heading, sectionOn, look }: { uploadUrl: string; heading: string; sectionOn: boolean; look?: SignLook }) {
   const d = useDashText();
   return (
     <QrSignCard
@@ -42,6 +43,7 @@ export function PhotoQrCard({ uploadUrl, heading, sectionOn }: { uploadUrl: stri
       fileName="photo-upload-qr-code.png"
       defaultLayout="four"
       idPrefix="qr"
+      look={look}
     />
   );
 }
@@ -58,11 +60,13 @@ type QrSignProps = {
   fileName: string;
   defaultLayout: Layout;
   idPrefix: string; // unique per screen, for the form labels
+  // The page's theme dresses the sign (app/lib/sign-looks.ts); unset = the plain sign.
+  look?: SignLook;
 };
 
 // A printable QR sign. Printing renders the cards into a hidden iframe so
 // the dashboard itself never ends up on paper.
-export function QrSignCard({ url: uploadUrl, heading, sectionOn, title: cardTitle, intro, offWarning, defaultMessage, how, fileName, defaultLayout, idPrefix }: QrSignProps) {
+export function QrSignCard({ url: uploadUrl, heading, sectionOn, title: cardTitle, intro, offWarning, defaultMessage, how, fileName, defaultLayout, idPrefix, look }: QrSignProps) {
   const d = useDashText();
   const [title, setTitle] = useState(heading);
   const [message, setMessage] = useState(defaultMessage);
@@ -72,10 +76,10 @@ export function QrSignCard({ url: uploadUrl, heading, sectionOn, title: cardTitl
   const frameRef = useRef<HTMLIFrameElement>(null);
 
   useEffect(() => {
-    QRCode.toString(uploadUrl, { type: 'svg', errorCorrectionLevel: 'M', margin: 1, color: { dark: '#241F2B', light: '#FFFFFF' } })
+    QRCode.toString(uploadUrl, { type: 'svg', errorCorrectionLevel: 'M', margin: 1, color: { dark: look?.ink ?? '#241F2B', light: look?.qrBackground ?? '#FFFFFF' } })
       .then(setSvg)
       .catch(() => setError(true));
-  }, [uploadUrl]);
+  }, [uploadUrl, look]);
 
   // Shown under the code for anyone whose camera won't scan it.
   const displayUrl = uploadUrl.replace(/^https?:\/\//, '').replace(/#.*$/, '');
@@ -92,7 +96,7 @@ export function QrSignCard({ url: uploadUrl, heading, sectionOn, title: cardTitl
         <p class="url">${escapeHtml(displayUrl)}</p>
       </div>`;
     const cards = layout === 'four' ? card.repeat(4) : card;
-    const doc = `<!doctype html><html><head><meta charset="utf-8"><title>${escapeHtml(title || cardTitle)}</title>
+    const doc = look ? themedSignDoc(look, layout, title.trim() || cardTitle, title.trim(), message.trim(), svg, how, displayUrl) : `<!doctype html><html><head><meta charset="utf-8"><title>${escapeHtml(title || cardTitle)}</title>
       <style>
         @page { margin: 0.4in; }
         * { box-sizing: border-box; }
@@ -114,8 +118,13 @@ export function QrSignCard({ url: uploadUrl, heading, sectionOn, title: cardTitl
       </style></head><body><div class="sheet ${layout}">${cards}</div></body></html>`;
     frame.onload = () => {
       frame.onload = null;
-      frame.contentWindow?.focus();
-      frame.contentWindow?.print();
+      const win = frame.contentWindow;
+      // A themed sign waits for its fonts, so the script title prints in its own lettering.
+      const ready = win?.document.fonts?.ready ?? Promise.resolve();
+      Promise.race([ready, new Promise((r) => setTimeout(r, 2500))]).then(() => {
+        win?.focus();
+        win?.print();
+      });
     };
     frame.srcdoc = doc;
   }
@@ -144,6 +153,9 @@ export function QrSignCard({ url: uploadUrl, heading, sectionOn, title: cardTitl
       )}
 
       <div style={{ display: 'flex', flexWrap: 'wrap', gap: 24, alignItems: 'flex-start' }}>
+        {look ? (
+          <ThemedSignPreview look={look} title={title.trim()} message={message.trim()} svg={svg} error={error} displayUrl={displayUrl} errorText={d.photoQrCard.couldnTCreateTheQr} label={fill(d.photoQrCard.qrCodeFor, { uploadUrl })} />
+        ) : (
         <div
           style={{ width: 200, flexShrink: 0, border: '1px solid #EDE8E3', borderRadius: 10, padding: 16, textAlign: 'center', background: '#fff', fontFamily: 'Georgia, serif', color: '#241F2B' }}
         >
@@ -158,6 +170,7 @@ export function QrSignCard({ url: uploadUrl, heading, sectionOn, title: cardTitl
           )}
           <p style={{ fontSize: 9, color: '#6B6470', margin: '8px 0 0', fontFamily: 'system-ui, sans-serif', overflowWrap: 'anywhere' }}>{displayUrl}</p>
         </div>
+        )}
 
         <div style={{ flex: '1 1 260px', minWidth: 0 }}>
           <label style={labelStyle} htmlFor={`${idPrefix}-title`}>{d.photoQrCard.title}</label>
@@ -193,4 +206,78 @@ export function QrSignCard({ url: uploadUrl, heading, sectionOn, title: cardTitl
       <iframe ref={frameRef} title={d.photoQrCard.printableQrCode} aria-hidden="true" tabIndex={-1} style={{ position: 'fixed', right: 0, bottom: 0, width: 0, height: 0, border: 0 }} />
     </section>
   );
+}
+
+// The theme's sign on screen: its paper, its divider and lettering, the words
+// and the code in the paper's own space.
+// Also shown on a premium theme's demo (app/ui/themes/matching-set-view.tsx).
+export function ThemedSignPreview({ look, title, message, svg, error, displayUrl, errorText, label }: { look: SignLook; title: string; message: string; svg: string; error: boolean; displayUrl: string; errorText: string; label: string }) {
+  const b = look.box;
+  return (
+    <div style={{ width: 220, flexShrink: 0, aspectRatio: '5 / 7', position: 'relative', background: `url(${look.paper}) center / 100% 100% no-repeat`, boxShadow: '0 10px 24px -12px rgba(36,31,43,0.45)', color: look.ink, containerType: 'inline-size' }}>
+      <link rel="stylesheet" href={look.fontsHref} />
+      <div style={{ position: 'absolute', top: `${b.top}%`, right: `${b.right}%`, bottom: `${b.bottom}%`, left: `${b.left}%`, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', textAlign: 'center', gap: '1.6cqw' }}>
+        {title && <p style={{ fontFamily: look.titleFont, color: look.accent, fontSize: '10cqw', lineHeight: 1.1, margin: 0, overflowWrap: 'anywhere' }}>{title}</p>}
+        {look.divider && (
+          // eslint-disable-next-line @next/next/no-img-element
+          <img src={look.divider} alt="" style={{ width: '64%', height: 'auto', display: 'block' }} />
+        )}
+        {message && <p style={{ fontFamily: look.bodyFont, fontStyle: 'italic', fontSize: '5.6cqw', lineHeight: 1.25, margin: '0 0 4cqw', overflowWrap: 'anywhere' }}>{message}</p>}
+        {error ? (
+          <p style={{ fontSize: 11, color: '#B91C1C', margin: 0 }}>{errorText}</p>
+        ) : svg ? (
+          <div aria-label={label} role="img" style={{ width: '52%', aspectRatio: '1', padding: '2cqw', background: look.qrBackground, outline: `1px solid ${look.accent}`, outlineOffset: '1cqw' }} dangerouslySetInnerHTML={{ __html: svg }} />
+        ) : (
+          <div style={{ width: '52%', aspectRatio: '1', background: look.qrBackground }} />
+        )}
+        <p style={{ fontFamily: look.bodyFont, fontSize: '3.6cqw', margin: 0, overflowWrap: 'anywhere', opacity: 0.85 }}>{displayUrl}</p>
+      </div>
+    </div>
+  );
+}
+
+// The printed sheet for a themed sign: each card on the theme's paper (5 : 7),
+// the words and the code inside the paper's frame, in the theme's lettering.
+function themedSignDoc(look: SignLook, layout: Layout, docTitle: string, title: string, message: string, svg: string, how: string, displayUrl: string): string {
+  const abs = (path: string) => (path.startsWith('/') ? `${window.location.origin}${path}` : path);
+  const b = look.box;
+  const card = `
+    <div class="card">
+      <div class="inner">
+        ${title ? `<h1>${escapeHtml(title)}</h1>` : ''}
+        ${look.divider ? `<img class="divider" src="${escapeHtml(abs(look.divider))}" alt="">` : ''}
+        ${message ? `<p class="msg">${escapeHtml(message)}</p>` : ''}
+        <div class="qr">${svg}</div>
+        <p class="how">${escapeHtml(how)}</p>
+        <p class="url">${escapeHtml(displayUrl)}</p>
+      </div>
+    </div>`;
+  const cards = layout === 'four' ? card.repeat(4) : card;
+  return `<!doctype html><html><head><meta charset="utf-8"><title>${escapeHtml(docTitle)}</title>
+    <link rel="stylesheet" href="${escapeHtml(look.fontsHref)}">
+    <style>
+      @page { margin: 0.35in; }
+      * { box-sizing: border-box; }
+      body { margin: 0; font-family: ${look.bodyFont}; color: ${look.ink}; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      .sheet { display: grid; justify-content: center; align-content: start; gap: 0.12in; }
+      .sheet.four { grid-template-columns: repeat(2, 3.5in); grid-auto-rows: 4.9in; }
+      .sheet.one { grid-template-columns: 7in; grid-auto-rows: 9.8in; }
+      /* the paper is the card: cut along its edge */
+      .card { position: relative; background: url("${abs(look.paper)}") center / 100% 100% no-repeat; break-inside: avoid; }
+      .inner { position: absolute; top: ${b.top}%; right: ${b.right}%; bottom: ${b.bottom}%; left: ${b.left}%;
+               display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
+      h1 { font-family: ${look.titleFont}; font-weight: 400; color: ${look.accent}; margin: 0; line-height: 1.1; overflow-wrap: anywhere; }
+      .divider { display: block; width: 64%; height: auto; }
+      .msg { font-style: italic; margin: 0; overflow-wrap: anywhere; }
+      .qr { background: ${look.qrBackground}; outline: 1px solid ${look.accent}; }
+      .qr svg { display: block; width: 100%; height: 100%; }
+      .how { margin: 0; }
+      .url { margin: 0; opacity: 0.8; word-break: break-all; }
+      .four h1 { font-size: 22pt; } .four .divider { margin: 0.04in 0 0.05in; } .four .msg { font-size: 11pt; margin-bottom: 0.2in; }
+      .four .qr { width: 1in; height: 1in; padding: 0.05in; outline-offset: 0.04in; }
+      .four .how { font-size: 8pt; margin-top: 0.1in; } .four .url { font-size: 7pt; }
+      .one h1 { font-size: 44pt; } .one .divider { margin: 0.08in 0 0.1in; } .one .msg { font-size: 20pt; margin-bottom: 0.38in; }
+      .one .qr { width: 2.3in; height: 2.3in; padding: 0.1in; outline-offset: 0.08in; }
+      .one .how { font-size: 13pt; margin-top: 0.26in; } .one .url { font-size: 10pt; margin-top: 0.04in; }
+    </style></head><body><div class="sheet ${layout}">${cards}</div></body></html>`;
 }

@@ -7,6 +7,7 @@ import { LOCKED_PAGE_METADATA } from '@/app/lib/page-gate';
 import { isPageDraft, isPageOffline } from '@/app/lib/page-status';
 import PageUnavailable from '@/app/ui/page-unavailable';
 import SlideshowScreen from '@/app/ui/slideshow-screen';
+import { pageHasFeatureNow } from '@/app/lib/page-features';
 
 // mygala.ca/<slug>/slideshow — the live photo slideshow (Live Party). The
 // custom-domain version is app/site/[host]/slideshow.
@@ -15,7 +16,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const page = await fetchUserPage((await params).slug);
   if (!page) return {};
   const settings = await fetchPageSettings(page.id);
-  if (isPageLocked(settings, page.plan_type === 'paid')) return LOCKED_PAGE_METADATA;
+  if (isPageLocked(settings, await pageHasFeatureNow(page, 'password'))) return LOCKED_PAGE_METADATA;
   return { title: { absolute: `Photo slideshow · ${page.heading}` }, robots: { index: false, follow: false } };
 }
 

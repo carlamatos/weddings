@@ -10,6 +10,7 @@ import { companyMailingLine } from './company';
 import { findOrnament } from './invitation-ornaments';
 import { envelopeCopy, inkOn, lightness, shade } from './invitation-envelope';
 import { saveTheDateCopy } from './save-the-date';
+import { thankYouCopy } from './thank-you';
 
 // The invitation email a guest receives (Invitations → Send). It carries the
 // host's saved design — colours, wording, fonts, background — rebuilt with
@@ -383,4 +384,91 @@ export function saveTheDateEmail({
 </body>
 </html>`;
   return { subject: t.saveTheDateSubject(details.name), html };
+}
+
+// A thank-you card, after the event: "Thank you" in the invitation's heading
+// font and accent, its divider, the host's own message, a button to the
+// photos and memories page, and "With love" with the event's name. Like the
+// save-the-date, no RSVP and no tracking.
+export function thankYouEmail({
+  design,
+  details,
+  language,
+  hostName,
+  guestName,
+  unsubscribeLink,
+  reportLink,
+  siteBase,
+  message,
+  photosLink,
+}: {
+  design: InvitationDesign;
+  details: InvitationDetails;
+  language?: string | null;
+  hostName: string;
+  guestName?: string;
+  unsubscribeLink?: string;
+  reportLink?: string;
+  siteBase: string;
+  // The host's words (app/lib/thank-you.ts thankYouMessage: theirs, or the default).
+  message: string;
+  // The photos and memories page.
+  photosLink: string;
+}): { subject: string; html: string } {
+  const lang: Lang = language === 'fr' || language === 'es' ? language : 'en';
+  const t = COPY[lang];
+  const ty = thankYouCopy(lang);
+  const heading = fontStack(design.headingFont);
+  const body = fontStack(design.bodyFont);
+  const own = design.layout === 'own';
+  const paper = own ? design.envelope.color : design.background.kind === 'image' ? (invitationOverlay(design)?.color ?? design.background.color) : design.background.color;
+  const text = own ? inkOn(paper) : design.textColor;
+  const accent = design.accentColor;
+  const accentText = own ? text : readableAccent(design);
+  const divider = !own ? findOrnament('divider', design.divider) : null;
+  const p = (content: string, style = '') => `<p style="margin: 0 0 12px; font-family: ${body}; color: ${text}; ${style}">${content}</p>`;
+  // The message keeps the host's line breaks.
+  const words = message.split(/\n{2,}/).map((para) => hostText(para).replace(/\n/g, '<br />'));
+
+  const html = `<!doctype html>
+<html lang="${lang}">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="color-scheme" content="light only" />
+  <title>${escHtml(ty.thankYou)}: ${hostText(details.name)}</title>
+  <link rel="stylesheet" href="${googleFontsHref([design.headingFont, design.bodyFont])}" />
+</head>
+<body style="margin: 0; padding: 0; background: #F2EFEC;">
+  <div style="display: none; max-height: 0; overflow: hidden; opacity: 0;">${hostText([ty.thankYou, details.name].filter(Boolean).join(' · '))}</div>
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background: #F2EFEC;">
+    <tr><td align="center" style="padding: 28px 12px;">
+      <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width: 560px; border-radius: 6px; overflow: hidden;">
+        <tr><td bgcolor="${paper}" align="center" style="background-color: ${paper}; padding: 52px 36px 48px; text-align: center; border: 1px solid ${accent}33;">
+          ${guestName ? p(hostText(t.greeting(guestName)), 'font-size: 16px; margin-bottom: 22px;') : ''}
+          <h1 style="margin: 0 0 14px; font-family: ${heading}; font-weight: 400; font-size: 54px; line-height: 1.1; color: ${accentText};">${escHtml(ty.thankYou)}</h1>
+          ${divider
+            ? `<img src="${escHtml(`${siteBase}/api/invitation-ornament?kind=divider&id=${divider.id}&color=${design.dividerColor.slice(1)}`)}" width="240" height="40" alt="" style="display: block; width: 240px; max-width: 100%; height: auto; margin: 0 auto 24px; border: 0;" />`
+            : `<table role="presentation" cellpadding="0" cellspacing="0" align="center" style="margin: 0 auto 24px;"><tr><td style="width: 70px; height: 2px; background: ${accent}; font-size: 0; line-height: 0;">&nbsp;</td></tr></table>`}
+          ${words.map((w) => p(w, 'font-size: 17px; line-height: 1.7; margin-bottom: 14px;')).join('')}
+          ${p(escHtml(ty.withLove), 'font-size: 16px; margin: 26px 0 2px;')}
+          <p style="margin: 0; font-family: ${heading}; font-size: 30px; line-height: 1.2; color: ${accentText};">${hostText(details.name)}</p>
+          <table role="presentation" cellpadding="0" cellspacing="0" align="center" style="margin: 30px auto 0;">
+            <tr><td style="border-radius: 999px; background: ${accent};">
+              <a href="${escHtml(photosLink)}" style="display: inline-block; padding: 13px 30px; font-family: ${body}; font-size: 15px; font-weight: 600; letter-spacing: 1px; color: ${onColor(accent)}; text-decoration: none; border-radius: 999px;">${escHtml(ty.photos)}</a>
+            </td></tr>
+          </table>
+        </td></tr>
+      </table>
+      <p style="max-width: 520px; margin: 20px auto 0; font-family: system-ui, -apple-system, 'Segoe UI', sans-serif; font-size: 12px; line-height: 1.6; color: #8A8086; text-align: center;">
+        ${hostText(ty.footer(hostName))}
+        ${unsubscribeLink ? `<br /><a href="${escHtml(unsubscribeLink)}" style="color: #8A8086;">${t.unsubscribe}</a>` : ''}
+        ${reportLink ? `<br /><a href="${escHtml(reportLink)}" style="color: #8A8086;">${t.report}</a>` : ''}
+        <br />${escHtml(companyMailingLine())}
+      </p>
+    </td></tr>
+  </table>
+</body>
+</html>`;
+  return { subject: ty.subject(details.name), html };
 }

@@ -22,13 +22,13 @@ async function freeRoom(page: LimitedPage): Promise<{ emailed: Set<string>; left
     sql<{ email: string }>`
       SELECT DISTINCT lower(trim(email)) AS email FROM event_guests
       WHERE user_page_id = ${Number(page.id)} AND email IS NOT NULL
-        AND (invited_at IS NOT NULL OR save_the_date_at IS NOT NULL)
+        AND (invited_at IS NOT NULL OR save_the_date_at IS NOT NULL OR thank_you_at IS NOT NULL)
     `,
     sql<{ n: number }>`
       SELECT count(DISTINCT (g.user_page_id, lower(trim(g.email))))::int AS n
       FROM event_guests g JOIN user_page p ON p.id = g.user_page_id
       WHERE p.user_id = ${page.user_id} AND COALESCE(p.plan_type, 'free') <> 'paid' AND g.email IS NOT NULL
-        AND (g.invited_at IS NOT NULL OR g.save_the_date_at IS NOT NULL)
+        AND (g.invited_at IS NOT NULL OR g.save_the_date_at IS NOT NULL OR g.thank_you_at IS NOT NULL)
     `,
   ]);
   const emailed = new Set(mine.rows.map((r) => r.email));

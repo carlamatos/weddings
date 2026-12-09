@@ -50,6 +50,7 @@ export function OrnamentField({
   background,
   onChange,
   onColor,
+  usablePremium,
 }: {
   kind: OrnamentKind;
   value: string;
@@ -59,6 +60,8 @@ export function OrnamentField({
   background: string; // the card's colour, behind the previews
   onChange: (id: string) => void;
   onColor: (color: string) => void;
+  // The premium themes the page may use: other premium themes' designs are left out (unset: all shown).
+  usablePremium?: string[];
 }) {
   const d = useDashText();
   const [open, setOpen] = useState(false);
@@ -124,6 +127,7 @@ export function OrnamentField({
           color={color}
           occasion={occasion}
           background={background}
+          usablePremium={usablePremium}
           onPick={(v) => { onChange(v); setOpen(false); }}
           onClose={() => setOpen(false)}
         />
@@ -138,6 +142,7 @@ function OrnamentDialog({
   color,
   occasion,
   background,
+  usablePremium,
   onPick,
   onClose,
 }: {
@@ -146,6 +151,7 @@ function OrnamentDialog({
   color: string;
   occasion: OrnamentOccasion;
   background: string;
+  usablePremium?: string[];
   onPick: (id: string) => void;
   onClose: () => void;
 }) {
@@ -155,7 +161,7 @@ function OrnamentDialog({
   const tabs = [...ORNAMENT_OCCASIONS].sort((a, b) => Number(b.key === occasion) - Number(a.key === occasion));
   const [tab, setTab] = useState<OrnamentOccasion>(current?.occasion ?? occasion);
   const dialogRef = useRef<HTMLDivElement>(null);
-  const items = ORNAMENTS[kind].filter((o) => o.occasion === tab);
+  const items = ORNAMENTS[kind].filter((o) => o.occasion === tab && (!o.premiumTheme || !usablePremium || usablePremium.includes(o.premiumTheme) || o.id === value));
 
   useEffect(() => {
     const root = dialogRef.current;

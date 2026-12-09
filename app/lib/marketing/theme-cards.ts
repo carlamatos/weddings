@@ -15,6 +15,10 @@ export type ThemeCard = {
 
 export const THEME_CARDS: ThemeCard[] = [
   // Weddings
+  // The premium theme first (app/lib/premium-themes.ts).
+  { slug: 'antique', name: 'Antique', category: 'wedding', bg: '#F5EEE1',
+    desc: 'Aged paper and antique gold. Your photo in a carved gold frame over a moving paper banner, your RSVP on torn embossed card and an old photo album — with a matching invitation, save the date, thank you card, table signs and menu. A premium keepsake for timeless, romantic weddings.',
+    sample: { heading: 'Gabriela & Henry', eventDate: '2027-09-11', city: 'Niagara-on-the-Lake', country: 'ON' } },
   { slug: 'the-day', name: 'The Day', category: 'wedding', bg: '#F6F2E9',
     desc: 'Ivory peonies and a white bouquet with sage-to-evergreen greenery and gold accents. Timeless and refined — built for classic, elegant weddings.',
     sample: { heading: 'Charlotte & James', eventDate: '2027-09-18', city: 'Niagara-on-the-Lake', country: 'ON' } },

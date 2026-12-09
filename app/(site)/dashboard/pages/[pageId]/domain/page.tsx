@@ -6,6 +6,7 @@ import type { Metadata } from 'next';
 
 import { getDashText } from '@/app/lib/dash-text/server';
 import { rich } from '@/app/ui/dashboard/rich';
+import { pageHasFeatureNow } from '@/app/lib/page-features';
 export const metadata: Metadata = { title: 'Domain' };
 
 export default async function DomainPage({
@@ -19,7 +20,8 @@ export default async function DomainPage({
   const userPage = await requireOwnedPage(params);
   const query = await searchParams;
 
-  const isPaid = userPage.plan_type === 'paid';
+  // Live Party, or the Custom Domain bought on its own.
+  const isPaid = await pageHasFeatureNow(userPage, 'custom_domain');
   const justUpgraded = query.success === '1';
 
   return (

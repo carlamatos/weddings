@@ -11,6 +11,7 @@ import PagePasswordGate from '@/app/ui/page-password-gate';
 import PhotoSlideshow from '@/app/ui/photo-slideshow';
 import { areGuestMessagesOn } from '@/app/lib/guest-messages';
 import { fetchGuestMessages } from '@/app/lib/guest-messages-data';
+import { pageHasFeatureNow } from '@/app/lib/page-features';
 
 // The live photo slideshow for a page, at mygala.ca/<slug>/slideshow and
 // <custom domain>/slideshow. Plays for guests on a Live Party page with Guest
@@ -25,7 +26,9 @@ export default async function SlideshowScreen({ page, isOwner }: { page: UserPag
   }
 
   const photosOn = areGuestPhotosOn(settings, isPaid);
-  const live = isSlideshowLive(isPaid, photosOn);
+  // Live Party, or the Slideshow + Message Wall bought on its own.
+  const slideshowOn = await pageHasFeatureNow(page, 'slideshow');
+  const live = isSlideshowLive(slideshowOn, photosOn);
   if (!live && !isOwner) {
     return (
       <main style={{ minHeight: '100vh', display: 'grid', placeItems: 'center', padding: 24, background: '#0d0b10', color: 'rgba(255,255,255,.8)', fontFamily: 'system-ui, sans-serif', textAlign: 'center' }}>
@@ -40,7 +43,7 @@ export default async function SlideshowScreen({ page, isOwner }: { page: UserPag
   });
 
   // The live messages wall rotates over the photos (Live Party).
-  const messagesOn = isPaid && areGuestMessagesOn(settings);
+  const messagesOn = slideshowOn && areGuestMessagesOn(settings);
   const messages = messagesOn
     ? (await fetchGuestMessages(page.id).catch(() => [])).map(({ id, name, body }) => ({ id, name, body }))
     : [];
@@ -55,7 +58,7 @@ export default async function SlideshowScreen({ page, isOwner }: { page: UserPag
       uploadUrl={`${publicPageUrl(page)}#photos`}
       strings={{ share: t.slideshowShare, scan: t.slideshowScan, empty: t.slideshowEmpty, justShared: t.slideshowJustShared }}
       preview={live ? undefined
-        : !isPaid ? 'Preview: only you can see this. The slideshow plays for everyone once this event is on Live Party.'
+        : !slideshowOn ? 'Preview: only you can see this. The slideshow plays for everyone once this event has the Slideshow or Live Party.'
         : 'Preview: only you can see this. Switch on Guest Photos in your dashboard so guests can open the slideshow and add photos.'}
     />
   );

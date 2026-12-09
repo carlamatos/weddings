@@ -6,6 +6,7 @@ import { LOCKED_PAGE_METADATA } from '@/app/lib/page-gate';
 import { isPageOffline } from '@/app/lib/page-status';
 import PageUnavailable from '@/app/ui/page-unavailable';
 import SlideshowScreen from '@/app/ui/slideshow-screen';
+import { pageHasFeatureNow } from '@/app/lib/page-features';
 
 // <custom domain>/slideshow — the live photo slideshow (Live Party); proxy.ts
 // rewrites it here. No owner preview (the sign-in cookie belongs to mygala.ca).
@@ -14,7 +15,7 @@ export async function generateMetadata({ params }: { params: Promise<{ host: str
   const page = await fetchUserPageByDomain(decodeURIComponent((await params).host));
   if (!page) return {};
   const settings = await fetchPageSettings(page.id);
-  if (isPageLocked(settings, page.plan_type === 'paid')) return LOCKED_PAGE_METADATA;
+  if (isPageLocked(settings, await pageHasFeatureNow(page, 'password'))) return LOCKED_PAGE_METADATA;
   return { title: { absolute: `Photo slideshow · ${page.heading}` }, robots: { index: false, follow: false } };
 }
 

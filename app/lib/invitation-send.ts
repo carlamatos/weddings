@@ -6,7 +6,9 @@ import { fetchPageById, fetchPageSettings, isSectionOn } from './data';
 import { INVITATION_SETTING, normalizeInvitation, withInvitationText, type InvitationDesign, type InvitationDetails } from './invitation';
 import { invitationDetails } from './invitation-details';
 import { invitationPassword } from './page-password';
-import { invitationEmail, saveTheDateEmail } from './invitation-email';
+import { invitationEmail, saveTheDateEmail, thankYouEmail } from './invitation-email';
+import { THANK_YOU_SETTING, thankYouPhotosUrl, thankYouMessage } from './thank-you';
+import { publicPageUrl } from './share';
 import { calendarEvent, googleCalendarUrl, hasSaveTheDate, icsUrl, saveTheDateUrl } from './save-the-date';
 import { ensureInviteColumns, inviteToken, inviteUrl } from './invite-tracking';
 import { sendMailBatch, fromName, type MailMessage } from './mail';
@@ -17,12 +19,12 @@ import { isPageOffline } from './page-status';
 import { screenPage } from './scam-screen';
 import { looksLikeBrandName } from './scam-check';
 
-// Emailing invitations and save-the-dates to the guest list, now (the Send
+// Emailing invitations, save-the-dates and thank-you cards to the guest list, now (the Send
 // button, app/lib/actions.ts) or at a time the host chose (scheduled_sends,
 // sent by the cron /api/cron/scheduled-sends, every 30 minutes). Server only.
 
-export type SendKind = 'invitation' | 'save_the_date';
-export const isSendKind = (v: unknown): v is SendKind => v === 'invitation' || v === 'save_the_date';
+export type SendKind = 'invitation' | 'save_the_date' | 'thank_you';
+export const isSendKind = (v: unknown): v is SendKind => v === 'invitation' || v === 'save_the_date' || v === 'thank_you';
 
 export const MAX_INVITATION_RECIPIENTS = 1000;
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -37,6 +39,8 @@ export type InvitationContext = {
   rawHostName: string;
   details: InvitationDetails;
   subEvents: SubEvent[];
+  // The thank-you card's words: the host's own, or the default (app/lib/thank-you.ts).
+  thankYouMessage: string;
 };
 
 const GENERIC_HOST = { en: 'Your host', fr: 'Votre hôte', es: 'Tu anfitrión' } as const;
@@ -63,6 +67,7 @@ export async function loadInvitationContext(pageOrId: UserPage | number, host?: 
     hostEmail: user.rows[0]?.email ?? host?.email ?? null,
     details: withInvitationText(invitationDetails(page, invitationPassword(settings, true).password, isSectionOn(settings, 'show_rsvp')), design),
     subEvents: parseSubEvents(settings[SUB_EVENTS_SETTING]),
+    thankYouMessage: thankYouMessage(settings[THANK_YOU_SETTING], page.language),
   };
 }
 
@@ -88,6 +93,9 @@ export function buildEmail(ctx: InvitationContext, kind: SendKind, guest?: Pick<
     ...(guest && opts.withTracking ? { unsubscribeLink: unsubscribeUrl(guest.id) } : {}),
     reportLink: reportUrl(page.slug, 'email'),
   };
+  if (kind === 'thank_you') {
+    return thankYouEmail({ ...common, message: ctx.thankYouMessage, photosLink: thankYouPhotosUrl(publicPageUrl(page), page.plan_type === 'paid') });
+  }
   if (kind === 'save_the_date') {
     const event = calendarEvent(page);
     // The button opens the save-the-date page (its card and calendar buttons).
@@ -103,7 +111,7 @@ export function buildEmail(ctx: InvitationContext, kind: SendKind, guest?: Pick<
 
 // Emails the chosen guests. Guests without an email, or who unsubscribed
 // from this event, are skipped; each address gets one email even if it's on
-// the list twice. Records invited_at (or save_the_date_at) for those sent,
+// the list twice. Records invited_at (or save_the_date_at, thank_you_at) for those sent,
 // batch by batch (Resend takes 100 at a time), so a failure part-way never
 // re-sends to earlier batches.
 export async function deliver(ctx: InvitationContext, guestIds: string[], kind: SendKind): Promise<{ sent: number; skipped: number; limited: number }> {
@@ -134,7 +142,9 @@ export async function deliver(ctx: InvitationContext, guestIds: string[], kind: 
   for (let i = 0; i < messages.length; i += 100) {
     await sendMailBatch(messages.slice(i, i + 100));
     const batchIds = recipients.slice(i, i + 100).map((g) => g.id).join(',');
-    if (kind === 'save_the_date') {
+    if (kind === 'thank_you') {
+      await sql`UPDATE event_guests SET thank_you_at = NOW() WHERE user_page_id = ${pageId} AND id = ANY(string_to_array(${batchIds}, ',')::uuid[])`;
+    } else if (kind === 'save_the_date') {
       await sql`UPDATE event_guests SET save_the_date_at = NOW() WHERE user_page_id = ${pageId} AND id = ANY(string_to_array(${batchIds}, ',')::uuid[])`;
     } else {
       await sql`UPDATE event_guests SET invited_at = NOW() WHERE user_page_id = ${pageId} AND id = ANY(string_to_array(${batchIds}, ',')::uuid[])`;

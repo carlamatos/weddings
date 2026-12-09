@@ -6,6 +6,9 @@ import ThemeFilter from '@/app/ui/theme-filter';
 import { auth } from '@/auth';
 import SiteTopbar from '@/app/ui/site-topbar';
 import { ThemePagePicture } from '@/app/ui/marketing/theme-page-picture';
+import { PremiumBadge } from '@/app/ui/marketing/premium-badge';
+import { PREMIUM_THEMES, premiumThemePriceLabel } from '@/app/lib/premium-themes';
+import { signUpPath } from '@/app/lib/marketing/theme-cards';
 import type { Metadata } from 'next';
 import { PLAN_PRICE_PLUS_TAX, PLAN_TERM_MONTHS } from '@/app/lib/plans';
 import { PricingCards } from '@/app/ui/marketing/pricing-cards';
@@ -153,6 +156,32 @@ export default async function Page() {
               <h2 className="section-title">Pick the theme that feels like your day.</h2>
               <p className="section-sub">Every theme includes the same full set of tools — RSVP, countdown, gallery, livestream, and more. Only the mood changes.</p>
             </div>
+
+            {/* PREMIUM: Antique, the first premium theme (app/lib/premium-themes.ts) */}
+            <section className="premium-feature reveal" aria-labelledby="premium-antique">
+              <a href="/themes/antique" target="_blank" rel="noopener noreferrer" className="premium-feature-media theme-card" style={{ textDecoration: 'none' }} aria-label="Antique: see the whole page">
+                <ThemePagePicture slug="antique" />
+              </a>
+              <div className="premium-feature-text">
+                <p className="premium-feature-eyebrow">New · Premium wedding theme</p>
+                <h3 className="premium-feature-title" id="premium-antique">Antique</h3>
+                <p className="premium-feature-lead">An antique keepsake for timeless, romantic weddings: aged paper, antique gold and your photo in a carved gold frame, over a banner of embossed paper that moves softly in the light.</p>
+                <ul className="premium-feature-list">
+                  <li>Your RSVP on torn, embossed card, the story written as a letter and an old photo album</li>
+                  <li>A matching invitation, save the date and thank you card</li>
+                  <li>Printable table signs and menu cards in the same design</li>
+                  <li>Every MyGala feature, like every theme</li>
+                </ul>
+                <p className="premium-feature-price"><strong>{premiumThemePriceLabel(PREMIUM_THEMES.antique)}</strong> · one time, per event · yours to keep</p>
+                <div className="premium-feature-actions">
+                  <a href="/themes/antique" target="_blank" rel="noopener noreferrer" className="btn-secondary" data-cta="premium-antique-demo">See it live</a>
+                  <a href="/themes/antique/set" target="_blank" rel="noopener noreferrer" className="btn-secondary" data-cta="premium-antique-set">See the matching set</a>
+                  <Link href={appHref(signUpPath('antique'))} className="btn-primary" data-cta="premium-antique-start">Start with Antique</Link>
+                </div>
+                <p className="premium-feature-note">Included with Live Party, or bought on its own for one event.</p>
+              </div>
+            </section>
+
             <ThemeFilter>
             <div className="theme-category" id="theme-birthdays" data-category="birthdays">
               <h3 className="theme-category-title reveal">Celebrations</h3>
@@ -283,6 +312,14 @@ export default async function Page() {
             <div className="theme-category" id="theme-wedding" data-category="wedding">
               <h3 className="theme-category-title reveal">Weddings</h3>
               <div className="theme-grid">
+                <a href="/themes/antique" target="_blank" rel="noopener noreferrer" className="theme-card reveal" style={{ textDecoration: 'none' }}>
+                  <PremiumBadge slug="antique" />
+                  <ThemePagePicture slug="antique" />
+                  <div className="theme-info">
+                    <p className="theme-name">Antique</p>
+                    <p className="theme-desc">Aged paper and antique gold. Your photo in a carved gold frame over a moving paper banner, with a matching invitation, save the date, thank you card, table signs and menu — a premium keepsake for timeless, romantic weddings.</p>
+                  </div>
+                </a>
                 <a href="/themes/the-day" target="_blank" rel="noopener noreferrer" className="theme-card reveal" style={{ textDecoration: 'none' }}>
                   <ThemePagePicture slug="the-day" />
                   <div className="theme-info">

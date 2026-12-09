@@ -7,6 +7,7 @@ import { DESIGN_GROUPS, INVITATION_CATALOG, applyLook, designGroupOf, sameLook, 
 import { InvitationCard } from '@/app/ui/dashboard/invitation-card';
 import { useDashText } from '@/app/ui/dashboard/dash-text';
 import { fill } from '@/app/lib/dash-text/fill';
+import { isPremiumTheme } from '@/app/lib/premium-themes';
 
 // Invitations → Choose a design: the catalog (app/lib/invitation-designs.ts)
 // as small cards showing the host's own event and words, filtered by occasion,
@@ -17,7 +18,12 @@ import { fill } from '@/app/lib/dash-text/fill';
 const PER_PAGE = 12, PER_PAGE_PHONE = 6;
 const PHONE = '(max-width: 640px)';
 
-export function InvitationGallery({ design, details, themeSlug, onPick, onUploadOwn, uploading }: {
+export function InvitationGallery({ design, details, themeSlug, onPick, onUploadOwn, uploading, usablePremium, dress }: {
+  // Each design shown as the card being made (app/lib/card-kind.ts cardFor): the save-the-date or thank-you wording.
+  dress?: (design: InvitationDesign) => { design: InvitationDesign; details: InvitationDetails };
+  // The premium themes the page may use (Live Party, or bought): the other
+  // premium themes' designs are left out. Unset: all shown.
+  usablePremium?: string[];
   design: InvitationDesign;
   details: InvitationDetails;
   themeSlug: string | null;
@@ -27,13 +33,14 @@ export function InvitationGallery({ design, details, themeSlug, onPick, onUpload
 }) {
   const d = useDashText();
   const t = d.invitationDesigner;
+  const offered = (x: CatalogDesign) => !isPremiumTheme(x.theme) || !usablePremium || usablePremium.includes(x.theme);
   const [group, setGroup] = useState<DesignGroup | 'all'>(designGroupOf(themeSlug));
   // Where the host is in the list (the upload card is place 0), so turning a
   // phone or resizing keeps the same designs in view.
   const [anchor, setAnchor] = useState(() => {
     // Start on the page with the host's chosen design.
     const g = designGroupOf(themeSlug);
-    const inGroup = INVITATION_CATALOG.filter((x) => x.group === g);
+    const inGroup = INVITATION_CATALOG.filter((x) => x.group === g && offered(x));
     const ordered = [...inGroup.filter((x) => x.style), ...inGroup.filter((x) => !x.style && x.theme === themeSlug), ...inGroup.filter((x) => !x.style && x.theme !== themeSlug)];
     return Math.max(0, ordered.findIndex((x) => sameLook(design, x.look)) + 1);
   });
@@ -45,10 +52,11 @@ export function InvitationGallery({ design, details, themeSlug, onPick, onUpload
   const top = useRef<HTMLDivElement>(null);
 
   const list = useMemo(() => {
-    const inGroup = INVITATION_CATALOG.filter((x) => group === 'all' || x.group === group);
+    const inGroup = INVITATION_CATALOG.filter((x) => (group === 'all' || x.group === group) && offered(x));
     // Styles first, then the designs from the host's theme, then the rest.
     return [...inGroup.filter((x) => x.style), ...inGroup.filter((x) => !x.style && x.theme === themeSlug), ...inGroup.filter((x) => !x.style && x.theme !== themeSlug)];
-  }, [group, themeSlug]);
+  // eslint-disable-next-line react-hooks/exhaustive-deps -- offered reads usablePremium
+  }, [group, themeSlug, usablePremium]);
   // The upload card takes the first place, so it counts towards page 1.
   const per = phone ? PER_PAGE_PHONE : PER_PAGE;
   const pages = Math.max(1, Math.ceil((list.length + 1) / per));
@@ -111,7 +119,7 @@ export function InvitationGallery({ design, details, themeSlug, onPick, onUpload
                 aria-label={`${nameOf(x)}${variantLabel(x) ? ` · ${variantLabel(x)}` : ''}`}
                 style={{ display: 'block', width: '100%', padding: 0, border: 'none', background: 'none', cursor: 'pointer', borderRadius: 6, outline: picked ? '3px solid #B6584A' : 'none', outlineOffset: 3 }}>
                 <div aria-hidden="true" style={{ pointerEvents: 'none' }}>
-                  <InvitationCard design={applyLook(design, x.look)} details={details} nameAs="p" bgImage={{ loading: 'lazy', decoding: 'async' }} />
+                  <InvitationCard {...(dress ? dress(applyLook(design, x.look)) : { design: applyLook(design, x.look), details })} nameAs="p" bgImage={{ loading: 'lazy', decoding: 'async' }} />
                 </div>
               </button>
               <p style={{ margin: '6px 0 0', fontSize: 12, lineHeight: 1.35, color: '#241F2B', fontWeight: picked ? 700 : 500 }}>

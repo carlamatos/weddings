@@ -25,7 +25,8 @@ export const metadata: Metadata = marketingMetadata(SEO, '/pricing');
 // Mirrors PLAN_FEATURES in app/lib/plans.ts and the FAQ's limits.
 const COMPARE: { label: string; href?: string; free: boolean | string; plus: boolean | string }[] = [
   { label: 'Event pages', free: 'As many as you need', plus: 'Per event' },
-  { label: 'Every theme, switch any time', href: '/features/event-templates', free: true, plus: true },
+  { label: 'Every free theme, switch any time', href: '/features/event-templates', free: true, plus: true },
+  { label: 'Premium themes (Antique and more)', href: '/themes/antique', free: '$9.99 CAD each', plus: 'All included' },
   { label: 'RSVPs with guest counts and CSV export', free: true, plus: true },
   { label: 'Guest list (spreadsheet or contacts import)', free: true, plus: true },
   { label: 'Invitations by email, text and WhatsApp', href: '/features/invitations', free: true, plus: true },
@@ -35,13 +36,15 @@ const COMPARE: { label: string; href?: string; free: boolean | string; plus: boo
   { label: 'Photo gallery', free: 'Up to 8 photos', plus: 'Up to 100 photos' },
   { label: 'Guest photo wall and table QR codes', href: '/features/guest-photo-qr-code', free: 'Up to 50 photos', plus: 'Up to 500 photos' },
   { label: 'Find-your-table seating with a QR sign', href: '/features/find-your-table', free: false, plus: true },
-  { label: 'Livestream and song requests', href: '/features/livestream', free: false, plus: true },
+  { label: 'Livestream', href: '/features/livestream', free: false, plus: true },
+  { label: 'Song requests', free: false, plus: true },
+  { label: 'Live photo slideshow and message wall', href: '/features/live-photo-slideshow', free: false, plus: true },
   { label: 'Automatic reminder emails', href: '/features/event-reminder-emails', free: false, plus: true },
   { label: 'Gift exchange (Secret Santa)', href: '/features/gift-exchange', free: true, plus: true },
   { label: 'Potluck sign-up', href: '/features/potluck', free: true, plus: true },
   { label: 'Custom sections', href: '/features/custom-sections', free: true, plus: true },
   { label: 'Gift registry section', free: true, plus: true },
-  { label: 'Sponsors', href: '/features/custom-sections', free: false, plus: true },
+  { label: 'Sponsors', free: false, plus: true },
   { label: 'Password-protected page', href: '/features/password-protection', free: false, plus: true },
   { label: 'Your own domain', href: '/features/custom-domain', free: false, plus: true },
   { label: 'Priority support', free: false, plus: true },
@@ -49,7 +52,8 @@ const COMPARE: { label: string; href?: string; free: boolean | string; plus: boo
 
 // A Live Party feature also sold on its own shows its price in the Free column.
 for (const f of SOLD_FEATURE_LIST) {
-  const row = COMPARE.find((r) => r.href === f.href);
+  // By its feature page, or (Sponsors, Song Requests: no page of their own) by name.
+  const row = COMPARE.find((r) => r.free === false && (r.href === f.href || r.label.toLowerCase() === f.name.toLowerCase()));
   if (row && row.free === false) row.free = `${featurePriceLabel(f, PLAN_CURRENCY)} on its own`;
 }
 
@@ -79,9 +83,9 @@ export default function PricingPage() {
           <p className="mk-lead">
             Every MyGala event page is free, with every theme, RSVPs, your guest list and invitations. <Link href="/live-party">Live Party</Link> is a single payment
             of {PLAN_PRICE_PLUS_TAX} per event that unlocks everything else for {PLAN_TERM_MONTHS} months. No subscription, no card kept on file.
-            {SOLD_FEATURE_LIST.map((f) => (
-              <span key={f.key}> Only need <Link href={f.href}>{f.name}</Link>? It&apos;s {featurePriceLabel(f, PLAN_CURRENCY)} + tax on its own.</span>
-            ))}
+            {SOLD_FEATURE_LIST.length > 0 && (
+              <> Only need one feature? Each is also sold on its own, from {featurePriceLabel(SOLD_FEATURE_LIST.reduce((a, b) => (b.price < a.price ? b : a)), PLAN_CURRENCY)} + tax.</>
+            )}
           </p>
         </div>
       </header>

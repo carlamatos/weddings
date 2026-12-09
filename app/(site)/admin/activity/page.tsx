@@ -32,7 +32,7 @@ const TZ = 'America/Vancouver';
 const JOBS: { job: string; what: string; when: string }[] = [
   { job: 'setup-reminders', what: 'Follow-up emails to new hosts, and “not opened yet” for live pages no one has opened', when: 'Daily, 7–8 am Pacific' },
   { job: 'reminders', what: 'Guest reminder emails (Live Party)', when: 'Every hour' },
-  { job: 'scheduled-sends', what: 'Invitations and save-the-dates hosts scheduled', when: 'Every 30 minutes (:00, :30)' },
+  { job: 'scheduled-sends', what: 'Invitations and save the dates hosts scheduled', when: 'Every 30 minutes (:00, :30)' },
   { job: 'plan-reminders', what: 'RSVP timeline and budget reminders to hosts, and Live Party offers once guests are active', when: 'Daily, 6–7 am Pacific' },
   { job: 'purge-deleted-pages', what: 'Empties pages 30 days in the trash', when: 'Daily, 1–2 am Pacific' },
   { job: 'daily-digest', what: 'Pages published today, emailed to you', when: 'Daily, 11:50 pm Pacific' },
@@ -407,7 +407,7 @@ export default async function AdminActivityPage({ searchParams }: { searchParams
       <h2 style={{ fontSize: 16, margin: '0 0 6px' }}>Sharing rate</h2>
       <p style={{ margin: '0 0 12px', fontSize: 13, color: c.soft, lineHeight: 1.6 }}>
         Of the pages made each week (Monday to Sunday, Pacific) whose host confirmed their email, how many reached guests within
-        their first {SHARE_WINDOW_DAYS} days: {SHARE_MIN_VISITORS} or more guest visitors, or invitations or save-the-dates sent, or Secret Santa names drawn and sent to the participants, or an RSVP.
+        their first {SHARE_WINDOW_DAYS} days: {SHARE_MIN_VISITORS} or more guest visitors, or invitations or save the dates sent, or Secret Santa names drawn and sent to the participants, or an RSVP.
         A share-button click alone doesn&apos;t count; it has its own column. A week is final {SHARE_WINDOW_DAYS} days after it ends.
         {completeShared && <strong> Last {completeWeeks.length} final week{completeWeeks.length === 1 ? '' : 's'}: {completeShared.shared} of {completeShared.confirmed} ({completeShared.rate}%).</strong>}
       </p>

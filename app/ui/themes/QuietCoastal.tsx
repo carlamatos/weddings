@@ -344,7 +344,7 @@ export default function QuietCoastal({
 
       <Sec unit="livestream">
       {/* LIVE STREAM (Plus) */}
-      {isPaid && livestream && (
+      {livestream && (
         <div id="livestream" className="wrap">
           <div className="section">
             <SectionText ctx={sectionTextCtx} k="livestream.eyebrow" className="eyebrow" fallback={t.livestreamLabel.toLowerCase()} />
@@ -486,7 +486,7 @@ export default function QuietCoastal({
 
       <Sec unit="sponsors">
       {/* SPONSORS (Plus) */}
-      {isPaid && sponsors && sponsors.length > 0 && (
+      {sponsors && sponsors.length > 0 && (
         <div className="wrap">
           <div className="section">
             <SectionText ctx={sectionTextCtx} k="sponsors.eyebrow" className="eyebrow" fallback={t.sponsorsLabel.toLowerCase()} />
@@ -517,7 +517,7 @@ export default function QuietCoastal({
 
       <Sec unit="songs">
       {/* SONG REQUESTS */}
-      {isPaid && galleryToken && showSongRequests !== false && (
+      {galleryToken && (showSongRequests ?? isPaid) && (
         <>
           <hr className="hairline" />
           <div className="wrap" style={{ padding: '80px 32px' }}>

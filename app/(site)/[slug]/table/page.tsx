@@ -12,6 +12,7 @@ import { fetchPageFeatures, pageHasFeature } from '@/app/lib/page-features';
 import PagePasswordGate from '@/app/ui/page-password-gate';
 import PageUnavailable from '@/app/ui/page-unavailable';
 import FindTable from '@/app/ui/find-table';
+import { pageHasFeatureNow } from '@/app/lib/page-features';
 
 // mygala.ca/<slug>/table — Find Your Table (Live Party). The custom-domain
 // version is app/site/[host]/table.
@@ -20,7 +21,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const page = await fetchUserPage((await params).slug);
   if (!page) return {};
   const settings = await fetchPageSettings(page.id);
-  if (isPageLocked(settings, page.plan_type === 'paid')) return LOCKED_PAGE_METADATA;
+  if (isPageLocked(settings, await pageHasFeatureNow(page, 'password'))) return LOCKED_PAGE_METADATA;
   const t = getTranslations(page.language || 'en');
   return { title: { absolute: `${t.findTableTitle} · ${page.heading}` }, robots: { index: false, follow: false } };
 }

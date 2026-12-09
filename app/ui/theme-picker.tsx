@@ -11,6 +11,7 @@ import { InvitationCard } from './dashboard/invitation-card';
 import { eventWhen } from './themes/event-when';
 import { ornamentOccasion } from '@/app/lib/invitation-ornaments';
 import type { StartOccasion } from '@/app/lib/start-intent';
+import { PREMIUM_THEMES, premiumThemePriceLabel } from '@/app/lib/premium-themes';
 
 // Each theme's invitation in its starting design (what the host gets), with
 // the theme's sample event, and one font request for all of them.
@@ -55,8 +56,13 @@ export function occasionThemes(occasion?: StartOccasion, theme?: string): string
 }
 
 export function ThemePicker({
-  open, selected, onChoose, onClose, first = [], compactOnPhones = false, gridOnPhones = false, limit,
+  open, selected, onChoose, onClose, first = [], compactOnPhones = false, gridOnPhones = false, limit, usablePremium,
 }: {
+  // The premium themes this page may use (Live Party includes them all, or
+  // bought for it): the others offer to buy instead of Choose. Unset (the
+  // create form): every theme says Choose, and a premium one is paid for
+  // once the page is made (createUserPage).
+  usablePremium?: string[];
   open: boolean;
   selected: string;
   onChoose: (slug: string) => void;
@@ -99,6 +105,8 @@ export function ThemePicker({
   const rank = (slug: string) => { const i = first.indexOf(slug); return i < 0 ? first.length : i; };
   const ordered = first.length ? [...THEME_CARDS].sort((a, b) => rank(a.slug) - rank(b.slug)) : THEME_CARDS;
   const shown = short ? ordered.slice(0, limit) : filter === 'all' ? ordered : ordered.filter((t) => inCategory(t, filter));
+  // The open full-screen theme is a premium one this page would buy.
+  const viewingToBuy = !!viewing && viewing.slug !== selected && !!PREMIUM_THEMES[viewing.slug] && !!usablePremium && !usablePremium.includes(viewing.slug);
   const count = (f: Filter) => (f === 'all' ? THEME_CARDS.length : THEME_CARDS.filter((t) => inCategory(t, f)).length);
 
   return (
@@ -136,6 +144,8 @@ export function ThemePicker({
           <ul className="tp-grid">
             {shown.map((t) => {
               const isSelected = t.slug === selected;
+              const premium = PREMIUM_THEMES[t.slug];
+              const toBuy = !!premium && !!usablePremium && !usablePremium.includes(t.slug) && !isSelected;
               return (
                 <li key={t.slug} className={`tp-card${isSelected ? ' is-selected' : ''}`}>
                   <div className="tp-pair">
@@ -156,12 +166,17 @@ export function ThemePicker({
                     </div>
                   </div>
                   <div className="tp-info">
-                    <p className="tp-cat">{CATEGORY_LABELS[t.category]}</p>
+                    <p className="tp-cat">
+                      {CATEGORY_LABELS[t.category]}
+                      {PREMIUM_THEMES[t.slug] && <span className="tp-premium">Premium · {premiumThemePriceLabel(PREMIUM_THEMES[t.slug])} · included with Live Party</span>}
+                    </p>
                     <h3 className="tp-name">{t.name}</h3>
                     <p className="tp-desc">{t.desc}</p>
                     <div className="tp-actions">
-                      <button type="button" className="tp-choose" onClick={() => onChoose(t.slug)} aria-pressed={isSelected}>
-                        {isSelected ? <><CheckIcon aria-hidden="true" /> Chosen</> : <>Choose<span className="tp-choose-name"> {t.name}</span></>}
+                      <button type="button" className={`tp-choose${toBuy ? ' tp-choose--buy' : ''}`} onClick={() => onChoose(t.slug)} aria-pressed={isSelected}>
+                        {isSelected ? <><CheckIcon aria-hidden="true" /> Chosen</>
+                          : toBuy ? <>Buy<span className="tp-choose-name"> {t.name}</span> · {premiumThemePriceLabel(premium)}</>
+                          : <>Choose<span className="tp-choose-name"> {t.name}</span></>}
                       </button>
                       <a className="tp-live" href={`/themes/${t.slug}`} target="_blank" rel="noopener noreferrer">
                         Live preview <ArrowTopRightOnSquareIcon aria-hidden="true" />
@@ -201,9 +216,11 @@ export function ThemePicker({
             <button type="button" className="tp-view-back" onClick={closeView} autoFocus>
               <XMarkIcon aria-hidden="true" /> Close
             </button>
-            <button type="button" className="tp-choose" aria-pressed={viewing.slug === selected}
+            <button type="button" className={`tp-choose${viewingToBuy ? ' tp-choose--buy' : ''}`} aria-pressed={viewing.slug === selected}
               onClick={() => { setViewing(null); onChoose(viewing.slug); }}>
-              {viewing.slug === selected ? <><CheckIcon aria-hidden="true" /> Chosen</> : `Choose ${viewing.name}`}
+              {viewing.slug === selected ? <><CheckIcon aria-hidden="true" /> Chosen</>
+                : viewingToBuy ? `Buy ${viewing.name} · ${premiumThemePriceLabel(PREMIUM_THEMES[viewing.slug])}`
+                : `Choose ${viewing.name}`}
             </button>
           </div>
         </div>

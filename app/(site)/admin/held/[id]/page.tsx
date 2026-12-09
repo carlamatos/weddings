@@ -69,7 +69,7 @@ export default async function HeldSendPage({ params }: { params: Promise<{ id: s
   const when = new Date(row.send_at).toLocaleString('en-US', { timeZone: 'America/Vancouver', dateStyle: 'medium', timeStyle: 'short' });
   const waiting = row.status === 'pending';
   const statusText: Record<string, string> = {
-    pending: `Waiting: ${count} ${kind === 'save_the_date' ? 'save-the-dates' : 'invitations'} go out on their own at ${when} Pacific.`,
+    pending: `Waiting: ${count} ${kind === 'save_the_date' ? 'save the dates' : 'invitations'} go out on their own at ${when} Pacific.`,
     sending: 'Sending now…',
     sent: `Sent to ${row.sent_count ?? 0} guests.`,
     cancelled: 'Stopped. The page was suspended.',
@@ -79,7 +79,7 @@ export default async function HeldSendPage({ params }: { params: Promise<{ id: s
   return (
     <>
       <p style={{ margin: '0 0 8px', fontSize: 13 }}><Link href="/admin/pages" style={{ color: c.soft }}>← Pages</Link></p>
-      <h1 style={{ fontSize: 22, margin: '0 0 6px' }}>Held {kind === 'save_the_date' ? 'save-the-dates' : 'invitations'}</h1>
+      <h1 style={{ fontSize: 22, margin: '0 0 6px' }}>Held {kind === 'save_the_date' ? 'save the dates' : 'invitations'}</h1>
       <p style={{ margin: '0 0 16px', fontSize: 14, color: c.soft, lineHeight: 1.6 }}>
         A new account&apos;s send, held for a quick look. {statusText[row.status] ?? row.status}
       </p>

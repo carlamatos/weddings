@@ -3,6 +3,7 @@ import { stripe } from '@/app/lib/stripe';
 import { PLAN_CURRENCY, PLAN_TERM_MONTHS } from '@/app/lib/plans';
 import { soldFeatureByKey, type FeatureKey } from '@/app/lib/plus-features';
 import { livePartyPriceCents, STRIPE_PRODUCTS } from '@/app/lib/page-features';
+import { PREMIUM_THEMES } from '@/app/lib/premium-themes';
 
 // Stripe Tax product code for MyGala Live Party and the features sold on their
 // own: an online service bought by individuals ("Software as a service
@@ -23,6 +24,7 @@ export async function createPlusCheckout({
   returnPath,
   enable,
   feature,
+  theme,
 }: {
   userId: string;
   email?: string;
@@ -35,14 +37,19 @@ export async function createPlusCheckout({
   enable?: string;
   // One feature on its own instead of Live Party.
   feature?: FeatureKey;
+  // A premium theme (app/lib/premium-themes.ts), bought for good, instead of Live Party.
+  theme?: string;
 }): Promise<string | null> {
-  const sold = feature ? soldFeatureByKey(feature) : null;
+  const premium = theme ? PREMIUM_THEMES[theme] : null;
+  const sold = !premium && feature ? soldFeatureByKey(feature) : null;
   // Live Party's price takes off what this page's own features already paid.
-  const unitAmount = sold ? Math.round(sold.price * 100) : await livePartyPriceCents(pageId);
-  const productName = sold
+  const unitAmount = premium ? Math.round(premium.price * 100) : sold ? Math.round(sold.price * 100) : await livePartyPriceCents(pageId);
+  const productName = premium
+    ? `${premium.productName} (one event page)`
+    : sold
     ? `${sold.productName} — ${PLAN_TERM_MONTHS} months (one event page)`
     : `MyGala Live Party — ${PLAN_TERM_MONTHS} months (one event page)`;
-  const productId = STRIPE_PRODUCTS[feature ?? 'live_party'];
+  const productId = premium ? premium.stripeProduct : STRIPE_PRODUCTS[feature ?? 'live_party'];
 
   // Tax-exclusive pricing: Stripe Tax adds GST/HST and provincial sales
   // tax (e.g. BC PST) on top of the price, from the billing address, for the
@@ -75,7 +82,7 @@ export async function createPlusCheckout({
       pageId: String(pageId),
       ...(returnPath ? { returnPath } : {}),
       ...(enable ? { enable } : {}),
-      ...(feature ? { feature } : {}),
+      ...(premium ? { theme: premium.slug } : feature ? { feature } : {}),
     },
     allow_promotion_codes: true,
   };

@@ -74,7 +74,7 @@ export default function SpanishFeatures() {
                 return (
                   <div className={`es-more-card reveal${i % 4 ? ` delay-${Math.min(i % 4, 3)}` : ''}`} key={f.title}>
                     <Icon aria-hidden="true" />
-                    <h3>{f.title}<span className={`mk-badge${f.plan === 'Gratis' ? ' mk-badge--free' : ''}`}>{f.plan}</span></h3>
+                    <h3>{f.title}<span className={`mk-badge${f.plan === 'Gratis' ? ' mk-badge--free' : ''}`}>{f.plan}</span>{f.alone && <span className="mk-badge">o {f.alone} por separado</span>}</h3>
                     <p>{f.text}</p>
                   </div>
                 );

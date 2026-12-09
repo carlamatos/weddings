@@ -5,6 +5,26 @@ import { updatePageSetting } from '@/app/lib/actions';
 import { usePlus } from './plus-gate';
 
 import { useDashText } from '@/app/ui/dashboard/dash-text';
+
+// An on/off switch's look, so its state reads at a glance: green with a green
+// "Visible" (on), red with a red "Hidden" (off). Shared with the password switch.
+export const SWITCH_ON = '#3D6B46';
+export const SWITCH_OFF = '#B8473A';
+export function switchBox(on: boolean): React.CSSProperties {
+  return { background: on ? '#EEF6F0' : '#FDF1EF', border: `1px solid ${on ? '#BFD9C6' : '#F0C4BC'}`, transition: 'background 0.15s ease, border-color 0.15s ease' };
+}
+export function switchTrack(on: boolean): React.CSSProperties {
+  return { background: on ? SWITCH_ON : SWITCH_OFF, transition: 'background 0.15s ease' };
+}
+export function SwitchState({ on, children }: { on: boolean; children: React.ReactNode }) {
+  return (
+    <strong style={{ display: 'inline-flex', alignItems: 'center', gap: 5, padding: '2px 9px 2px 7px', borderRadius: 999, fontSize: 13, fontWeight: 700, color: '#fff', background: on ? SWITCH_ON : SWITCH_OFF, verticalAlign: '1px' }}>
+      <span aria-hidden="true" style={{ width: 7, height: 7, borderRadius: '50%', background: '#fff', opacity: on ? 1 : 0.85 }} />
+      {children}
+    </strong>
+  );
+}
+
 export function SectionToggle({
   pageId,
   settingName,
@@ -40,7 +60,7 @@ export function SectionToggle({
   return (
     <div style={{
       display: 'flex', alignItems: 'center', gap: 12, marginBottom: 24,
-      padding: '14px 18px', borderRadius: 10, border: '1px solid #EDE8E3', background: '#faf8f6',
+      padding: '14px 18px', borderRadius: 10, ...switchBox(on),
       fontFamily: 'system-ui, sans-serif', width: 'fit-content',
     }}>
       <button
@@ -51,8 +71,8 @@ export function SectionToggle({
         disabled={isPending}
         style={{
           position: 'relative', width: 40, height: 22, borderRadius: 999, border: 'none',
-          background: on ? '#3D6B46' : '#D9D2CB', cursor: isPending ? 'default' : 'pointer',
-          opacity: isPending ? 0.7 : 1, transition: 'background 0.15s ease', flexShrink: 0, padding: 0,
+          ...switchTrack(on), cursor: isPending ? 'default' : 'pointer',
+          opacity: isPending ? 0.7 : 1, flexShrink: 0, padding: 0,
         }}
       >
         <span style={{
@@ -61,7 +81,7 @@ export function SectionToggle({
         }} />
       </button>
       <span style={{ fontSize: 14, fontWeight: 500, color: '#241F2B' }}>
-        {label} — <strong>{on ? d.sectionToggle.visible : d.sectionToggle.hidden}</strong>
+        {label} <SwitchState on={on}>{on ? d.sectionToggle.visible : d.sectionToggle.hidden}</SwitchState>
         {locked && <span style={{ color: '#6B6470' }}> {d.sectionToggle.turnsOnWithPlus}</span>}
       </span>
     </div>

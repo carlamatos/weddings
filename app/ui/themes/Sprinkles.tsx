@@ -927,7 +927,7 @@ export default function Sprinkles({
 
       <Sec unit="livestream">
       {/* LIVE STREAM (Plus) */}
-      {isPaid && livestream && (
+      {livestream && (
         <section id="livestream" className="section sp-scallop bg-cream section-center">
           <Reveal className="wrap-wide">
             <SectionText ctx={sectionTextCtx} k="livestream.eyebrow" className="eyebrow" fallback={t.livestreamLabel} />
@@ -1004,7 +1004,7 @@ export default function Sprinkles({
 
       <Sec unit="sponsors">
       {/* SPONSORS (Plus) */}
-      {isPaid && sponsors && sponsors.length > 0 && (
+      {sponsors && sponsors.length > 0 && (
         <section className="section sp-scallop bg-butter section-center">
           <Reveal className="wrap-wide">
             <SectionText ctx={sectionTextCtx} k="sponsors.eyebrow" className="eyebrow" fallback={t.sponsorsLabel} />
@@ -1040,7 +1040,7 @@ export default function Sprinkles({
 
       <Sec unit="songs">
       {/* SONG REQUESTS — ink, a spinning record */}
-      {isPaid && galleryToken && showSongRequests !== false && (
+      {galleryToken && (showSongRequests ?? isPaid) && (
         <section className="section sp-scallop bg-ink song-section section-center">
           <span className="record" aria-hidden="true" />
           <Reveal className="wrap">

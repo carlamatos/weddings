@@ -62,9 +62,9 @@ export function rsvpPlan(eventDate: string, type: RsvpEventType, finalCountDays:
   const steps: RsvpStep[] = [];
   if (t.saveTheDateMonths) {
     steps.push({
-      id: 'save', date: addMonths(eventDate, -t.saveTheDateMonths), title: 'Send save-the-dates',
+      id: 'save', date: addMonths(eventDate, -t.saveTheDateMonths), title: 'Send save the dates',
       text: type === 'destination' ? 'Guests need time to book flights, hotels and time off. Include the location and where to stay.' : 'Let guests block the date. Your website link can go on them, with details to follow.',
-      link: { label: 'Make a save-the-date', href: '/features/invitations' },
+      link: { label: 'Make a save the date', href: '/features/invitations' },
     });
   }
   steps.push({

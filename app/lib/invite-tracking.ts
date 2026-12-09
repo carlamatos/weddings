@@ -51,13 +51,13 @@ export function verifyInviteToken(token: string | null | undefined): InviteRef |
 // the sub-events they're invited to and their answers (app/lib/sub-events.ts);
 // save_the_date_at, when their save-the-date was emailed. And the table of
 // scheduled sends (app/lib/invitation-send.ts).
-const INVITE_COLUMN_COUNT = 6;
+const INVITE_COLUMN_COUNT = 7;
 let columnsReady: Promise<unknown> | null = null;
 export function ensureInviteColumns(): Promise<unknown> {
   columnsReady ??= (async () => {
     const has = await sql`
       SELECT column_name FROM information_schema.columns
-      WHERE table_name = 'event_guests' AND column_name IN ('opened_at', 'viewed_at', 'seats', 'invited_events', 'event_replies', 'save_the_date_at')
+      WHERE table_name = 'event_guests' AND column_name IN ('opened_at', 'viewed_at', 'seats', 'invited_events', 'event_replies', 'save_the_date_at', 'thank_you_at')
     `;
     const table = await sql`SELECT to_regclass('public.scheduled_sends') AS t`;
     if (has.rows.length < INVITE_COLUMN_COUNT || !table.rows[0]?.t) await addInviteColumns();
@@ -72,6 +72,8 @@ export async function addInviteColumns(): Promise<void> {
   await sql`ALTER TABLE event_guests ADD COLUMN IF NOT EXISTS invited_events JSONB`;
   await sql`ALTER TABLE event_guests ADD COLUMN IF NOT EXISTS event_replies JSONB`;
   await sql`ALTER TABLE event_guests ADD COLUMN IF NOT EXISTS save_the_date_at TIMESTAMPTZ`;
+  // When their thank-you card was sent (app/lib/thank-you.ts).
+  await sql`ALTER TABLE event_guests ADD COLUMN IF NOT EXISTS thank_you_at TIMESTAMPTZ`;
   await sql`
     CREATE TABLE IF NOT EXISTS scheduled_sends (
       id SERIAL PRIMARY KEY,

@@ -5,6 +5,7 @@ import { verifyPageToken } from '@/app/lib/page-token';
 import { guestAccessDenied, guestPageOffline, PAGE_UNAVAILABLE_ERROR } from '@/app/lib/page-access';
 import { clientIp, overRateLimit } from '@/app/lib/rate-limit';
 import { ensureLiveTables } from '@/app/lib/live-db';
+import { pageHasFeatureNow } from '@/app/lib/page-features';
 
 // A guest upvotes a requested song (Live Party). One vote per song per guest,
 // counted by a hash of their connection (never stored as is), so the DJ's
@@ -20,8 +21,8 @@ export async function POST(request: Request) {
   if (await overRateLimit(`song-vote:${ip}`, 60, 60 * 60 * 1000)) return NextResponse.json({ error: 'Too many votes. Please try again later.' }, { status: 429 });
   try {
     await ensureLiveTables();
-    const page = await sql`SELECT plan_type FROM user_page WHERE id = ${pageId} LIMIT 1`;
-    if (page.rows[0]?.plan_type !== 'paid') return NextResponse.json({ error: 'Feature not available' }, { status: 403 });
+    const page = await sql`SELECT id, plan_type FROM user_page WHERE id = ${pageId} LIMIT 1`;
+    if (!page.rows[0] || !(await pageHasFeatureNow(page.rows[0] as { id: number; plan_type: string | null }, 'song_requests'))) return NextResponse.json({ error: 'Feature not available' }, { status: 403 });
     const voter = createHash('sha256').update(`${pageId}:${ip}:${process.env.AUTH_SECRET ?? ''}`).digest('hex').slice(0, 32);
     const song = await sql`SELECT 1 FROM guests_songs WHERE id = ${songId} AND user_page_id = ${pageId}`;
     if (!song.rowCount) return NextResponse.json({ error: 'Song not found' }, { status: 404 });

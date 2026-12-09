@@ -7,6 +7,7 @@ import { usePlus } from './plus-gate';
 
 import { useDashText } from '@/app/ui/dashboard/dash-text';
 import { fill } from '@/app/lib/dash-text/fill';
+import { SwitchState, switchBox, switchTrack } from './section-toggle';
 const inputStyle: React.CSSProperties = {
   padding: '9px 12px', border: '1px solid #EDE8E3', borderRadius: 8, fontSize: 14,
   fontFamily: 'inherit', color: '#241F2B', outline: 'none', width: '100%', boxSizing: 'border-box',
@@ -21,7 +22,8 @@ export function PagePasswordForm({ pageId, initialEnabled, hasPassword: initialH
   // with Live Party: switching it on saves the password and asks to upgrade.
   const plus = usePlus();
   const [savedEnabled, setEnabled] = useState(initialEnabled);
-  const enabled = savedEnabled && plus.paid;
+  // Live Party, or Password Protection bought on its own.
+  const enabled = savedEnabled && plus.has('/password');
   const [hasPassword, setHasPassword] = useState(initialHasPassword);
   const [password, setPassword] = useState('');
   const [show, setShow] = useState(false);
@@ -42,7 +44,7 @@ export function PagePasswordForm({ pageId, initialEnabled, hasPassword: initialH
     setPassword('');
     setMessage({
       kind: 'ok',
-      text: !plus.paid ? d.pagePasswordForm.passwordSavedItProtectsYour
+      text: !plus.has('/password') ? d.pagePasswordForm.passwordSavedItProtectsYour
         : next.password
         ? result.value.enabled ? d.pagePasswordForm.passwordSavedProtectionIsOn : d.pagePasswordForm.passwordSavedProtectionIsOff
         : result.value.enabled ? d.pagePasswordForm.protectionIsOn : d.pagePasswordForm.protectionIsOffAnyoneWith,
@@ -53,7 +55,7 @@ export function PagePasswordForm({ pageId, initialEnabled, hasPassword: initialH
 
   return (
     <div style={{ background: '#fff', border: '1px solid #EDE8E3', borderRadius: 12, padding: 22, maxWidth: 640 }}>
-      <div style={{ display: 'flex', alignItems: 'center', gap: 12, marginBottom: 22 }}>
+      <div style={{ display: 'flex', alignItems: 'center', gap: 12, marginBottom: 22, padding: '12px 16px', borderRadius: 10, ...switchBox(enabled) }}>
         <button
           type="button"
           role="switch"
@@ -61,7 +63,7 @@ export function PagePasswordForm({ pageId, initialEnabled, hasPassword: initialH
           aria-label={d.pagePasswordForm.passwordProtection}
           disabled={saving || (!enabled && !hasPassword && !password)}
           onClick={async () => {
-            if (!plus.paid) {
+            if (!plus.has('/password')) {
               if (password && !tooShort) await save({ enabled: false, password });
               plus.ask({ section: '/password', turnOn: true });
               return;
@@ -70,15 +72,15 @@ export function PagePasswordForm({ pageId, initialEnabled, hasPassword: initialH
           }}
           style={{
             position: 'relative', width: 40, height: 22, borderRadius: 999, border: 'none', padding: 0, flexShrink: 0,
-            background: enabled ? '#3D6B46' : '#D9D2CB', cursor: saving ? 'default' : 'pointer',
+            ...switchTrack(enabled), cursor: saving ? 'default' : 'pointer',
             opacity: saving || (!enabled && !hasPassword && !password) ? 0.6 : 1,
           }}
         >
           <span style={{ position: 'absolute', top: 2, left: enabled ? 20 : 2, width: 18, height: 18, borderRadius: '50%', background: '#fff', boxShadow: '0 1px 3px rgba(0,0,0,0.25)', transition: 'left 0.15s ease' }} />
         </button>
         <span style={{ fontSize: 14, fontWeight: 500, color: '#241F2B' }}>
-          {d.pagePasswordForm.passwordProtection2} <strong>{enabled ? d.pagePasswordForm.on : d.pagePasswordForm.off}</strong>
-          {!plus.paid && <span style={{ color: '#6B6470' }}> {d.pagePasswordForm.turnsOnWithPlus}</span>}
+          {d.pagePasswordForm.passwordProtection} <SwitchState on={enabled}>{enabled ? d.pagePasswordForm.on : d.pagePasswordForm.off}</SwitchState>
+          {!plus.has('/password') && <span style={{ color: '#6B6470' }}> {d.pagePasswordForm.turnsOnWithPlus}</span>}
         </span>
       </div>
 

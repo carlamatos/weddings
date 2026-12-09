@@ -36,7 +36,7 @@ export async function holdReasons(ctx: InvitationContext, kind: SendKind, count:
   const res = await sql<{ hours: number; sent: number; admin_email: string | null }>`
     SELECT EXTRACT(EPOCH FROM (NOW() - u.created_at)) / 3600 AS hours, u.email AS admin_email,
            (SELECT count(*)::int FROM event_guests g JOIN user_page p ON p.id = g.user_page_id
-             WHERE p.user_id = u.id AND (g.invited_at IS NOT NULL OR g.save_the_date_at IS NOT NULL)) AS sent
+             WHERE p.user_id = u.id AND (g.invited_at IS NOT NULL OR g.save_the_date_at IS NOT NULL OR g.thank_you_at IS NOT NULL)) AS sent
     FROM users u WHERE u.id = ${ctx.page.user_id}
   `;
   const row = res.rows[0];
@@ -54,7 +54,7 @@ export async function holdReasons(ctx: InvitationContext, kind: SendKind, count:
 export async function firstBatchLeft(userId: string): Promise<number> {
   const res = await sql<{ sent: number }>`
     SELECT count(*)::int AS sent FROM event_guests g JOIN user_page p ON p.id = g.user_page_id
-    WHERE p.user_id = ${userId} AND (g.invited_at IS NOT NULL OR g.save_the_date_at IS NOT NULL)
+    WHERE p.user_id = ${userId} AND (g.invited_at IS NOT NULL OR g.save_the_date_at IS NOT NULL OR g.thank_you_at IS NOT NULL)
   `;
   return Math.max(0, FIRST_BATCH - (res.rows[0]?.sent ?? 0));
 }
@@ -78,7 +78,7 @@ export async function holdSend(ctx: InvitationContext, kind: SendKind, guestIds:
       const title = ctx.page.heading || ctx.page.slug;
       const html = wrap(`
         <h2 style="margin: 0 0 12px; font-size: 20px;">Invitations held for a quick look</h2>
-        <p style="margin: 0 0 16px; line-height: 1.6;">A new account is sending ${kind === 'save_the_date' ? 'save-the-dates' : 'invitations'}.
+        <p style="margin: 0 0 16px; line-height: 1.6;">A new account is sending ${kind === 'save_the_date' ? 'save the dates' : kind === 'thank_you' ? 'thank you cards' : 'invitations'}.
           ${sentNow ? `${sentNow} went out; ` : ''}<strong>${guestIds.length} are waiting</strong> and go out on their own
           at ${escHtml(when.toLocaleTimeString('en-US', { timeZone: 'America/Vancouver', hour: 'numeric', minute: '2-digit' }))} Pacific unless you stop them.</p>
         <table style="border-collapse: collapse; width: 100%; margin: 0 0 16px;">

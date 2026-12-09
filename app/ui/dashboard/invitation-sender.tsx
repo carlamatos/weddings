@@ -6,9 +6,10 @@ import { Fragment, useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { cancelScheduledSend, markGuestTexted, previewInvitationEmail, saveInvitationNote, sendInvitations, sendTestInvitation } from '@/app/lib/actions';
-import type { ScheduledSend, SendKind } from '@/app/lib/invitation-send';
+import type { ScheduledSend } from '@/app/lib/invitation-send';
+import { useCardKind } from './card-kind-context';
 import { INVITATION_NOTE_MAX, type InvitationDesign, type InvitationDetails } from '@/app/lib/invitation';
-import { invitationText, saveTheDateText, smsHref, whatsappHref } from '@/app/lib/invitation-text';
+import { invitationText, saveTheDateText, thankYouText, smsHref, whatsappHref } from '@/app/lib/invitation-text';
 import type { Guest } from '@/app/lib/definitions';
 import { STATUS, btn, card, cell, headCell, input, primary, statusPill } from './guest-ui';
 import { LocalDate } from './local-date';
@@ -66,6 +67,7 @@ export function InvitationSender({
   locked = false,
   inviteLinks = {},
   saveTheDate,
+  thankYou,
   scheduled = [],
 }: {
   pageId: number;
@@ -82,6 +84,9 @@ export function InvitationSender({
   // The page's save-the-date (app/lib/save-the-date.ts), when it has a date to
   // come: with "Save the date" chosen, texts send it instead of the invitation.
   saveTheDate?: { url: string; place: string };
+  // The thank-you card (app/lib/thank-you.ts): the photos and memories page
+  // (its message is written in the Words step and comes with the card kind).
+  thankYou: { photosUrl: string };
   // Sends the host scheduled (pending, and the last two weeks').
   scheduled?: ScheduledSend[];
 }) {
@@ -103,14 +108,20 @@ export function InvitationSender({
   const [previewGuest, setPreviewGuest] = useState('');
   const [preview, setPreview] = useState<{ subject: string; html: string } | { error: string } | null>(null);
 
-  const [kind, setKind] = useState<SendKind>('invitation');
-  // Texting (and copying) follows "What to send".
+  // What's sent: the card chosen in the Design step (InvitationDesigner),
+  // saved before this step opens.
+  const { kind, thankYouMessage } = useCardKind();
+  // Texting (and copying) follows it.
   const textingSaveTheDate = kind === 'save_the_date' && !!saveTheDate;
-  const messageFor = (g: Guest) => textingSaveTheDate
+  const messageFor = (g: Guest) => kind === 'thank_you'
+    ? thankYouText({ name: details.name, message: thankYouMessage, photosUrl: thankYou.photosUrl, language, guestName: g.name, hostName })
+    : textingSaveTheDate
     ? saveTheDateText({ name: details.name, date: details.date, place: saveTheDate!.place, url: saveTheDate!.url, language, guestName: g.name, hostName })
     : invitationText({ design, details: { ...details, url: inviteLinks[g.id] ?? details.url }, language, guestName: g.name, note: g.invitation_note, hostName });
   // Save-the-dates texted on this visit, shown before the page refreshes.
   const [savedNow, setSavedNow] = useState<Record<string, string>>({});
+  // Thank-you cards texted on this visit, likewise.
+  const [thankedNow, setThankedNow] = useState<Record<string, string>>({});
   const [filter, setFilter] = useState<Filter>('all');
   // When to send.
   const [later, setLater] = useState(false);
@@ -123,6 +134,8 @@ export function InvitationSender({
   const chosen = emailable.filter((g) => selected.has(g.id));
   // Not yet emailed or texted.
   const notInvited = emailable.filter((g) => !g.invited_at && !g.texted_at && !textedNow[g.id]);
+  // For the thank-you: the guests who said they're coming.
+  const cameGuests = emailable.filter((g) => g.status === 'attending');
   const allChosen = emailable.length > 0 && chosen.length === emailable.length;
   // Nobody invited yet: the preview and test come first.
   const firstTime = !guests.some((g) => g.invited_at || g.texted_at);
@@ -177,11 +190,12 @@ export function InvitationSender({
     });
   }
 
-  // A texted save-the-date counts as their save-the-date, not their invitation.
+  // A texted save-the-date (or thank-you) counts as that, not as their invitation.
   function onTexted(g: Guest, via: 'sms' | 'whatsapp') {
-    if (textingSaveTheDate) setSavedNow((prev) => ({ ...prev, [g.id]: new Date().toISOString() }));
+    if (kind === 'thank_you') setThankedNow((prev) => ({ ...prev, [g.id]: new Date().toISOString() }));
+    else if (textingSaveTheDate) setSavedNow((prev) => ({ ...prev, [g.id]: new Date().toISOString() }));
     else setTextedNow((prev) => ({ ...prev, [g.id]: via }));
-    markGuestTexted(pageId, g.id, via, textingSaveTheDate ? 'save_the_date' : 'invitation').then((r) => { if (r.ok) router.refresh(); }).catch(() => {});
+    markGuestTexted(pageId, g.id, via, kind === 'thank_you' ? 'thank_you' : textingSaveTheDate ? 'save_the_date' : 'invitation').then((r) => { if (r.ok) router.refresh(); }).catch(() => {});
   }
 
   async function copyMessage(g: Guest) {
@@ -228,10 +242,12 @@ export function InvitationSender({
       if (!when || Number.isNaN(when.getTime())) { setSendNotice({ kind: 'error', text: s.pickATime }); return; }
       sendAt = when.toISOString();
     }
-    const again = chosen.filter((g) => (kind === 'save_the_date' ? g.save_the_date_at : g.invited_at)).length;
+    const again = chosen.filter((g) => (kind === 'thank_you' ? g.thank_you_at : kind === 'save_the_date' ? g.save_the_date_at : g.invited_at)).length;
     const confirmText = sendAt
       ? fill(s.confirmSchedule, { length: chosen.length, v1, when: new Date(sendAt).toLocaleString(undefined, { dateStyle: 'medium', timeStyle: 'short' }) })
-      : (kind === 'save_the_date'
+      : (kind === 'thank_you'
+        ? fill(s.confirmThankYou, { length: chosen.length, v1 })
+        : kind === 'save_the_date'
         ? fill(s.confirmSaveTheDate, { length: chosen.length, v1 })
         : fill(s.emailYourInvitationToGuest, { length: chosen.length, v1 })) +
         (again ? fill(s.ofThemAlreadyReceivedIt, { again }) : '');
@@ -307,7 +323,7 @@ export function InvitationSender({
   return (
     <section style={card}>
       <div style={{ display: 'flex', alignItems: 'baseline', justifyContent: 'space-between', gap: 12, flexWrap: 'wrap', marginBottom: 6 }}>
-        <h2 style={{ fontSize: 18, fontWeight: 600, color: '#241F2B', margin: 0 }}>{d.invitationSender.sendInvitations}</h2>
+        <h2 style={{ fontSize: 18, fontWeight: 600, color: '#241F2B', margin: 0 }}>{kind === 'thank_you' ? d.invitationSender.sendThankYou : kind === 'save_the_date' ? d.invitationSender.sendSaveTheDate : d.invitationSender.sendInvitations}</h2>
         <Link href={guestListHref} style={{ fontSize: 14, fontWeight: 600, color: '#B6584A', textDecoration: 'none' }}>{d.invitationSender.addOrImportGuestsIn}</Link>
       </div>
 
@@ -352,14 +368,6 @@ export function InvitationSender({
 
           <div style={{ border: '1px solid #EDE8E3', background: '#FBF9F7', borderRadius: 10, padding: '12px 14px', marginBottom: 14 }}>
             <div style={{ display: 'flex', gap: 18, flexWrap: 'wrap', alignItems: 'center', marginBottom: 12, paddingBottom: 12, borderBottom: '1px solid #EDE8E3' }}>
-              <div role="radiogroup" aria-label={d.invitationSender.whatToSend} style={{ display: 'flex', gap: 6, alignItems: 'center', flexWrap: 'wrap' }}>
-                <span style={{ fontSize: 13, fontWeight: 600, color: '#6B6470' }}>{d.invitationSender.whatToSend}</span>
-                {(['invitation', 'save_the_date'] as const).map((k) => (
-                  <button key={k} type="button" role="radio" aria-checked={kind === k} onClick={() => setKind(k)} style={chip(kind === k)}>
-                    {k === 'invitation' ? d.invitationSender.kindInvitation : d.invitationSender.kindSaveTheDate}
-                  </button>
-                ))}
-              </div>
               <div role="radiogroup" aria-label={d.invitationSender.whenToSend} style={{ display: 'flex', gap: 6, alignItems: 'center', flexWrap: 'wrap' }}>
                 <span style={{ fontSize: 13, fontWeight: 600, color: '#6B6470' }}>{d.invitationSender.whenToSend}</span>
                 <button type="button" role="radio" aria-checked={!later} onClick={() => setLater(false)} style={chip(!later)}>{d.invitationSender.whenNow}</button>
@@ -368,23 +376,25 @@ export function InvitationSender({
                   <input type="datetime-local" aria-label={d.invitationSender.sendAtLabel} value={laterAt} min={minLater} onChange={(e) => setLaterAt(e.target.value)} style={{ ...input, padding: '5px 8px', fontSize: 13 }} />
                 )}
               </div>
-              {(kind === 'save_the_date' || later) && (
-                <p style={{ flexBasis: '100%', margin: 0, fontSize: 12, color: '#6B6470', lineHeight: 1.55 }}>
-                  {kind === 'save_the_date' && d.invitationSender.saveTheDateHint}{kind === 'save_the_date' && later ? ' ' : ''}{later && d.invitationSender.laterHint}
-                </p>
+              {later && (
+                <p style={{ flexBasis: '100%', margin: 0, fontSize: 12, color: '#6B6470', lineHeight: 1.55 }}>{d.invitationSender.laterHint}</p>
               )}
             </div>
             <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', alignItems: 'center' }}>
               <button type="button" style={{ ...btn, padding: '7px 12px', fontSize: 13 }} disabled={!emailable.length} onClick={() => setSelected(new Set(emailable.map((g) => g.id)))}>{fill(d.invitationSender.selectAll, { length: emailable.length })}</button>
-              <button type="button" style={{ ...btn, padding: '7px 12px', fontSize: 13 }} disabled={!notInvited.length} onClick={() => setSelected(new Set(notInvited.map((g) => g.id)))}>{fill(d.invitationSender.selectNotYetInvited, { length: notInvited.length })}</button>
+              {kind === 'thank_you' ? (
+                <button type="button" style={{ ...btn, padding: '7px 12px', fontSize: 13 }} disabled={!cameGuests.length} onClick={() => setSelected(new Set(cameGuests.map((g) => g.id)))}>{fill(d.invitationSender.selectGuestsWhoCame, { length: cameGuests.length })}</button>
+              ) : (
+                <button type="button" style={{ ...btn, padding: '7px 12px', fontSize: 13 }} disabled={!notInvited.length} onClick={() => setSelected(new Set(notInvited.map((g) => g.id)))}>{fill(d.invitationSender.selectNotYetInvited, { length: notInvited.length })}</button>
+              )}
               {chosen.length > 0 && <button type="button" style={{ ...btn, padding: '7px 12px', fontSize: 13 }} onClick={() => setSelected(new Set())}>{d.invitationSender.clear}</button>}
               <span style={{ flex: '1 1 auto' }} />
               <button type="button" style={{ ...btn, padding: '9px 14px', ...(firstTime ? { borderColor: '#B6584A', color: '#B6584A' } : {}) }} disabled={locked} onClick={openPreview}>{d.invitationSender.previewEmail}</button>
               <button type="button" style={{ ...btn, padding: '9px 14px', ...(firstTime ? { borderColor: '#B6584A', color: '#B6584A' } : {}) }} disabled={locked || sending !== null} onClick={sendTest}>{sending === 'test' ? d.invitationSender.sending : d.invitationSender.sendMeATest}</button>
               <button type="button" style={{ ...primary, opacity: chosen.length && !locked ? 1 : 0.5 }} disabled={locked || !chosen.length || sending !== null} onClick={sendToChosen}>
                 {sending === 'guests' ? d.invitationSender.sending
-                  : !chosen.length ? (later ? d.invitationSender.scheduleSend : kind === 'save_the_date' ? d.invitationSender.emailSaveTheDates : d.invitationSender.emailInvitations)
-                  : fill(later ? d.invitationSender.scheduleForGuests : kind === 'save_the_date' ? d.invitationSender.emailSaveTheDateGuests : d.invitationSender.emailGuest, { length: chosen.length, v1: chosen.length === 1 ? '' : 's' })}
+                  : !chosen.length ? (later ? d.invitationSender.scheduleSend : kind === 'thank_you' ? d.invitationSender.emailThankYous : kind === 'save_the_date' ? d.invitationSender.emailSaveTheDates : d.invitationSender.emailInvitations)
+                  : fill(later ? d.invitationSender.scheduleForGuests : kind === 'thank_you' ? d.invitationSender.emailThankYouGuests : kind === 'save_the_date' ? d.invitationSender.emailSaveTheDateGuests : d.invitationSender.emailGuest, { length: chosen.length, v1: chosen.length === 1 ? '' : 's' })}
               </button>
             </div>
             {firstTime && !locked && (
@@ -401,7 +411,7 @@ export function InvitationSender({
                   {scheduled.map((x) => (
                     <li key={x.id} style={{ display: 'flex', alignItems: 'center', gap: 10, flexWrap: 'wrap', fontSize: 13, color: '#241F2B' }}>
                       <span style={{ fontWeight: 600 }}><LocalDate iso={x.send_at} options={{ month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' }} /></span>
-                      <span>{fill(x.kind === 'save_the_date' ? d.invitationSender.scheduledSaveTheDate : d.invitationSender.scheduledInvitation, { n: x.guest_count })}</span>
+                      <span>{fill(x.kind === 'thank_you' ? d.invitationSender.scheduledThankYou : x.kind === 'save_the_date' ? d.invitationSender.scheduledSaveTheDate : d.invitationSender.scheduledInvitation, { n: x.guest_count })}</span>
                       <span style={{ color: x.status === 'failed' ? '#B91C1C' : x.status === 'sent' ? '#3D6B46' : '#6B6470' }}>
                         {x.status === 'pending' ? d.invitationSender.statusPending
                           : x.status === 'sending' ? d.invitationSender.sending
@@ -513,6 +523,11 @@ export function InvitationSender({
                           {(g.save_the_date_at || savedNow[g.id]) && (
                             <div style={{ color: '#3D6B46', fontWeight: 600, marginTop: 4 }}>
                               {d.invitationSender.savedTheDate} <LocalDate iso={(g.save_the_date_at || savedNow[g.id])!} options={{ month: 'short', day: 'numeric' }} />
+                            </div>
+                          )}
+                          {(g.thank_you_at || thankedNow[g.id]) && (
+                            <div style={{ color: '#3D6B46', fontWeight: 600, marginTop: 4 }}>
+                              {d.invitationSender.thanked} <LocalDate iso={(g.thank_you_at || thankedNow[g.id])!} options={{ month: 'short', day: 'numeric' }} />
                             </div>
                           )}
                           {(invitedOf(g, textedNow) || g.viewed_at) && <Progress g={g} labels={[s.stepOpened, s.stepViewed, s.stepReplied]} />}

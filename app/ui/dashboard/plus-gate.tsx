@@ -2,7 +2,7 @@
 
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
-import { CheckIcon, LockClosedIcon, SparklesIcon, XMarkIcon } from '@heroicons/react/24/outline';
+import { LockClosedIcon, SparklesIcon, XMarkIcon } from '@heroicons/react/24/outline';
 import { featurePriceLabel, PLUS_FEATURES, SOLD_FEATURES, sectionUnlocked } from '@/app/lib/plus-features';
 import { PLAN_CURRENCY, PLAN_PRICE_LABEL, PLAN_TERM_MONTHS } from '@/app/lib/plans';
 import { startPlusCheckout } from './upgrade-button';
@@ -27,6 +27,8 @@ type PlusContext = {
   has: (section: string) => boolean;
   // "$49.99 CAD", less what this page's own features already paid.
   livePartyPrice: string;
+  // The page's premium theme, when it may use it (PlusProvider).
+  premiumTheme?: string;
 };
 
 const Ctx = createContext<PlusContext>({ paid: true, expired: false, ask: () => {}, has: () => true, livePartyPrice: PLAN_PRICE_LABEL });
@@ -35,8 +37,11 @@ export function usePlus() {
   return useContext(Ctx);
 }
 
-export function PlusProvider({ pageId, paid, expired, features = [], livePartyPrice = PLAN_PRICE_LABEL, children }: {
+export function PlusProvider({ pageId, paid, expired, features = [], livePartyPrice = PLAN_PRICE_LABEL, premiumTheme, children }: {
   pageId?: number; paid: boolean; expired: boolean;
+  // The page's theme when it's a premium theme the page may use (Live Party,
+  // or bought): its sections (Menu Card, Wedding party) show in the dashboard.
+  premiumTheme?: string;
   // The Live Party features this page bought on its own.
   features?: string[];
   livePartyPrice?: string;
@@ -46,7 +51,7 @@ export function PlusProvider({ pageId, paid, expired, features = [], livePartyPr
   const ask = useCallback((a: Ask) => setAsking(a), []);
   const featureList = features.join(',');
   const has = useCallback((section: string) => sectionUnlocked(paid, featureList ? featureList.split(',') : [], section), [paid, featureList]);
-  const value = useMemo(() => ({ paid, expired, pageId, ask, has, livePartyPrice }), [paid, expired, pageId, ask, has, livePartyPrice]);
+  const value = useMemo(() => ({ paid, expired, pageId, ask, has, livePartyPrice, premiumTheme }), [paid, expired, pageId, ask, has, livePartyPrice, premiumTheme]);
   return (
     <Ctx.Provider value={value}>
       {children}
@@ -95,39 +100,42 @@ function UpgradeDialog({ pageId, section, turnOn, expired, livePartyPrice, onClo
         <button type="button" className="dash-plus-x" onClick={onClose} aria-label={d.plusGate.close}><XMarkIcon /></button>
         <span className="dash-plus-icon" aria-hidden="true"><SparklesIcon /></span>
         <h2 id="dash-plus-title">{title}</h2>
-        <p className="dash-plus-lead">
-          <strong>{d.plusGate.everythingYouVeSetUp}</strong>{' '}
-          {expired ? d.plusGate.extendPlus : d.plusGate.upgradeThisPageToPlus} {d.plusGate.and} {feature?.goesLive ?? d.plusGate.itGoesLiveForYour}
-          {turnOn && feature?.setting ? d.plusGate.weLlSwitchItOn : '.'}
-        </p>
-        <ul className="dash-plus-list">
-          <li><CheckIcon />{d.plusGate.everyPlusFeatureForThis}</li>
-          <li><CheckIcon />{fill(d.plusGate.onePaymentOfForMonths, { PLAN_PRICE_PLUS_TAX: `${livePartyPrice} + tax`, PLAN_TERM_MONTHS })}</li>
-          <li><CheckIcon />{d.plusGate.youComeStraightBackHere}</li>
-        </ul>
-        <p className="dash-plus-more"><LivePartyLink /></p>
+        {/* Two choices, alike: the feature on its own (first), then Live Party. */}
         {sold && (
           <div className="dash-plus-only">
             <p>
-              <strong>{fill(d.plusGate.onlyThisFeature, { name })}</strong>{' '}
-              {fill(d.plusGate.onlyThisFeatureDetail, { price: featurePriceLabel(sold, PLAN_CURRENCY), months: PLAN_TERM_MONTHS })}
+              <strong className="dash-plus-only-name">{fill(d.plusGate.onlyName, { name: sold.name })}</strong>
+              {boldPrice(d.plusGate.onlyPrice, featurePriceLabel(sold, PLAN_CURRENCY), PLAN_TERM_MONTHS)}
             </p>
             <button type="button" className="dash-plus-only-btn" onClick={() => upgrade(true)} disabled={loading !== null}>
-              {loading === 'feature' ? d.plusGate.openingCheckout : fill(d.plusGate.buyOnlyThis, { name })}
+              {loading === 'feature' ? d.plusGate.openingCheckout : fill(d.plusGate.buyOnlyThis, { name: sold.name })}
             </button>
           </div>
         )}
+        <div className="dash-plus-only">
+          <p>
+            <strong className="dash-plus-only-name">Live Party</strong>
+            {boldPrice(d.plusGate.livePartyBoxText, livePartyPrice, PLAN_TERM_MONTHS)}{' '}
+            <LivePartyLink />
+          </p>
+          <button type="button" className="dash-plus-only-btn dash-plus-only-btn--go" onClick={() => upgrade()} disabled={loading !== null}>
+            {loading === 'plus' ? d.plusGate.openingCheckout : turnOn && feature?.setting ? fill(d.plusGate.andTurnItOn, { v1: expired ? d.plusGate.extend : d.plusGate.upgrade }) : expired ? d.plusGate.extendPlus : d.plusGate.upgradeToPlus}
+          </button>
+        </div>
         {error && <p className="dash-plus-error" role="alert">{error}</p>}
         <div className="dash-plus-actions">
           <button type="button" className="dash-plus-later" onClick={onClose}>{d.plusGate.notNow}</button>
-          <button type="button" className="dash-plus-go" onClick={() => upgrade()} disabled={loading !== null}>
-            {loading === 'plus' ? d.plusGate.openingCheckout : turnOn && feature?.setting ? fill(d.plusGate.andTurnItOn, { v1: expired ? d.plusGate.extend : d.plusGate.upgrade }) : expired ? d.plusGate.extendPlus : d.plusGate.upgradeToPlus}
-          </button>
         </div>
       </div>
     </div>,
     document.body,
   );
+}
+
+// A price line with the price in bold: "{price} + tax, for {months} months."
+function boldPrice(template: string, price: string, months: number) {
+  const [before, after = ''] = fill(template, { months }).split('{price}');
+  return <>{before}<strong>{price}</strong>{after}</>;
 }
 
 // At the top of a Live Party screen on a free page: it's all usable, and when it
@@ -178,10 +186,11 @@ export function LivePartyLink({ className = 'dash-plus-link' }: { className?: st
   );
 }
 
-// A small lock for a button that needs Live Party on a free page.
-export function PlusLock() {
+// A small lock for a button that needs Live Party on a free page (or, with
+// `section`, that feature, which may be bought on its own).
+export function PlusLock({ section }: { section?: string } = {}) {
   const d = useDashText();
-  const { paid } = usePlus();
-  if (paid) return null;
+  const { paid, has } = usePlus();
+  if (section ? has(section) : paid) return null;
   return <LockClosedIcon aria-label={d.plusGate.needsPlus} style={{ width: 14, height: 14, marginRight: 6, verticalAlign: '-2px' }} />;
 }

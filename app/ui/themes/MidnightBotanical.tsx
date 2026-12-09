@@ -342,7 +342,7 @@ export default function MidnightBotanical({
 
       <Sec unit="livestream">
       {/* LIVE STREAM (Plus) */}
-      {isPaid && livestream && (
+      {livestream && (
         <div id="livestream" className="spine-section wide">
           <SectionText ctx={sectionTextCtx} k="livestream.eyebrow" className="eyebrow" fallback={t.livestreamLabel} />
           <SectionText ctx={sectionTextCtx} k="livestream.title" as="h2" className="title" fallback={t.watchLive} />
@@ -454,7 +454,7 @@ export default function MidnightBotanical({
 
       <Sec unit="sponsors">
       {/* SPONSORS (Plus) */}
-      {isPaid && sponsors && sponsors.length > 0 && (
+      {sponsors && sponsors.length > 0 && (
         <div className="spine-section wide">
           <SectionText ctx={sectionTextCtx} k="sponsors.eyebrow" className="eyebrow" fallback={t.sponsorsLabel} />
           <SectionText ctx={sectionTextCtx} k="sponsors.title" as="h2" className="title" fallback={t.ourSponsors} />
@@ -483,7 +483,7 @@ export default function MidnightBotanical({
 
       <Sec unit="songs">
       {/* SONG REQUESTS */}
-      {isPaid && galleryToken && showSongRequests !== false && (
+      {galleryToken && (showSongRequests ?? isPaid) && (
         <div style={{ padding: '80px 24px', maxWidth: 1000, margin: '0 auto' }}>
           <SectionText ctx={sectionTextCtx} k="songs.eyebrow" className="section-label" style={{ textAlign: 'center' }} fallback={t.buildOurPlaylist} />
           <SectionText ctx={sectionTextCtx} k="songs.title" as="h2" className="section-title" style={{ textAlign: 'center' }} fallback={t.songRequests} />

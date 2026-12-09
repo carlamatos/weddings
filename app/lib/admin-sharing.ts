@@ -28,7 +28,7 @@ export type SharingWeek = {
   made: number;
   confirmed: number;
   clicked: number;     // clicked a share button
-  sent: number;        // sent invitations or save-the-dates
+  sent: number;        // sent invitations or save the dates
   santa: number;       // drew Secret Santa names and told the participants
   visited: number;     // 3+ guest visitors
   rsvp: number;        // at least one RSVP

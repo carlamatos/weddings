@@ -77,8 +77,11 @@ export async function sendDueReminders(now = new Date(), sql: Sql = poolSql): Pr
     LEFT JOIN user_page_settings m ON m.user_page_id = up.id AND m.setting_name = 'reminder_message'
     LEFT JOIN user_page_settings tz ON tz.user_page_id = up.id AND tz.setting_name = 'reminder_timezone'
     LEFT JOIN event_themes et ON et.theme_id = up.theme_id
-    WHERE up.plan_type = 'paid'
-      AND (up.plan_expires_at IS NULL OR up.plan_expires_at > NOW())
+    WHERE (
+        (up.plan_type = 'paid' AND (up.plan_expires_at IS NULL OR up.plan_expires_at > NOW()))
+        -- Reminders bought on its own (app/lib/page-features.ts)
+        OR EXISTS (SELECT 1 FROM page_features pf WHERE pf.user_page_id = up.id AND pf.feature = 'reminders' AND pf.expires_at > NOW())
+      )
       AND COALESCE(up.status, 'active') NOT IN ('inactive', 'suspended', 'draft')
       AND up.event_date >= ${addDays(today, -1)}::date AND up.event_date <= ${horizon}::date
   `;

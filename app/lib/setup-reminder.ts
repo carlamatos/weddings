@@ -140,11 +140,11 @@ const FOLLOW_UP_TEXT = {
     },
     // share, when the event is months away (SAVE_THE_DATE_DAYS).
     saveTheDate: {
-      subject: (h: string) => `Send a save-the-date for ${h}`,
+      subject: (h: string) => `Send a save the date for ${h}`,
       heading: 'Let your guests save the date',
-      body: (h: string) => `<strong>${h}</strong> is online! Your event is still months away, but this is a good time to send the link as a save-the-date:
+      body: (h: string) => `<strong>${h}</strong> is online! Your event is still months away, but this is a good time to send the link as a save the date:
         guests note the day now, and come back to your page for the details and to RSVP. Send it in a group chat or by email — it’s the same link you’ll share later.`,
-      button: 'Send my save-the-date',
+      button: 'Send my save the date',
       after: 'Everyone who RSVPs is added to your guest list automatically, and you’ll get an email each time someone replies.',
     },
     questions: 'Questions, or stuck on something? Write to us at',

@@ -18,6 +18,7 @@ export function Countdown({
   todayHeading,
   unitLabels,
   sectionText,
+  ornament,
 }: {
   eventDate: string;
   eventTime?: string;
@@ -26,6 +27,8 @@ export function Countdown({
   todayHeading: string;
   unitLabels: { days: string; hours: string; mins: string; secs: string };
   sectionText?: SectionTextContext;
+  // Shown between the heading and the numbers (Antique's gold divider).
+  ornament?: React.ReactNode;
 }) {
   const target = new Date(eventDate + (eventTime ? `T${eventTime}` : 'T17:00:00')).getTime();
   // Server-render and client-hydration happen at different wall-clock
@@ -54,6 +57,7 @@ export function Countdown({
       {diff !== null && diff <= 0 && !sectionText?.pageId
         ? <h2 className="countdown-heading">{todayHeading}</h2>
         : <SectionText ctx={sectionText} k="countdown.title" as="h2" className="countdown-heading" fallback={heading} />}
+      {ornament}
       <div className="countdown-row">
         {([{ v: days, l: unitLabels.days }, { v: hours, l: unitLabels.hours }, { v: mins, l: unitLabels.mins }, { v: secs, l: unitLabels.secs }]).map(({ v, l }) => (
           <div key={l} className="countdown-block">

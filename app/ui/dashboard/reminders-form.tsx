@@ -149,7 +149,7 @@ export function RemindersForm({
         setStatus({
           ok: true,
           text: !schedule.size ? d.remindersForm.savedNoRemindersWillBe
-            : plus.paid ? d.remindersForm.savedYourRemindersAreScheduled
+            : plus.has('/reminders') ? d.remindersForm.savedYourRemindersAreScheduled
             : d.remindersForm.savedYourRemindersWillStart,
         });
         router.refresh(); // re-render the email preview with the new note

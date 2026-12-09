@@ -8,6 +8,8 @@ import { isPagePaidAndLive } from '@/app/lib/plans';
 import { DashboardGuestPhotos } from '@/app/ui/themes/GuestPhotoSection';
 import { SectionToggle } from '@/app/ui/dashboard/section-toggle';
 import { PhotoQrCard } from '@/app/ui/dashboard/photo-qr-card';
+import { signLookFor } from '@/app/lib/sign-looks';
+import { guestThemeSlug } from '@/app/lib/theme-purchases';
 import { GuestPhotoAllowance } from '@/app/ui/dashboard/guest-photo-allowance';
 import { HelpLink } from '@/app/ui/dashboard/help-link';
 import { PlanningToolTip } from '@/app/ui/dashboard/planning-tool-tip';
@@ -24,12 +26,13 @@ export default async function GuestPhotosPage({ params }: { params: Promise<{ pa
   const userPage = await requireOwnedPage(params);
   const paid = isPagePaidAndLive(userPage);
 
-  const [{ photos, hasMore }, settings, total] = await Promise.all([
+  const [{ photos, hasMore }, settings, total, signTheme] = await Promise.all([
     fetchGuestPhotos(userPage.id, 0, true),
     fetchPageSettings(userPage.id),
     sql<{ count: string }>`SELECT COUNT(*)::text AS count FROM guests_photos WHERE user_page_id = ${userPage.id}`
       .then((r) => Number(r.rows[0]?.count ?? 0))
       .catch(() => 0),
+    guestThemeSlug(userPage.id, userPage.theme_slug),
   ]);
   const on = areGuestPhotosOn(settings, paid);
 
@@ -51,6 +54,8 @@ export default async function GuestPhotosPage({ params }: { params: Promise<{ pa
         uploadUrl={`${publicPageUrl(userPage)}#photos`}
         heading={userPage.heading || ''}
         sectionOn={on}
+        // The sign in the theme guests see (a premium theme once it's bought).
+        look={signLookFor(signTheme)}
       />
 
       {paid && (

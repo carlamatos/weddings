@@ -14,6 +14,7 @@ export const SECTION_TEXT_KEYS = [
   'program.eyebrow', 'program.title',
   'rsvp.eyebrow', 'rsvp.title',
   'gallery.eyebrow', 'gallery.title',
+  'party.eyebrow', 'party.title',
   'photos.eyebrow', 'photos.title',
   'songs.eyebrow', 'songs.title',
   'share.eyebrow', 'share.title',

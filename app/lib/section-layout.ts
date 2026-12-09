@@ -19,7 +19,7 @@ export const SECTION_ORDER_SETTING = 'section_order';
 // Every section that can be moved, as themes mark them (<Sec unit="…">).
 export const SECTION_UNIT_KEYS = [
   'story', 'countdown', 'details', 'livestream', 'custom', 'program', 'rsvp', 'potluck',
-  'gift', 'gallery', 'registry', 'sponsors', 'photos', 'songs', 'share',
+  'gift', 'gallery', 'registry', 'sponsors', 'photos', 'songs', 'share', 'party',
 ] as const;
 export type SectionUnitKey = (typeof SECTION_UNIT_KEYS)[number];
 

@@ -93,6 +93,9 @@ html:has(.tp-dialog[open]) { overflow: hidden; }
 .tp-choose:hover { background: #9A4738; }
 .tp-choose[aria-pressed='true'] { background: #3D6B46; }
 .tp-choose svg { width: 17px; height: 17px; }
+/* Buying a premium theme: antique gold, like its Premium label */
+.tp-choose--buy { background: linear-gradient(100deg, #8A6A33, #B8955A 50%, #8A6A33); background-size: 200% 100%; background-position: 0 0; color: #fff; text-shadow: 0 1px 1px rgba(60,40,15,0.35); transition: background-position 0.5s ease, box-shadow 0.3s ease; }
+.tp-choose--buy:hover { background: linear-gradient(100deg, #8A6A33, #B8955A 50%, #8A6A33); background-size: 200% 100%; background-position: 100% 0; box-shadow: 0 4px 14px -6px rgba(125,94,43,0.7); }
 .tp-live { align-self: center; display: inline-flex; align-items: center; gap: 4px; font-size: 13px; font-weight: 600; color: #6B6470; text-decoration: none; }
 .tp-live:hover { color: #B6584A; text-decoration: underline; }
 .tp-live svg { width: 14px; height: 14px; }
@@ -165,3 +168,6 @@ html:has(.tp-dialog[open]) { overflow: hidden; }
 }
 .tp-view-back:hover { border-color: #6B6470; }
 .tp-view-back svg { width: 18px; height: 18px; }
+
+/* A premium theme (app/lib/premium-themes.ts): its price beside the category. */
+.tp-premium { display: inline-block; margin-left: 8px; padding: 2px 9px; border-radius: 999px; background: linear-gradient(100deg, #7D5E2B, #B08D4F 50%, #7D5E2B); color: #fff; font-size: 10.5px; font-weight: 700; letter-spacing: 0.6px; text-transform: uppercase; vertical-align: 1px; white-space: nowrap; }

@@ -10,21 +10,6 @@ import { useOpenEditor } from './open-editor';
 export function GalleryGrid({ images }: { images: GalleryImage[] }) {
   const [activeIndex, setActiveIndex] = useState<number | null>(null);
 
-  const close = useCallback(() => setActiveIndex(null), []);
-  const prev = useCallback(() => setActiveIndex((i) => (i === null ? null : (i - 1 + images.length) % images.length)), [images.length]);
-  const next = useCallback(() => setActiveIndex((i) => (i === null ? null : (i + 1) % images.length)), [images.length]);
-
-  useEffect(() => {
-    if (activeIndex === null) return;
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') close();
-      if (e.key === 'ArrowLeft') prev();
-      if (e.key === 'ArrowRight') next();
-    };
-    window.addEventListener('keydown', onKey);
-    return () => window.removeEventListener('keydown', onKey);
-  }, [activeIndex, close, prev, next]);
-
   if (!images.length) return null;
 
   return (
@@ -47,9 +32,35 @@ export function GalleryGrid({ images }: { images: GalleryImage[] }) {
           </button>
         ))}
       </div>
+      <GalleryLightbox images={images} index={activeIndex} onChange={setActiveIndex} />
+    </>
+  );
+}
 
+// ─── The full-screen viewer, shared by the grid and the slider ────
+// Shown while index isn't null; onChange(null) closes it.
+export function GalleryLightbox({ images, index: activeIndex, onChange }: { images: GalleryImage[]; index: number | null; onChange: (i: number | null) => void }) {
+  const close = useCallback(() => onChange(null), [onChange]);
+  const prev = useCallback(() => { if (activeIndex !== null) onChange((activeIndex - 1 + images.length) % images.length); }, [activeIndex, images.length, onChange]);
+  const next = useCallback(() => { if (activeIndex !== null) onChange((activeIndex + 1) % images.length); }, [activeIndex, images.length, onChange]);
+
+  useEffect(() => {
+    if (activeIndex === null) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') close();
+      if (e.key === 'ArrowLeft') prev();
+      if (e.key === 'ArrowRight') next();
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [activeIndex, close, prev, next]);
+
+  if (activeIndex === null || !images[activeIndex]) return null;
+
+  return (
+    <>
       {/* Class names let a theme restyle the lightbox (Forest makes it light). */}
-      {activeIndex !== null && (
+      {(
         <div
           className="gallery-lightbox"
           onClick={close}

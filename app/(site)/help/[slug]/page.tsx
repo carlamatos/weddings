@@ -11,6 +11,8 @@ import { HelpLayout } from '@/app/ui/marketing/help-layout';
 import { FeatureVideo } from '@/app/ui/marketing/feature-video';
 import { JsonLd } from '@/app/ui/marketing/json-ld';
 import { Rich } from '@/app/ui/marketing/article-blocks';
+import { featurePriceLabel, SOLD_FEATURES } from '@/app/lib/plus-features';
+import { PLAN_CURRENCY } from '@/app/lib/plans';
 
 // One help guide: the steps, tips, a how-to video when there is one, where
 // to do it in the dashboard and related guides.
@@ -64,9 +66,15 @@ export default async function HelpGuidePage({ params }: { params: Promise<{ slug
         <p className="hc-lead">{g.summary}</p>
         <article className="hc-article">
           {g.intro && <p className="hc-intro"><Rich text={g.intro} /></p>}
-          {g.plan && (
-            <p className="hc-plan">This is part of <Link href="/help/upgrade-to-plus">MyGala Live Party</Link>, a one-time payment per event page. You can set it up on a free page and it goes live when you upgrade.</p>
-          )}
+          {g.plan && (() => {
+            // The feature also sold on its own (app/lib/plus-features.ts), by its dashboard section.
+            const sold = g.dashboard ? SOLD_FEATURES[g.dashboard.path.replace(/^\/dashboard/, '')] : undefined;
+            return sold ? (
+              <p className="hc-plan">This is part of <Link href="/help/upgrade-to-plus">MyGala Live Party</Link>, or get {sold.name} on its own for {featurePriceLabel(sold, PLAN_CURRENCY)} + tax. Either way it’s a one-time payment per event page, for 12 months. You can set it up on a free page and it goes live once you have it.</p>
+            ) : (
+              <p className="hc-plan">This is part of <Link href="/help/upgrade-to-plus">MyGala Live Party</Link>, a one-time payment per event page. You can set it up on a free page and it goes live when you upgrade.</p>
+            );
+          })()}
           <h2 className="hc-h2">Step by step</h2>
           <ol className="hc-steps">
             {g.steps.map((s, i) => <li key={i}><Rich text={s} /></li>)}

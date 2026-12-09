@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { PremiumBadge } from './premium-badge';
 import type { ComponentType, ReactNode, SVGProps } from 'react';
 import {
   BellAlertIcon, CakeIcon, CalendarDaysIcon, CheckIcon, ClipboardDocumentCheckIcon, ClockIcon, GiftIcon,
@@ -153,6 +154,7 @@ export function LandingView({ page, templates, faqs, lang = 'en', footer }: {
             {templates.map((t) => (
               <div className="lp-template" role="listitem" key={t.slug}>
                 <a href={`/themes/${t.slug}`} className="theme-card" data-cta={cta(`template-${t.slug}`)}>
+                  <PremiumBadge slug={t.slug} />
                   <div className="theme-preview" style={{ overflow: 'hidden', background: t.bg }}>
                     <div style={{ position: 'absolute', top: 0, left: 0, width: `${100 / PREVIEW_SCALE}%`, transform: `scale(${PREVIEW_SCALE})`, transformOrigin: 'top left' }}>
                       <ThemeHeroPreview themeSlug={t.slug} {...t.sample} />

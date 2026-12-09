@@ -7,6 +7,8 @@ import { isDeadSubscription, subscriptionPeriodEnd } from '@/app/lib/subscriptio
 import { planExpiryFromPayment } from '@/app/lib/plans';
 import { isFeatureKey } from '@/app/lib/plus-features';
 import { recordFeaturePurchase } from '@/app/lib/page-features';
+import { recordThemePurchase } from '@/app/lib/theme-purchases';
+import { isPremiumTheme } from '@/app/lib/premium-themes';
 
 export async function POST(req: NextRequest) {
   const body = await req.text();
@@ -38,6 +40,11 @@ export async function POST(req: NextRequest) {
         const pageId = session.metadata?.pageId ? Number(session.metadata.pageId) : null;
         const customerId = session.customer as string | null;
         const paidExpiry = planExpiryFromPayment(session.created);
+        // A premium theme (metadata.theme): the page owns it for good.
+        if (isPremiumTheme(session.metadata?.theme)) {
+          await recordThemePurchase(session);
+          break;
+        }
         // One Live Party feature on its own (metadata.feature): recorded for
         // the page, which stays on its plan.
         if (isFeatureKey(session.metadata?.feature)) {

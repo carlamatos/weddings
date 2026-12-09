@@ -1,6 +1,9 @@
 "use server"
 
 import { subscribeToNewsletter } from './newsletter';
+import { THANK_YOU_MAX, THANK_YOU_SETTING, normalizeThankYouMessage } from '@/app/lib/thank-you';
+import { MENU_SETTING, normalizeMenu, type MenuCard } from '@/app/lib/menu-card';
+import { WEDDING_PARTY_SETTING, normalizeWeddingParty, type PartyMember } from '@/app/lib/wedding-party';
 import { isConsentLang, newsletterConsentRecord } from './newsletter-consent';
 import { RSVP_ALLOW_PARTY_SETTING, RSVP_PARTY_NAMES_SETTING, RSVP_ASK_PHONE_SETTING, RSVP_ACCEPT_TEXT_SETTING, RSVP_DECLINE_TEXT_SETTING, RSVP_NOTE_LABEL_SETTING, RSVP_NOTE_PLACEHOLDER_SETTING, cleanRsvpChoiceText, cleanRsvpNoteText } from './rsvp-form-options';
 import { EVENT_GOAL_SETTING, GOAL_RULES, isEventGoal, type EventGoal, PAGE_PURPOSE_SETTING, isPagePurpose } from './event-goals';
@@ -38,8 +41,11 @@ import { fetchUserPage, fetchOwnedPage, parsePageId, fetchPageQuota, countRecent
 import { isSuperAdmin } from './admin';
 import { MAX_NEW_PAGES_PER_DAY, MAX_NEW_PAGES_PER_MONTH } from './plans';
 import { createPlusCheckout } from './plus-checkout';
+import { isPremiumTheme, PREMIUM_FALLBACK_THEME } from './premium-themes';
+import { pageMayUseTheme, pagePremiumTheme, usablePremiumThemes } from './theme-purchases';
 import { safeHttpUrl } from './safe-url';
 import { isSectionBgKey, parseSectionBackground, sectionBgSettingName, type SectionBackground } from './section-background';
+import { isThemePhotoKey, isThemePhotoPos, isThemePhotoUrl, themePhotoPosSettingName, themePhotoSettingName } from './theme-photos';
 import { isReservedSlug } from './reserved-slugs';
 import { HEADING_MAX, SLUG_MAX, clampSlug } from './page-limits';
 import { screenPage } from './scam-screen';
@@ -274,6 +280,7 @@ function ensureOptionalEventDate(): Promise<unknown> {
     const wantsPlus = formData.get('plan') === 'plus';
     let prepaid = false;
     let newPageId: number | string | undefined;
+    let themePending = false;
     try {
       const theme_id = await themeIdForSlug(theme_slug);
       if (theme_id === null) {
@@ -287,6 +294,11 @@ function ensureOptionalEventDate(): Promise<unknown> {
       prepaid = user_id ? await hasPrepaidPlus(user_id) : false;
       const planRow = prepaid ? await sql`SELECT plan_expires_at FROM user_plans WHERE user_id = ${user_id} LIMIT 1` : null;
       const plan_type = prepaid ? 'paid' : 'free';
+      // A premium theme comes with Live Party, or is bought for the page: a
+      // page not getting Live Party starts on another theme, and goes to the
+      // theme's checkout below (paying switches it over).
+      themePending = isPremiumTheme(theme_slug) && !prepaid && !wantsPlus;
+      const pageThemeId = themePending ? await themeIdForSlug(PREMIUM_FALLBACK_THEME) ?? theme_id : theme_id;
       const plan_expires_at = planRow?.rows[0]?.plan_expires_at ?? null;
 
       // The create form's "Language of your page" (English unless chosen).
@@ -298,7 +310,7 @@ function ensureOptionalEventDate(): Promise<unknown> {
           location, user_email, user_phone, slug, url, street_address, unit_number, postal_code, city, country,
           place_id, formatted_address, venue_name, plan_type, plan_expires_at, status, language
         ) VALUES (
-          ${user_id}, ${event_name}, ${description}, ${description}, ${event_date ?? null}, ${event_time ?? null}, ${event_end_date ?? null}, ${event_end_time ?? null}, ${event_type}, ${theme_id},
+          ${user_id}, ${event_name}, ${description}, ${description}, ${event_date ?? null}, ${event_time ?? null}, ${event_end_date ?? null}, ${event_end_time ?? null}, ${event_type}, ${pageThemeId},
           ${location}, ${email}, ${user_phone}, ${slug}, ${url}, ${street_address}, ${unit_number}, ${postal_code}, ${city}, ${country},
           ${place_id ?? null}, ${formatted_address ?? null}, ${venue_name}, ${plan_type}, ${plan_expires_at}, ${verified ? 'active' : 'draft'}, ${pageLanguage}
         )
@@ -386,6 +398,21 @@ function ensureOptionalEventDate(): Promise<unknown> {
         checkoutUrl = await createPlusCheckout({ userId: user_id, email: session?.user?.email ?? undefined, pageId: Number(newPageId), origin });
       } catch (error) {
         console.error('Failed to start Live Party checkout for new page:', error);
+      }
+      if (checkoutUrl) redirect(checkoutUrl);
+    }
+
+    // Chose a premium theme without Live Party: pay for it now. Cancelling
+    // leaves the page on the free theme it started with, in the editor.
+    if (themePending && newPageId && user_id) {
+      let checkoutUrl: string | null = null;
+      try {
+        const h = await headers();
+        const origin = h.get('origin') ?? process.env.NEXT_PUBLIC_BASE_URL ?? 'http://localhost:3000';
+        const editor = pagePath(newPageId);
+        checkoutUrl = await createPlusCheckout({ userId: user_id, email: session?.user?.email ?? undefined, pageId: Number(newPageId), origin, theme: theme_slug, cancelPath: editor, returnPath: editor });
+      } catch (error) {
+        console.error('Failed to start the premium theme checkout for new page:', error);
       }
       if (checkoutUrl) redirect(checkoutUrl);
     }
@@ -669,16 +696,16 @@ export async function saveCustomSection(
   }
 }
 
-type SponsorInput = { imageUrl?: string | null; imageBg?: string | null; description?: string | null };
+type SponsorInput = { imageUrl?: string | null; imageBg?: string | null; imageFill?: boolean; description?: string | null };
 
-function cleanSponsorInput(data: SponsorInput): PlusResult<{ imageUrl: string | null; imageBg: string | null; description: string | null }> {
+function cleanSponsorInput(data: SponsorInput): PlusResult<{ imageUrl: string | null; imageBg: string | null; imageFill: boolean; description: string | null }> {
   const imageUrl = data?.imageUrl || null;
   if (imageUrl !== null && !isUploadedImageUrl(imageUrl)) return { ok: false, error: 'That image couldn’t be used. Please upload it again.' };
   const imageBg = data?.imageBg || null;
   if (imageBg !== null && !isHexColor(imageBg)) return { ok: false, error: 'That background colour isn’t valid.' };
   const description = (typeof data?.description === 'string' ? data.description : '').replace(/\r\n/g, '\n').trim().slice(0, SPONSOR_DESCRIPTION_MAX) || null;
   if (!imageUrl && !description) return { ok: false, error: 'Add an image or a short description.' };
-  return { ok: true, value: { imageUrl, imageBg: imageUrl ? imageBg : null, description } };
+  return { ok: true, value: { imageUrl, imageBg: imageUrl ? imageBg : null, imageFill: !!imageUrl && data?.imageFill === true, description } };
 }
 
 export async function addSponsor(
@@ -693,9 +720,9 @@ export async function addSponsor(
     const count = await sql`SELECT COUNT(*)::int AS n, COALESCE(MAX(position), 0)::int AS last FROM page_sponsors WHERE user_page_id = ${owned.value}`;
     if (count.rows[0].n >= SPONSOR_MAX_COUNT) return { ok: false, error: `You can add up to ${SPONSOR_MAX_COUNT} sponsors.` };
     const result = await sql<Sponsor>`
-      INSERT INTO page_sponsors (user_page_id, image_url, image_bg, description, position)
-      VALUES (${owned.value}, ${input.value.imageUrl}, ${input.value.imageBg}, ${input.value.description}, ${count.rows[0].last + 1})
-      RETURNING id, user_page_id, image_url, image_bg, description, position
+      INSERT INTO page_sponsors (user_page_id, image_url, image_bg, image_fill, description, position)
+      VALUES (${owned.value}, ${input.value.imageUrl}, ${input.value.imageBg}, ${input.value.imageFill}, ${input.value.description}, ${count.rows[0].last + 1})
+      RETURNING id, user_page_id, image_url, image_bg, image_fill, description, position
     `;
     revalidatePath('/', 'layout');
     return { ok: true, value: result.rows[0] };
@@ -717,9 +744,9 @@ export async function updateSponsor(
     const owned = await ownedPlusPageId(pageId, { setup: true });
     if (!owned.ok) return owned;
     const result = await sql<Sponsor>`
-      UPDATE page_sponsors SET image_url = ${input.value.imageUrl}, image_bg = ${input.value.imageBg}, description = ${input.value.description}
+      UPDATE page_sponsors SET image_url = ${input.value.imageUrl}, image_bg = ${input.value.imageBg}, image_fill = ${input.value.imageFill}, description = ${input.value.description}
       WHERE id = ${sponsorId} AND user_page_id = ${owned.value}
-      RETURNING id, user_page_id, image_url, image_bg, description, position
+      RETURNING id, user_page_id, image_url, image_bg, image_fill, description, position
     `;
     if (!result.rows[0]) return { ok: false, error: 'Sponsor not found.' };
     revalidatePath('/', 'layout');
@@ -1320,14 +1347,21 @@ export async function saveInvitationNote(pageId: number, guestId: string, raw: s
 // to this guest from the guest list. The message goes from their own phone,
 // so this marks the tap, not delivery.
 // kind 'save_the_date': they texted the save-the-date, which is recorded as
-// the guest's save-the-date (save_the_date_at), not as their invitation.
-export async function markGuestTexted(pageId: number, guestId: string, via: 'sms' | 'whatsapp', kind: 'invitation' | 'save_the_date' = 'invitation'): Promise<{ ok: boolean }> {
+// the guest's save-the-date (save_the_date_at), not as their invitation;
+// 'thank_you' likewise as their thank-you card (thank_you_at).
+export async function markGuestTexted(pageId: number, guestId: string, via: 'sms' | 'whatsapp', kind: 'invitation' | 'save_the_date' | 'thank_you' = 'invitation'): Promise<{ ok: boolean }> {
   try {
     if (!UUID_RE.test(guestId) || (via !== 'sms' && via !== 'whatsapp')) return { ok: false };
     if (!(await isEmailVerified())) return { ok: false };
     const owned = await ownedPlusPageId(pageId, { setup: true });
     if (!owned.ok) return { ok: false };
-    const res = kind === 'save_the_date'
+    if (kind === 'thank_you') await ensureInviteColumns();
+    const res = kind === 'thank_you'
+      ? await sql`
+        UPDATE event_guests SET thank_you_at = NOW()
+        WHERE id = ${guestId}::uuid AND user_page_id = ${owned.value}
+      `
+      : kind === 'save_the_date'
       ? await sql`
         UPDATE event_guests SET save_the_date_at = NOW()
         WHERE id = ${guestId}::uuid AND user_page_id = ${owned.value}
@@ -1341,6 +1375,74 @@ export async function markGuestTexted(pageId: number, guestId: string, via: 'sms
   } catch (error) {
     console.error('Failed to mark guest texted:', error);
     return { ok: false };
+  }
+}
+
+// Saves the page's printable menu card (app/lib/menu-card.ts). It's only ever
+// printed by the host, never shown to guests or emailed.
+export async function saveMenuCard(pageId: number, menu: unknown): Promise<{ ok: true; menu: MenuCard } | { ok: false; error: string }> {
+  try {
+    const value = normalizeMenu(menu);
+    if (!value) return { ok: false, error: 'Couldn’t read the menu. Please try again.' };
+    const owned = await ownedPlusPageId(pageId, { setup: true });
+    if (!owned.ok) return { ok: false, error: 'Page not found.' };
+    const json = JSON.stringify(value);
+    await sql`
+      INSERT INTO user_page_settings (user_page_id, setting_name, setting_value)
+      VALUES (${owned.value}, ${MENU_SETTING}, ${json})
+      ON CONFLICT (user_page_id, setting_name) DO UPDATE SET setting_value = ${json}, updated_at = NOW()
+    `;
+    return { ok: true, menu: value };
+  } catch (error) {
+    console.error('Failed to save menu card:', error);
+    return { ok: false, error: 'Couldn’t save the menu. Please try again.' };
+  }
+}
+
+// Saves the wedding party (app/lib/wedding-party.ts). A premium theme
+// section: only while the page's theme is a premium one it may use.
+export async function saveWeddingParty(pageId: number, members: unknown): Promise<{ ok: true; members: PartyMember[] } | { ok: false; error: string }> {
+  try {
+    const value = normalizeWeddingParty(members);
+    if (!value) return { ok: false, error: 'Couldn’t read the wedding party. Please try again.' };
+    const session = await auth();
+    const userId = session?.user?.id;
+    const pid = parsePageId(pageId);
+    const page = userId && pid !== null ? await fetchOwnedPage(userId, pid) : undefined;
+    if (!page || pid === null) return { ok: false, error: 'Page not found.' };
+    if (!(await pagePremiumTheme(page))) return { ok: false, error: 'The wedding party comes with premium themes.' };
+    const json = JSON.stringify(value);
+    await sql`
+      INSERT INTO user_page_settings (user_page_id, setting_name, setting_value)
+      VALUES (${pid}, ${WEDDING_PARTY_SETTING}, ${json})
+      ON CONFLICT (user_page_id, setting_name) DO UPDATE SET setting_value = ${json}, updated_at = NOW()
+    `;
+    revalidatePath('/', 'layout');
+    return { ok: true, members: value };
+  } catch (error) {
+    console.error('Failed to save wedding party:', error);
+    return { ok: false, error: 'Couldn’t save the wedding party. Please try again.' };
+  }
+}
+
+// Saves the host's thank-you message (app/lib/thank-you.ts); '' goes back to
+// the default wording. It's screened with the rest of the page before any send.
+export async function saveThankYouMessage(pageId: number, message: string): Promise<{ ok: true; message: string } | { ok: false; error: string }> {
+  try {
+    const value = normalizeThankYouMessage(message);
+    if (value === null) return { ok: false, error: `Please keep the message under ${THANK_YOU_MAX} characters.` };
+    const owned = await ownedPlusPageId(pageId, { setup: true });
+    if (!owned.ok) return { ok: false, error: 'Page not found.' };
+    await sql`
+      INSERT INTO user_page_settings (user_page_id, setting_name, setting_value)
+      VALUES (${owned.value}, ${THANK_YOU_SETTING}, ${value})
+      ON CONFLICT (user_page_id, setting_name) DO UPDATE SET setting_value = ${value}, updated_at = NOW()
+    `;
+    revalidatePath('/dashboard', 'layout');
+    return { ok: true, message: value };
+  } catch (error) {
+    console.error('Failed to save thank-you message:', error);
+    return { ok: false, error: 'Couldn’t save the message. Please try again.' };
   }
 }
 
@@ -1715,6 +1817,72 @@ export async function updateSectionBackground(pageId: number, key: string, value
     return true;
   } catch (error) {
     console.error('Failed to update section background:', error);
+    return false;
+  }
+}
+
+// A premium theme's swappable section photo (app/lib/theme-photos.ts): the
+// owner's uploaded photo, or null for the theme's own.
+// Where a premium theme's photo sits in its frame (dragged in the editor);
+// null puts it back where the theme has it.
+export async function updateThemePhotoPosition(pageId: number, key: string, pos: string | null): Promise<boolean> {
+  if (!isThemePhotoKey(key)) return false;
+  if (pos !== null && !isThemePhotoPos(pos)) return false;
+  const settingName = themePhotoPosSettingName(key);
+  const session = await auth();
+  const userId = session?.user?.id;
+  const pid = parsePageId(pageId);
+  if (!userId || pid === null) return false;
+  try {
+    if (pos) {
+      const res = await sql`
+        INSERT INTO user_page_settings (user_page_id, setting_name, setting_value)
+        SELECT id, ${settingName}::text, ${pos}::text FROM user_page WHERE id = ${pid} AND user_id = ${userId}
+        ON CONFLICT (user_page_id, setting_name) DO UPDATE SET setting_value = ${pos}, updated_at = NOW()
+      `;
+      if (!res.rowCount) return false;
+    } else {
+      await sql`
+        DELETE FROM user_page_settings
+        WHERE setting_name = ${settingName}
+          AND user_page_id IN (SELECT id FROM user_page WHERE id = ${pid} AND user_id = ${userId})
+      `;
+    }
+    revalidatePath('/', 'layout');
+    return true;
+  } catch (error) {
+    console.error('Failed to save the photo position:', error);
+    return false;
+  }
+}
+
+export async function updateThemePhoto(pageId: number, key: string, url: string | null): Promise<boolean> {
+  if (!isThemePhotoKey(key)) return false;
+  if (url !== null && !isThemePhotoUrl(url)) return false;
+  const settingName = themePhotoSettingName(key);
+  const session = await auth();
+  const userId = session?.user?.id;
+  const pid = parsePageId(pageId);
+  if (!userId || pid === null) return false;
+  try {
+    if (url) {
+      const res = await sql`
+        INSERT INTO user_page_settings (user_page_id, setting_name, setting_value)
+        SELECT id, ${settingName}::text, ${url}::text FROM user_page WHERE id = ${pid} AND user_id = ${userId}
+        ON CONFLICT (user_page_id, setting_name) DO UPDATE SET setting_value = ${url}, updated_at = NOW()
+      `;
+      if (!res.rowCount) return false;
+    } else {
+      await sql`
+        DELETE FROM user_page_settings
+        WHERE setting_name = ${settingName}
+          AND user_page_id IN (SELECT id FROM user_page WHERE id = ${pid} AND user_id = ${userId})
+      `;
+    }
+    revalidatePath('/', 'layout');
+    return true;
+  } catch (error) {
+    console.error('Failed to update theme photo:', error);
     return false;
   }
 }
@@ -2225,12 +2393,25 @@ async function themeIdForSlug(slug: string): Promise<string | null> {
 
 // Switch a page to another theme (the editor's theme gallery), by the
 // theme's slug: a theme new to this database is added on the way.
-export async function updateTheme(pageId: number, themeSlug: string): Promise<{ ok: boolean }> {
+// The premium themes this page may use now (the editor's theme gallery).
+export async function fetchUsablePremiumThemes(pageId: number): Promise<string[]> {
+  const session = await auth();
+  const userId = session?.user?.id;
+  const pid = parsePageId(pageId);
+  if (!userId || pid === null || !(await fetchOwnedPage(userId, pid))) return [];
+  return usablePremiumThemes(pid);
+}
+
+// A premium theme only once the page may use it (Live Party, or bought):
+// else needsPurchase, and the gallery offers to buy it instead.
+export async function updateTheme(pageId: number, themeSlug: string): Promise<{ ok: boolean; needsPurchase?: boolean }> {
   const session = await auth();
   const userId = session?.user?.id;
   const pid = parsePageId(pageId);
   if (!userId || pid === null || typeof themeSlug !== 'string') return { ok: false };
   try {
+    if (!(await fetchOwnedPage(userId, pid))) return { ok: false };
+    if (!(await pageMayUseTheme(pid, themeSlug))) return { ok: false, needsPurchase: true };
     const themeId = await themeIdForSlug(themeSlug);
     if (themeId === null) return { ok: false };
     await sql`UPDATE user_page SET theme_id = ${themeId} WHERE id = ${pid} AND user_id = ${userId}`;

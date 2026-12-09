@@ -108,6 +108,16 @@ export async function POST(request: Request) {
     WHERE NOT EXISTS (SELECT 1 FROM event_themes WHERE slug = 'champagne')
   `;
 
+  // Antique theme (Weddings category, key 'wedding'): the first premium
+  // theme, bought per page (app/lib/premium-themes.ts).
+  await sql`
+    INSERT INTO event_themes (name, description, slug)
+    SELECT 'Antique',
+           'Aged paper, antique gold and sepia ink, set in Cormorant Garamond, Pinyon Script, Cinzel and EB Garamond. The couple''s photo in a carved gold oval frame over a moving film of embossed paper, the RSVP on a torn embossed card beside an old wall telephone, the map in the same gold frame, the story on an embossed letter, the gallery as an old photo album and the countdown over a gramophone. A premium theme for timeless, romantic weddings.',
+           'antique'
+    WHERE NOT EXISTS (SELECT 1 FROM event_themes WHERE slug = 'antique')
+  `;
+
   // Sprinkles theme (Celebrations category, key 'birthdays').
   await sql`
     INSERT INTO event_themes (name, description, slug)
@@ -233,6 +243,10 @@ export async function POST(request: Request) {
   await sql`CREATE INDEX IF NOT EXISTS idx_page_sponsors_page ON page_sponsors (user_page_id, position)`;
   // Optional '#RRGGBB' shown behind a sponsor's image (transparent logos).
   await sql`ALTER TABLE page_sponsors ADD COLUMN IF NOT EXISTS image_bg TEXT`;
+  // A custom domain bought on its own (app/lib/page-features.ts): until when.
+  await sql`ALTER TABLE user_page ADD COLUMN IF NOT EXISTS domain_paid_until TIMESTAMPTZ`;
+  // The image fills the card's picture area, cropped (photos), not shown whole (logos).
+  await sql`ALTER TABLE page_sponsors ADD COLUMN IF NOT EXISTS image_fill BOOLEAN NOT NULL DEFAULT false`;
 
   // Plus: Potluck — what each guest is bringing, one entry per email per page.
   await sql`

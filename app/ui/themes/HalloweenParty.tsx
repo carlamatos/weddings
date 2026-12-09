@@ -744,7 +744,7 @@ export default function HalloweenParty({
 
       <Sec unit="livestream">
       {/* LIVE STREAM (Plus) */}
-      {isPaid && livestream && (
+      {livestream && (
         <Reveal>
           <div id="livestream" className="section section-center">
             <div className="wrap-wide">
@@ -905,7 +905,7 @@ export default function HalloweenParty({
 
       <Sec unit="sponsors">
       {/* SPONSORS (Plus) */}
-      {isPaid && sponsors && sponsors.length > 0 && (
+      {sponsors && sponsors.length > 0 && (
         <Reveal>
           <div className="section section-center">
             <div className="wrap-wide">
@@ -944,7 +944,7 @@ export default function HalloweenParty({
 
       <Sec unit="songs">
       {/* SONG REQUESTS */}
-      {isPaid && galleryToken && showSongRequests !== false && (
+      {galleryToken && (showSongRequests ?? isPaid) && (
         <div className="song-section">
           <BatFlight color="#2E2A2C" count={2} />
           <Reveal style={{ position: 'relative', zIndex: 2 }}>

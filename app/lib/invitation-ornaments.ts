@@ -12,7 +12,11 @@ import { FLOURISH_DIVIDERS } from './invitation-flourishes';
 
 export type OrnamentKind = 'divider' | 'frame';
 export type OrnamentOccasion = 'wedding' | 'christmas' | 'birthday' | 'halloween';
-export type Ornament = { id: string; name: string; occasion: OrnamentOccasion; body: string };
+// image: a picture instead of a drawing (a public path, e.g. the Antique
+// theme's gold acanthus): shown as it is, in its own colours, not recoloured.
+// premiumTheme: part of that premium theme's set, offered only to pages that
+// may use the theme (Live Party, or bought; app/lib/theme-purchases.ts).
+export type Ornament = { id: string; name: string; occasion: OrnamentOccasion; body: string; image?: string; imageRatio?: number; premiumTheme?: string };
 
 export const ORNAMENT_OCCASIONS: { key: OrnamentOccasion; label: string }[] = [
   { key: 'wedding', label: 'Weddings' },
@@ -393,7 +397,9 @@ const laurelSprig = (() => {
 })();
 
 const DIVIDER_LIST: Ornament[] = [
-  // The calligraphic flourishes first (filled outlines, even-odd).
+  // The Antique theme's gold acanthus (a picture), then the calligraphic
+  // flourishes (filled outlines, even-odd).
+  { id: 'gold-acanthus', name: 'Gold acanthus', occasion: 'wedding', body: '', image: '/images/themes/heirloom/divider.webp', imageRatio: 900 / 123, premiumTheme: 'antique' },
   ...FLOURISH_DIVIDERS.map((x): Ornament => ({ id: x.id, name: x.name, occasion: 'wedding', body: `<path d="${x.d}" fill="currentColor" fill-rule="evenodd" stroke="none"/>` })),
   {
     id: 'wedding-scroll', name: 'Scroll', occasion: 'wedding',
@@ -780,6 +786,8 @@ const FRAME_LIST: Ornament[] = [
   { id: 'wedding-fern', name: 'Ferns', occasion: 'wedding', body: fernFrame },
   { id: 'wedding-geometric', name: 'Double rule, corner lines', occasion: 'wedding', body: geoFrame },
   { id: 'wedding-ribbon', name: 'Ribbon', occasion: 'wedding', body: ribbonFrame },
+  // The Ribbon frame without its bow and ribbons: the fine border and its corner dots.
+  { id: 'wedding-dotted-rule', name: 'Fine rule, corner dots', occasion: 'wedding', body: rect(30, 0, 'stroke-width="1"') + fourCorners(dot(30, 30, 2.4)) },
   { id: 'christmas-mistletoe', name: 'Mistletoe', occasion: 'christmas', body: mistletoeFrame },
   { id: 'christmas-baubles', name: 'Baubles', occasion: 'christmas', body: baublesFrame },
   { id: 'christmas-stars', name: 'Star garland', occasion: 'christmas', body: starsFrame },
@@ -806,6 +814,13 @@ export function findOrnament(kind: OrnamentKind, id: string | null | undefined):
 // `width`, a fixed-size image (for the PNG); otherwise it fills its box.
 export function ornamentSvg(kind: OrnamentKind, ornament: Ornament, color = 'currentColor', width?: number): string {
   const { w, h } = ORNAMENT_VIEWBOX[kind];
+  if (ornament.image) {
+    // A picture: centred in the ornament's box at its own proportions.
+    const ih = Math.min(h, w / (ornament.imageRatio ?? w / h));
+    const pic = `<image href="${ornament.image}" x="0" y="${((h - ih) / 2).toFixed(2)}" width="${w}" height="${ih.toFixed(2)}" preserveAspectRatio="xMidYMid meet"/>`;
+    const box = width ? `width="${width}" height="${Math.round((width * h) / w)}"` : `style="display:block;width:100%;height:auto"`;
+    return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" ${box} aria-hidden="true">${pic}</svg>`;
+  }
   const size = width ? `width="${width}" height="${Math.round((width * h) / w)}"` : `style="display:block;width:100%;height:${kind === 'frame' ? '100%' : 'auto'}"`;
   const body = color === 'currentColor' ? ornament.body : ornament.body.replaceAll('currentColor', color);
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" ${size} fill="none" stroke="${color}" stroke-width="${kind === 'frame' ? 1.5 : 1.3}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${body}</svg>`;
@@ -829,6 +844,7 @@ const PALETTES: Record<string, string[]> = {
   'wild-flores': ['#BE7922', '#3E3A2C', '#CE9BC8', '#7D8B5A', '#FFFFFF'],
   'forest': ['#5E7165', '#2F3532', '#96B28F', '#AAB27D', '#FFFFFF'],
   'champagne': ['#B8955A', '#2B2A30', '#C48A80', '#DCC495', '#FFFFFF'],
+  'antique': ['#B08D4F', '#33281F', '#9C7B5B', '#D9C08C', '#7D5E2B'],
   'western': ['#A4452B', '#2B1B12', '#C9A26B', '#E2B36B', '#F4EADB'],
   'terracotta-harvest': ['#BC5A38', '#CC9A3E', '#7A6451', '#3D2B1F', '#A9C4DE'],
   'midnight-botanical': ['#C9A75D', '#F5EEDC', '#8C7440', '#B25A4A', '#D9B96E'],

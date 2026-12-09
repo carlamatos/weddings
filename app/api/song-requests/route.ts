@@ -6,6 +6,7 @@ import { sql } from '@vercel/postgres';
 import { verifyPageToken } from '@/app/lib/page-token';
 import { overRateLimit } from '@/app/lib/rate-limit';
 import { ownsPage, parsePageId } from '@/app/lib/data';
+import { pageHasFeatureNow } from '@/app/lib/page-features';
 
 // Per-visitor limit, stored in Postgres (app/lib/rate-limit) so it holds across serverless instances.
 const WINDOW_MS = 60 * 60 * 1000;
@@ -84,11 +85,11 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: 'This page is password protected.' }, { status: 403 });
   }
 
-  // Verify paid plan
+  // Live Party, or Song Requests bought on its own
   const pageResult = await sql`
-    SELECT plan_type FROM user_page WHERE id = ${pageId} LIMIT 1
+    SELECT id, plan_type FROM user_page WHERE id = ${pageId} LIMIT 1
   `;
-  if (!pageResult.rows[0] || pageResult.rows[0].plan_type !== 'paid') {
+  if (!pageResult.rows[0] || !(await pageHasFeatureNow(pageResult.rows[0] as { id: number; plan_type: string | null }, 'song_requests'))) {
     return NextResponse.json({ error: 'Feature not available' }, { status: 403 });
   }
 

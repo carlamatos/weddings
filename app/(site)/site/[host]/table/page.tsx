@@ -11,6 +11,7 @@ import { fetchPageFeatures, pageHasFeature } from '@/app/lib/page-features';
 import PagePasswordGate from '@/app/ui/page-password-gate';
 import PageUnavailable from '@/app/ui/page-unavailable';
 import FindTable from '@/app/ui/find-table';
+import { pageHasFeatureNow } from '@/app/lib/page-features';
 
 // <custom domain>/table — Find Your Table (Live Party); proxy.ts rewrites it here.
 // Like the custom-domain page itself, there's no owner preview (the
@@ -20,7 +21,7 @@ export async function generateMetadata({ params }: { params: Promise<{ host: str
   const page = await fetchUserPageByDomain(decodeURIComponent((await params).host));
   if (!page) return {};
   const settings = await fetchPageSettings(page.id);
-  if (isPageLocked(settings, page.plan_type === 'paid')) return LOCKED_PAGE_METADATA;
+  if (isPageLocked(settings, await pageHasFeatureNow(page, 'password'))) return LOCKED_PAGE_METADATA;
   const t = getTranslations(page.language || 'en');
   return { title: { absolute: `${t.findTableTitle} · ${page.heading}` }, robots: { index: false, follow: false } };
 }

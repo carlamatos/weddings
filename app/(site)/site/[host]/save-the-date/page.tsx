@@ -7,6 +7,7 @@ import { isPageOffline } from '@/app/lib/page-status';
 import { hasSaveTheDate } from '@/app/lib/save-the-date';
 import PageUnavailable from '@/app/ui/page-unavailable';
 import { SaveTheDateView, saveTheDateMetadata } from '@/app/ui/save-the-date-view';
+import { pageHasFeatureNow } from '@/app/lib/page-features';
 
 // <custom domain>/save-the-date (rewritten here by proxy.ts): the same
 // save-the-date as mygala.ca/<slug>/save-the-date.
@@ -15,7 +16,7 @@ export async function generateMetadata({ params }: { params: Promise<{ host: str
   const page = await fetchUserPageByDomain(decodeURIComponent((await params).host));
   if (!page || isPageOffline(page.status)) return { robots: { index: false, follow: false } };
   const settings = await fetchPageSettings(page.id);
-  if (isPageLocked(settings, page.plan_type === 'paid')) return LOCKED_PAGE_METADATA;
+  if (isPageLocked(settings, await pageHasFeatureNow(page, 'password'))) return LOCKED_PAGE_METADATA;
   return saveTheDateMetadata(page);
 }
 

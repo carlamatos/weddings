@@ -54,7 +54,7 @@ const CELEBRATIONS = '/events/celebrations';
 export const FREE_TOOLS = [
   { path: '/wedding-budget-calculator', name: 'Wedding budget calculator', text: 'Split your budget across every part of your wedding, with your must-haves.' },
   { path: '/guest-count-planner', name: 'Guest count planner', text: 'See how many of the people you invite will likely come, and if they fit your venue.' },
-  { path: '/rsvp-deadline-calculator', name: 'RSVP deadline calculator', text: 'Get your RSVP deadline and when to send save-the-dates, invitations and reminders.' },
+  { path: '/rsvp-deadline-calculator', name: 'RSVP deadline calculator', text: 'Get your RSVP deadline and when to send save the dates, invitations and reminders.' },
   { path: '/wedding-colour-palette', name: 'Wedding colour palette generator', text: 'Pick a style and a colour you love, and get a matching palette.' },
 ];
 
@@ -324,7 +324,7 @@ export const BLOG_POSTS: BlogPost[] = [
               '**Serve a smart menu.** Family-style or stations can cost less than plated dinners, and a limited bar (beer, wine and one signature drink) costs less than a full one.',
               '**Use in-season flowers and more greenery.** Ask your florist what’s at its best on your date.',
               '**Move ceremony flowers to the reception,** so they’re paid for once.',
-              '**Go digital for save-the-dates and invitations.** No printing or postage, and guests RSVP in one tap. A [wedding website](/wedding-website) holds every detail in one link.',
+              '**Go digital for save the dates and invitations.** No printing or postage, and guests RSVP in one tap. A [wedding website](/wedding-website) holds every detail in one link.',
               '**Book a photographer for fewer hours.** Most of the key moments happen in six or seven.',
               '**Skip what your guests won’t miss.** Favours, extra welcome signs and chair covers are easy to drop.',
             ],
@@ -368,19 +368,19 @@ export const BLOG_POSTS: BlogPost[] = [
     seo: {
       title: 'RSVP Deadline Calculator: When Should RSVPs Be Due?',
       description:
-        'Free RSVP deadline calculator: get your RSVP deadline from your event date, plus when to send save-the-dates, invitations and reminders.',
+        'Free RSVP deadline calculator: get your RSVP deadline from your event date, plus when to send save the dates, invitations and reminders.',
       keywords: ['rsvp deadline calculator', 'when should rsvp be due', 'rsvp deadline wedding', 'how far in advance to send wedding invitations', 'rsvp date', 'when to send invitations', 'rsvp by date'],
     },
     eyebrow: 'RSVPs',
     title: 'RSVP deadline calculator',
     lead:
-      'Pick your event date and tell the calculator when your caterer or venue needs the final numbers. It sets your RSVP deadline, with time to chase late replies, and works out when to send save-the-dates, invitations and reminders. Copy the wording for your invitation or add every date to your calendar.',
-    summary: 'Get your RSVP deadline and when to send save-the-dates, invitations and reminders, with a calendar of every date.',
+      'Pick your event date and tell the calculator when your caterer or venue needs the final numbers. It sets your RSVP deadline, with time to chase late replies, and works out when to send save the dates, invitations and reminders. Copy the wording for your invitation or add every date to your calendar.',
+    summary: 'Get your RSVP deadline and when to send save the dates, invitations and reminders, with a calendar of every date.',
     cardImage: '/images/guides/free-tools/rsvp-deadline-calculator.jpg',
-    cardAlt: 'The MyGala RSVP deadline calculator showing an RSVP deadline and a timeline from save-the-dates to the wedding day',
+    cardAlt: 'The MyGala RSVP deadline calculator showing an RSVP deadline and a timeline from save the dates to the wedding day',
     app: {
       name: 'RSVP deadline calculator',
-      description: 'Enter an event date, the type of event and when the caterer needs final numbers, and get the RSVP deadline, the dates to send save-the-dates, invitations and reminders, invitation wording and a calendar file.',
+      description: 'Enter an event date, the type of event and when the caterer needs final numbers, and get the RSVP deadline, the dates to send save the dates, invitations and reminders, invitation wording and a calendar file.',
       category: 'UtilitiesApplication',
     },
     published: '2026-11-07',
@@ -415,10 +415,10 @@ export const BLOG_POSTS: BlogPost[] = [
           {
             type: 'list',
             items: [
-              '**Weddings:** invitations 6 to 8 weeks before, save-the-dates 6 to 8 months before.',
-              '**Destination weddings:** invitations about 12 weeks before, save-the-dates 9 to 12 months before, so guests can book travel.',
-              '**Parties and celebrations:** invitations 3 to 4 weeks before. Save-the-dates are optional.',
-              '**Galas and corporate events:** invitations about 6 weeks before, save-the-dates about 3 months before.',
+              '**Weddings:** invitations 6 to 8 weeks before, save the dates 6 to 8 months before.',
+              '**Destination weddings:** invitations about 12 weeks before, save the dates 9 to 12 months before, so guests can book travel.',
+              '**Parties and celebrations:** invitations 3 to 4 weeks before. Save the dates are optional.',
+              '**Galas and corporate events:** invitations about 6 weeks before, save the dates about 3 months before.',
             ],
           },
           { type: 'p', text: 'Sending around a holiday? Add a week or two, because people are busy and travelling.' },
@@ -652,7 +652,7 @@ export const BLOG_POSTS: BlogPost[] = [
           {
             type: 'list',
             items: [
-              'Save-the-dates, invitations and your wedding website',
+              'Save the dates, invitations and your wedding website',
               'Wedding party attire, ties and pocket squares',
               'Flowers and greenery',
               'Linens, napkins and table runners',
@@ -698,7 +698,7 @@ export const BLOG_POSTS: BlogPost[] = [
               'Look at fabric swatches in daylight and under warm light',
               'Ask your florist which flowers in your colours are in season',
               'Share your palette with your partner, wedding party and vendors',
-              'Use your colours on your save-the-dates, invitations and wedding website',
+              'Use your colours on your save the dates, invitations and wedding website',
             ],
           },
         ],
@@ -800,7 +800,7 @@ export const BLOG_POSTS: BlogPost[] = [
               'Check the date, the times and the venue’s address',
               'Send yourself a test RSVP to make sure it reaches you',
               'Add your welcome message and a banner photo you love',
-              'Put the link on your save-the-dates and invitations',
+              'Put the link on your save the dates and invitations',
             ],
           },
           { type: 'note', text: 'Not sure what else to put on your page? See [what to include on a wedding website](/blog/how-to-make-a-wedding-website), from the schedule to the registry and travel details.' },
@@ -876,10 +876,10 @@ export const BLOG_POSTS: BlogPost[] = [
               `Create a [wedding website](${WEDDINGS}) with your date, venue, travel details and FAQs`,
               'Reserve hotel room blocks for out-of-town guests',
               'Book an engagement photo session, if you want one',
-              'Send save-the-dates, especially for destination or holiday weddings',
+              'Send save the dates, especially for destination or holiday weddings',
             ],
           },
-          { type: 'note', text: `A [wedding website](${WEDDINGS}) saves you dozens of repeat questions later. Share the link on your save-the-dates so guests know where to look.` },
+          { type: 'note', text: `A [wedding website](${WEDDINGS}) saves you dozens of repeat questions later. Share the link on your save the dates so guests know where to look.` },
         ],
       },
       {
@@ -1016,7 +1016,7 @@ export const BLOG_POSTS: BlogPost[] = [
     eyebrow: 'Wedding websites',
     title: 'What to include on a wedding website',
     lead:
-      'A wedding website is the one link your guests come back to from the save-the-date to the morning after. Here’s everything it should include, so guests never have to text you for the address again.',
+      'A wedding website is the one link your guests come back to from the save the date to the morning after. Here’s everything it should include, so guests never have to text you for the address again.',
     summary: 'The essentials every guest looks for, the extras they’ll thank you for, and a checklist to tick off.',
     cardImage: '/images/themes/love/aisle.jpeg',
     published: '2026-08-20',
@@ -1081,14 +1081,14 @@ export const BLOG_POSTS: BlogPost[] = [
       {
         heading: 'A web address that’s easy to type',
         blocks: [
-          { type: 'p', text: 'Your web address is what goes on your save-the-dates and invitations, so keep it short and easy to type. Every MyGala page gets a free address like **mygala.ca/emma-and-liam**. If you’d like your own, such as emmaandliam.com, you can connect a [custom domain](/features/custom-domain) with Live Party.' },
+          { type: 'p', text: 'Your web address is what goes on your save the dates and invitations, so keep it short and easy to type. Every MyGala page gets a free address like **mygala.ca/emma-and-liam**. If you’d like your own, such as emmaandliam.com, you can connect a [custom domain](/features/custom-domain) with Live Party.' },
         ],
       },
       {
         heading: 'Check it, then share the link',
         blocks: [
           { type: 'p', text: 'Before you share, open your page on your phone the way a guest would. Check the date, the times and the addresses, and send a test RSVP to make sure it reaches you.' },
-          { type: 'p', text: 'Then share the link everywhere: on your save-the-dates and invitations, in your group chats and by email. Set your RSVP deadline about 3 to 4 weeks before the wedding so you have time to give final numbers to your caterer.' },
+          { type: 'p', text: 'Then share the link everywhere: on your save the dates and invitations, in your group chats and by email. Set your RSVP deadline about 3 to 4 weeks before the wedding so you have time to give final numbers to your caterer.' },
           { type: 'image', src: '/images/themes/midnight-botanical/wedding_venue.jpg', alt: 'A garden ceremony with pink drapes over a wooden arch and white chairs on the lawn' },
         ],
       },
@@ -1107,7 +1107,7 @@ export const BLOG_POSTS: BlogPost[] = [
               'Add travel, hotel, dress code and registry details',
               'Choose your page’s language',
               'Preview it on your phone and send a test RSVP',
-              'Share the link on your save-the-dates and invitations',
+              'Share the link on your save the dates and invitations',
             ],
           },
           { type: 'note', text: 'Planning the rest of the wedding too? Our [complete wedding planning checklist](/blog/wedding-planning-checklist) covers every task from 12 months out to the thank-you notes.' },
@@ -1117,7 +1117,7 @@ export const BLOG_POSTS: BlogPost[] = [
     faqs: [
       { q: 'How much does a wedding website cost?', a: 'A MyGala wedding website is free to create and share, with every template, RSVPs, the guest list, the countdown, event details and the schedule. Invitations by email, text and WhatsApp are free too. MyGala Live Party is a one-time payment per wedding website (not a subscription) that adds features like the photo slideshow, reminders, livestream, a custom domain and room for up to 500 guest photos (free pages get 50).' },
       { q: 'What should the first section of a wedding website say?', a: 'Your names, the date and the city, with a photo you love and a line or two of welcome. Guests should see at a glance whose wedding it is and when, with an RSVP button close by.' },
-      { q: 'When should our wedding website go live?', a: 'Ideally before your save-the-dates go out, about 8 to 12 months before the wedding, so you can put the link on them. Start with the date and location, and add the rest as you book it.' },
+      { q: 'When should our wedding website go live?', a: 'Ideally before your save the dates go out, about 8 to 12 months before the wedding, so you can put the link on them. Start with the date and location, and add the rest as you book it.' },
       { q: 'Can we keep our wedding website after the wedding?', a: 'Yes. Your page stays online as a keepsake after the wedding.' },
     ],
     related: ['event-templates', 'invitations', 'guest-photo-qr-code', 'event-reminder-emails', 'custom-sections', 'custom-domain'],

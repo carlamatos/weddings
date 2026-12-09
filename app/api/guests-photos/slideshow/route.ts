@@ -7,6 +7,7 @@ import { fetchPageSettings } from '@/app/lib/data';
 import { areGuestPhotosOn } from '@/app/lib/guest-photos';
 import { isSlideshowLive } from '@/app/lib/slideshow';
 import { fetchSlideshowPhotos } from '@/app/lib/slideshow-data';
+import { pageHasFeatureNow } from '@/app/lib/page-features';
 
 // The live slideshow (<page>/slideshow) asks for the photo list every few
 // seconds: new uploads join the show, and photos the host deletes leave it.
@@ -18,12 +19,14 @@ export async function GET(request: Request) {
   if (await guestAccessDenied(request, pageId)) return NextResponse.json({ error: 'This page is password protected.' }, { status: 403 });
 
   const [page, settings] = await Promise.all([
-    sql<{ plan_type: string | null; user_id: string }>`SELECT plan_type, user_id FROM user_page WHERE id = ${pageId} LIMIT 1`,
+    sql<{ id: number; plan_type: string | null; user_id: string }>`SELECT id, plan_type, user_id FROM user_page WHERE id = ${pageId} LIMIT 1`,
     fetchPageSettings(pageId),
   ]);
   const row = page.rows[0];
   const isPaid = row?.plan_type === 'paid';
-  if (!isSlideshowLive(isPaid, areGuestPhotosOn(settings, isPaid))) {
+  // Live Party, or the Slideshow bought on its own.
+  const slideshowOn = !!row && (await pageHasFeatureNow(row, 'slideshow'));
+  if (!isSlideshowLive(slideshowOn, areGuestPhotosOn(settings, isPaid))) {
     const session = await auth();
     if (!row || session?.user?.id !== row.user_id) return NextResponse.json({ error: 'The slideshow is off.' }, { status: 403 });
   }

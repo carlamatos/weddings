@@ -1,3 +1,4 @@
+import { pagePremiumTheme } from '@/app/lib/theme-purchases';
 import Link from 'next/link';
 import { Suspense } from 'react';
 import { notFound, redirect } from 'next/navigation';
@@ -69,6 +70,8 @@ export default async function DashboardShell({
     ? await Promise.all([fetchPageSettings(page.id), fetchSetupCounts(page.id), fetchPageFeatures(page.id), isPagePaidAndLive(page) ? Promise.resolve(null) : livePartyPriceCents(page.id)])
     : [];
   const status = page && settings ? sectionStatus(page, settings, features) : undefined;
+  // The page's premium theme, when it may use it: its own dashboard sections show.
+  const premiumTheme = page ? await pagePremiumTheme(page) : undefined;
   // "Your page is 3/5 ready" at the top of the sidebar.
   const setup = page && counts ? setupSteps(page, counts, d.setupSteps) : undefined;
 
@@ -84,6 +87,7 @@ export default async function DashboardShell({
       paid={page ? isPagePaidAndLive(page) : true}
       expired={expired}
       features={features ?? []}
+      premiumTheme={premiumTheme}
       livePartyPrice={livePartyCents ? `$${(livePartyCents / 100).toFixed(2)} ${PLAN_CURRENCY}` : undefined}
     >
     <div className={`dash dash-shell ${greatVibes.variable}`}>

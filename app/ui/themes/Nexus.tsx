@@ -534,7 +534,7 @@ export default function Nexus({
 
       <Sec unit="livestream">
       {/* LIVE STREAM (Plus) */}
-      {isPaid && livestream && (
+      {livestream && (
         <Reveal>
           <div id="livestream" className="section section-center">
             <div className="wrap-wide">
@@ -698,7 +698,7 @@ export default function Nexus({
 
       <Sec unit="sponsors">
       {/* SPONSORS (Plus) */}
-      {isPaid && sponsors && sponsors.length > 0 && (
+      {sponsors && sponsors.length > 0 && (
         <Reveal>
           <div className="section section-center">
             <div className="wrap-wide">
@@ -738,7 +738,7 @@ export default function Nexus({
 
       <Sec unit="songs">
       {/* MUSIC REQUESTS */}
-      {isPaid && galleryToken && showSongRequests !== false && (
+      {galleryToken && (showSongRequests ?? isPaid) && (
         <>
           <NexusDivider />
           <Reveal>

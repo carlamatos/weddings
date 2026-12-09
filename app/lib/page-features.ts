@@ -17,7 +17,23 @@ export { pageHasFeature } from './plus-features';
 export const STRIPE_PRODUCTS: Record<FeatureKey | 'live_party', string | undefined> = {
   live_party: process.env.STRIPE_PRODUCT_LIVE_PARTY || undefined,
   find_your_table: process.env.STRIPE_PRODUCT_FIND_YOUR_TABLE || 'prod_VlJ1jPFW4PKJrO',
+  // Until these products exist in Stripe (and their IDs are set), checkout
+  // names them itself.
+  sponsors: process.env.STRIPE_PRODUCT_SPONSORS || undefined,
+  reminders: process.env.STRIPE_PRODUCT_REMINDERS || undefined,
+  slideshow: process.env.STRIPE_PRODUCT_SLIDESHOW || undefined,
+  song_requests: process.env.STRIPE_PRODUCT_SONG_REQUESTS || undefined,
+  livestream: process.env.STRIPE_PRODUCT_LIVESTREAM || undefined,
+  password: process.env.STRIPE_PRODUCT_PASSWORD || undefined,
+  custom_domain: process.env.STRIPE_PRODUCT_CUSTOM_DOMAIN || undefined,
 };
+
+// Whether one page has a feature, for server code that has the page but not
+// its purchases: Live Party, or the feature bought on its own.
+export async function pageHasFeatureNow(page: { id: number | string; plan_type?: string | null }, key: FeatureKey): Promise<boolean> {
+  if (page.plan_type === 'paid') return true;
+  return (await fetchPageFeatures(page.id)).includes(key);
+}
 
 let tableReady: Promise<unknown> | null = null;
 export function ensurePageFeaturesTable(): Promise<unknown> {
@@ -67,6 +83,8 @@ export async function livePartyPriceCents(pageId: number | string): Promise<numb
     const { rows } = await sql<{ credit: number | null }>`
       SELECT sum(amount_cents)::int AS credit FROM page_features
       WHERE user_page_id = ${pageId} AND expires_at > NOW() AND lower(currency) = 'cad'
+        -- Premium themes are their own purchase, not credit toward Live Party.
+        AND feature NOT LIKE 'theme:%'
     `;
     return Math.max(full - (rows[0]?.credit ?? 0), Math.round(full / 2));
   } catch (error) {
@@ -91,5 +109,13 @@ export async function recordFeaturePurchase(session: Stripe.Checkout.Session, ex
     FROM user_page WHERE id = ${pageId} AND user_id = ${userId}
     ON CONFLICT (stripe_session_id) DO NOTHING
   `;
+  // The custom domain: kept on the page too (user_page.domain_paid_until), so
+  // the page's address (publicPageUrl, which has only the page) can use it.
+  if (feature === 'custom_domain') {
+    await sql`
+      UPDATE user_page SET domain_paid_until = GREATEST(COALESCE(domain_paid_until, ${expiresAt.toISOString()}::timestamptz), ${expiresAt.toISOString()}::timestamptz)
+      WHERE id = ${pageId} AND user_id = ${userId}
+    `;
+  }
   return feature;
 }

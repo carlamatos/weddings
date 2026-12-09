@@ -1,4 +1,5 @@
 import type { InvitationDesign, InvitationDetails } from './invitation';
+import { thankYouCopy } from './thank-you';
 
 // The invitation as a text message, for the host to send from their own
 // phone (Invitations → guest list → Text / WhatsApp / Copy). Built from the
@@ -67,6 +68,24 @@ export function saveTheDateText({ name, date, place, url, language, guestName, h
     t.toFollow,
     `${t.calendar} ${url}`,
     hostName?.trim() ? `— ${hostName.trim()}` : '',
+  ];
+  return parts.filter(Boolean).join('\n\n');
+}
+
+// The thank-you card as a text message (the Send step with "Thank you"
+// chosen): "Thank you" and the event's name, the host's message, and the
+// photos and memories page (app/lib/thank-you.ts).
+export function thankYouText({ name, message, photosUrl, language, guestName, hostName }: {
+  name: string; message: string; photosUrl: string; language?: string | null; guestName?: string; hostName?: string;
+}): string {
+  const lang: Lang = language === 'fr' || language === 'es' ? language : 'en';
+  const t = thankYouCopy(lang);
+  const parts = [
+    guestName?.trim() ? COPY[lang].greeting(guestName.trim()) : '',
+    `${lang === 'es' ? '¡' : ''}${t.textIntro}!`,
+    message.trim(),
+    `${t.textPhotos} ${photosUrl}`,
+    hostName?.trim() ? `— ${hostName.trim()}` : `— ${name}`,
   ];
   return parts.filter(Boolean).join('\n\n');
 }

@@ -3,7 +3,7 @@
 import {
   DocumentIcon, GiftTopIcon, UsersIcon, GlobeAltIcon, PhotoIcon, MusicalNoteIcon,
   CalendarDaysIcon, BellAlertIcon, RectangleStackIcon, TrophyIcon, GiftIcon, VideoCameraIcon,
-  Squares2X2Icon, LockClosedIcon, CakeIcon, EnvelopeIcon, ChevronRightIcon, UserGroupIcon, QuestionMarkCircleIcon, TvIcon, BanknotesIcon, ClockIcon, ChatBubbleBottomCenterTextIcon } from '@heroicons/react/24/outline';
+  Squares2X2Icon, LockClosedIcon, CakeIcon, EnvelopeIcon, ChevronRightIcon, UserGroupIcon, QuestionMarkCircleIcon, TvIcon, BanknotesIcon, ClockIcon, ChatBubbleBottomCenterTextIcon, ClipboardDocumentListIcon, HeartIcon } from '@heroicons/react/24/outline';
 import { CheckCircleIcon, SparklesIcon } from '@heroicons/react/20/solid';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
@@ -21,6 +21,10 @@ import type { DashText } from '@/app/lib/dash-text/en';
 import { fill } from '@/app/lib/dash-text/fill';
 type NavItem = { name: keyof DashText['screens']; section: string; icon: typeof DocumentIcon };
 
+// Sections that come with a premium theme (Live Party, or bought): shown only
+// while the page's theme is one it may use (usePlus().premiumTheme).
+const PREMIUM_SECTIONS = new Set(['/menu', '/wedding-party']);
+
 // Grouped by what the host is doing: building the page, looking after the
 // guests, running the day itself, planning (budget and timeline), and the
 // page's settings. On a free page,
@@ -35,6 +39,7 @@ const GROUPS: { title: keyof DashText['navGroups']; links: NavItem[] }[] = [
       { name: 'editEventPage', section: '', icon: DocumentIcon },
       { name: 'eventProgram', section: '/event-program', icon: CalendarDaysIcon },
       { name: 'customSections', section: '/custom-sections', icon: RectangleStackIcon },
+      { name: 'weddingParty', section: '/wedding-party', icon: HeartIcon },
       { name: 'registry', section: '/registry', icon: GiftIcon },
       { name: 'sponsors', section: '/sponsors', icon: TrophyIcon },
     ],
@@ -57,6 +62,7 @@ const GROUPS: { title: keyof DashText['navGroups']; links: NavItem[] }[] = [
       { name: 'photoSlideshow', section: '/slideshow', icon: TvIcon },
       { name: 'messagesWall', section: '/messages', icon: ChatBubbleBottomCenterTextIcon },
       { name: 'findYourTable', section: '/seating', icon: UserGroupIcon },
+      { name: 'menuCard', section: '/menu', icon: ClipboardDocumentListIcon },
       { name: 'songRequests', section: '/song-requests', icon: MusicalNoteIcon },
       { name: 'liveStream', section: '/livestream', icon: VideoCameraIcon },
       { name: 'potluck', section: '/potluck', icon: CakeIcon },
@@ -103,6 +109,7 @@ export default function NavLinks({
   const isPlus = (link: NavItem) => !isPaid && link.section in PLUS_FEATURES && !plusGate.has(link.section);
 
   const item = (link: NavItem, groupIsPlus: boolean) => {
+    if (PREMIUM_SECTIONS.has(link.section) && !plusGate.premiumTheme) return null;
     const Icon = link.icon;
     const href = `${base}${link.section}`;
     const plus = isPlus(link);

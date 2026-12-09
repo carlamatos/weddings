@@ -814,7 +814,7 @@ export default function Fireworks({
 
         <Sec unit="livestream">
         {/* LIVE STREAM (Plus) */}
-        {isPaid && livestream && (
+        {livestream && (
           <section id="livestream" className="section section-violet section-center">
             <Reveal className="wrap-wide">
               <SectionText ctx={sectionTextCtx} k="livestream.eyebrow" className="eyebrow" fallback={t.livestreamLabel} />
@@ -961,7 +961,7 @@ export default function Fireworks({
 
         <Sec unit="sponsors">
         {/* SPONSORS (Plus) */}
-        {isPaid && sponsors && sponsors.length > 0 && (
+        {sponsors && sponsors.length > 0 && (
           <section className="section section-violet section-center">
             <Reveal className="wrap-wide">
               <SectionText ctx={sectionTextCtx} k="sponsors.eyebrow" className="eyebrow" fallback={t.sponsorsLabel} />
@@ -996,7 +996,7 @@ export default function Fireworks({
 
         <Sec unit="songs">
         {/* SONG REQUESTS */}
-        {isPaid && galleryToken && showSongRequests !== false && (
+        {galleryToken && (showSongRequests ?? isPaid) && (
           <section id="songs" className="song-section">
             <Reveal className="wrap">
               <SectionText ctx={sectionTextCtx} k="songs.eyebrow" className="eyebrow" fallback={t.buildOurPlaylist} />

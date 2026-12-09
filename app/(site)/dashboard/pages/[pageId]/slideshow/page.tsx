@@ -5,6 +5,7 @@ import { requireOwnedPage, pagePath } from '@/app/lib/dashboard';
 import { publicPageUrl } from '@/app/lib/share';
 import { areGuestPhotosOn } from '@/app/lib/guest-photos';
 import { isPagePaidAndLive } from '@/app/lib/plans';
+import { fetchPageFeatures } from '@/app/lib/page-features';
 import { SLIDESHOW_PATH } from '@/app/lib/slideshow';
 import { PlusSetupNote } from '@/app/ui/dashboard/plus-gate';
 import { SlideshowLauncher } from '@/app/ui/dashboard/slideshow-launcher';
@@ -28,6 +29,8 @@ export default async function SlideshowDashboardPage({ params }: { params: Promi
   const page = await requireOwnedPage(params);
   const pageId = Number(page.id);
   const paid = isPagePaidAndLive(page);
+  // Live Party, or the Slideshow + Message Wall bought on its own.
+  const slideshowOn = paid || (await fetchPageFeatures(pageId)).includes('slideshow');
   const [settings, count] = await Promise.all([
     fetchPageSettings(pageId),
     sql<{ count: string }>`SELECT COUNT(*)::text AS count FROM guests_photos WHERE user_page_id = ${pageId}`
@@ -58,7 +61,7 @@ export default async function SlideshowDashboardPage({ params }: { params: Promi
         <h2 style={h2}>{d.slideshow.yourSlideshow}</h2>
         <p style={p}>
           {count === 0 ? d.slideshow.noPhotosYetUntilThe
-            : fill(d.slideshow.photoSoFar, { count, v1: count === 1 ? '' : 's', v2: paid ? '' : d.slideshow.openItToTry })}
+            : fill(d.slideshow.photoSoFar, { count, v1: count === 1 ? '' : 's', v2: slideshowOn ? '' : d.slideshow.openItToTry })}
         </p>
         <SlideshowLauncher url={url} />
       </section>

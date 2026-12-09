@@ -3,7 +3,8 @@
 import { useEffect, useState } from 'react';
 import { usePathname } from 'next/navigation';
 import { SwatchIcon, ChevronRightIcon, XMarkIcon } from '@heroicons/react/24/outline';
-import { updateTheme } from '@/app/lib/actions';
+import { fetchUsablePremiumThemes, updateTheme } from '@/app/lib/actions';
+import { isPremiumTheme } from '@/app/lib/premium-themes';
 import { EventTheme } from '@/app/lib/definitions';
 import { ThemePicker, themeCard } from '@/app/ui/theme-picker';
 
@@ -96,16 +97,45 @@ export default function ThemeSwitcher({ pageId, currentThemeId, themes, label, q
   const { show: nudging, dismiss } = useThemesNudge(nudge);
   const openPicker = () => { setOpen(true); if (nudging) dismiss(); };
 
+  // The premium themes this page may use (Live Party, or bought), asked for
+  // when the gallery opens; the others say Buy there.
+  const [usablePremium, setUsablePremium] = useState<string[] | undefined>(undefined);
+  useEffect(() => {
+    if (!open) return;
+    let live = true;
+    fetchUsablePremiumThemes(pageId).then((list) => { if (live) setUsablePremium(list); }).catch(() => {});
+    return () => { live = false; };
+  }, [open, pageId]);
+
+  // A premium theme the page may not use: straight to its checkout; paying
+  // switches the page to it (app/lib/theme-purchases.ts).
+  const buy = async (slug: string) => {
+    try {
+      const res = await fetch('/api/stripe/checkout', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ pageId, theme: slug, returnPath: `/dashboard/pages/${pageId}` }),
+      });
+      const data = (await res.json().catch(() => ({}))) as { url?: string; error?: string };
+      if (data.url) { window.location.href = data.url; return; }
+      window.alert(data.error ?? 'Checkout couldn’t open. Please try again.');
+    } catch {
+      window.alert('Checkout couldn’t open. Please try again.');
+    }
+  };
+
   // Any theme in the gallery, including one this database's theme list
   // doesn't have yet: the server adds it on the way (updateTheme).
   const choose = async (slug: string) => {
     setOpen(false);
     if (slug === selected?.slug) return;
+    if (isPremiumTheme(slug) && usablePremium && !usablePremium.includes(slug)) { await buy(slug); return; }
     const before = selected;
     const card = themeCard(slug);
     setSelected(themes.find((t) => t.slug === slug) ?? { theme_id: '', slug, name: card?.name ?? slug, description: card?.desc ?? '' });
-    const { ok } = await updateTheme(pageId, slug);
+    const { ok, needsPurchase } = await updateTheme(pageId, slug);
     if (!ok) setSelected(before);
+    if (needsPurchase) await buy(slug);
   };
 
   if (!themes.length) return null;
@@ -137,7 +167,7 @@ export default function ThemeSwitcher({ pageId, currentThemeId, themes, label, q
           <button type="button" onClick={dismiss} aria-label={d.themeSwitcher.closeTip}><XMarkIcon /></button>
         </div>
       )}
-      <ThemePicker open={open} selected={selected?.slug ?? ''} onChoose={choose} onClose={() => setOpen(false)} gridOnPhones />
+      <ThemePicker open={open} selected={selected?.slug ?? ''} onChoose={choose} onClose={() => setOpen(false)} gridOnPhones usablePremium={usablePremium} />
     </div>
   );
 }

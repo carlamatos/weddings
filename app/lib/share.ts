@@ -62,12 +62,14 @@ function whenAndWhere(page: UserPage): string {
   return [date, place].filter(Boolean).join(' · ');
 }
 
-// The public URL guests should be sent to. A paid page with a verified custom
-// domain shares that; everything else shares the MyGala slug URL.
+// The public URL guests should be sent to. A page with a verified custom
+// domain, on Live Party or with the domain bought on its own (until
+// domain_paid_until), shares that; everything else shares the MyGala slug URL.
 export function publicPageUrl(
-  page: Pick<UserPage, 'slug' | 'plan_type' | 'custom_domain' | 'domain_status'>,
+  page: Pick<UserPage, 'slug' | 'plan_type' | 'custom_domain' | 'domain_status'> & { domain_paid_until?: string | Date | null },
 ): string {
-  if (page.plan_type === 'paid' && page.custom_domain && page.domain_status === 'active') {
+  const domainPaid = page.plan_type === 'paid' || (!!page.domain_paid_until && new Date(page.domain_paid_until).getTime() > Date.now());
+  if (domainPaid && page.custom_domain && page.domain_status === 'active') {
     return `https://${page.custom_domain}`;
   }
   return `${siteUrl()}/${page.slug}`;

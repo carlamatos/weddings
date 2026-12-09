@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { appHref } from '@/app/lib/app-url';
 import { signUpPath } from '@/app/lib/marketing/theme-cards';
+import { PREMIUM_THEMES, premiumThemePriceLabel } from '@/app/lib/premium-themes';
 
 // MyGala top bar (logo, login/dashboard, "Back to themes"), shown only on
 // theme demos (/themes/<slug>). Live event pages and the owner's preview
@@ -11,8 +12,13 @@ import { signUpPath } from '@/app/lib/marketing/theme-cards';
 // page" (and "Sign up" on phones) opens the regular sign-up, which then goes
 // to the create-event form in the theme being viewed.
 export function PreviewTopBar({ isLoggedIn, backToThemes }: { isLoggedIn?: boolean; backToThemes?: boolean }) {
-  const slug = /^\/themes\/([a-z0-9-]+)$/.exec(usePathname() ?? '')?.[1];
+  const path = usePathname() ?? '';
+  const slug = /^\/themes\/([a-z0-9-]+)(?:\/set)?$/.exec(path)?.[1];
+  // On a premium theme's matching set page, the label leads back to the theme's page.
+  const onSet = path.endsWith('/set');
   const start = appHref(slug ? signUpPath(slug) : '/register');
+  // A premium theme's demo says so, with its price (app/lib/premium-themes.ts).
+  const premium = slug ? PREMIUM_THEMES[slug] : undefined;
   return (
     <div
       className="mg-preview-topbar"
@@ -40,6 +46,11 @@ export function PreviewTopBar({ isLoggedIn, backToThemes }: { isLoggedIn?: boole
         {/* Phones show only "Log in" + "Sign up" (or "Dashboard"); "Back to
             themes" and "Start your event page" are desktop-only. */}
         <style>{'.mg-sign-up { display: none !important; } @media (max-width: 480px) { .mg-back-to-themes, .mg-start-page { display: none !important; } .mg-sign-up { display: inline-block !important; } .mg-topbar-actions { gap: 8px !important; } .mg-topbar-actions a { padding: 7px 14px !important; } }'}</style>
+        {premium && (
+          <a href={onSet ? `/themes/${slug}` : `/themes/${slug}/set`} className="mg-back-to-themes" style={{ fontSize: 12, fontWeight: 700, letterSpacing: 0.6, textTransform: 'uppercase', padding: '6px 12px', borderRadius: 999, color: '#fff', background: 'linear-gradient(100deg, #7D5E2B, #B08D4F 50%, #7D5E2B)', whiteSpace: 'nowrap', textDecoration: 'none' }}>
+            Premium · {premiumThemePriceLabel(premium)} · {onSet ? 'See the page' : 'See the matching set'}
+          </a>
+        )}
         {backToThemes && (
           <>
             <Link

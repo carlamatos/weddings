@@ -37,6 +37,7 @@ export type UserPage = {
   section_2_button_link?: string;
   custom_domain?: string;
   domain_status?: string;
+  domain_paid_until?: string | null; // a custom domain bought on its own, until (app/lib/page-features.ts)
   plan_type?: string;
   plan_expires_at?: string; // one-time-payment paid pages: 12 months from purchase; null = no expiry (legacy/multi-page)
   status?: string; // 'active' | 'inactive' | 'suspended' (see app/lib/page-status.ts) — inactive and suspended pages are hidden from guests
@@ -92,7 +93,8 @@ export type Guest = {
   texted_via: 'sms' | 'whatsapp' | null;
   opened_at?: string | null; // their email app first showed the invitation (app/lib/invite-tracking.ts)
   viewed_at?: string | null; // first opened the envelope or followed the invitation's link
-  save_the_date_at?: string | null; // their save-the-date was emailed
+  save_the_date_at?: string | null; // their save the date was emailed
+  thank_you_at?: string | null; // their thank you card was sent (app/lib/thank-you.ts)
   seats?: number | null; // seats the host saved for this household; their RSVP can't go over it
   invited_events?: unknown; // sub-event ids they're invited to, null: all (app/lib/sub-events.ts)
   event_replies?: unknown; // their answer for each sub-event
@@ -154,6 +156,7 @@ export type Sponsor = {
   user_page_id: number;
   image_url: string | null;
   image_bg: string | null; // '#RRGGBB' behind the image (for transparent logos), or none
+  image_fill?: boolean; // the image fills the card edge to edge, cropped, instead of shown whole
   description: string | null;
   position: number;
 };

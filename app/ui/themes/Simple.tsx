@@ -405,7 +405,7 @@ export default function Simple({
   const hasGallery = !!editSlots?.gallery || gallery.length > 0;
   const hasRegistry = !!(registryDescription || registryButtonLink);
   const hasPhotos = !!galleryToken && showGuestPhotos !== false;
-  const hasSongs = !!(isPaid && galleryToken && showSongRequests !== false);
+  const hasSongs = !!(galleryToken && (showSongRequests ?? isPaid));
   // With a photo the banner text turns light; plain ivory keeps it dark. In
   // the editor the background slot decides, so follow the uploaded banner.
   const hasPhoto = !!bannerImage;
@@ -525,7 +525,7 @@ export default function Simple({
 
         <Sec unit="livestream">
         {/* LIVE STREAM (Plus) */}
-        {isPaid && livestream && (
+        {livestream && (
           <section id="livestream" className="section section-sand section-center">
             <Reveal className="wrap-wide">
               <SectionText ctx={sectionTextCtx} k="livestream.eyebrow" className="eyebrow" fallback={t.livestreamLabel} />
@@ -665,7 +665,7 @@ export default function Simple({
 
         <Sec unit="sponsors">
         {/* SPONSORS (Plus) */}
-        {isPaid && sponsors && sponsors.length > 0 && (
+        {sponsors && sponsors.length > 0 && (
           <section className="section section-white section-center">
             <Reveal className="wrap-wide">
               <SectionText ctx={sectionTextCtx} k="sponsors.eyebrow" className="eyebrow" fallback={t.sponsorsLabel} />

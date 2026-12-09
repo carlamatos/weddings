@@ -8,7 +8,7 @@
 
 export const SECTION_BG_KEYS = [
   'story', 'countdown', 'details', 'program', 'rsvp', 'gallery', 'photos', 'songs',
-  'share', 'sponsors', 'livestream', 'potluck', 'gift', 'footer',
+  'share', 'sponsors', 'livestream', 'potluck', 'gift', 'footer', 'party',
 ] as const;
 
 export type SectionBgKey = (typeof SECTION_BG_KEYS)[number];
@@ -22,7 +22,7 @@ export type SectionBackgrounds = Partial<Record<SectionBgKey, SectionBackground>
 export const SECTION_BG_LABELS: Record<SectionBgKey, string> = {
   story: 'Story', countdown: 'Countdown', details: 'Date & location', program: 'Event Program', rsvp: 'RSVP',
   gallery: 'Gallery', photos: 'Guest photos', songs: 'Song requests', share: 'Share', sponsors: 'Sponsors',
-  livestream: 'Livestream', potluck: 'Potluck', gift: 'Gift exchange', footer: 'Footer',
+  livestream: 'Livestream', potluck: 'Potluck', gift: 'Gift exchange', footer: 'Footer', party: 'Wedding party',
 };
 
 const PREFIX = 'bg:';

@@ -4,6 +4,7 @@ import { fetchUserPage } from '@/app/lib/data';
 import { isDjKey } from '@/app/lib/dj-token';
 import { isPageOffline } from '@/app/lib/page-status';
 import DjBoard from '@/app/ui/dj-board';
+import { pageHasFeatureNow } from '@/app/lib/page-features';
 
 export const metadata: Metadata = { title: 'DJ song queue', robots: { index: false, follow: false } };
 
@@ -20,6 +21,6 @@ export default async function DjPage({ params, searchParams }: { params: Promise
     </main>
   );
   if (isPageOffline(page.status || 'active')) return msg('This event page isn’t available right now.');
-  if (page.plan_type !== 'paid') return msg('The song queue is part of MyGala Live Party. Ask the host to upgrade this event.');
+  if (!(await pageHasFeatureNow(page, 'song_requests'))) return msg('The song queue is part of MyGala Live Party. Ask the host to upgrade this event.');
   return <DjBoard pageId={Number(page.id)} djKey={k!} heading={page.heading || ''} />;
 }

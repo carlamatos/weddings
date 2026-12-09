@@ -1106,6 +1106,8 @@ a.dash-user-menu-item { box-sizing: border-box; text-decoration: none; }
 /* The banner's "Change banner" button sits below the sticky Edit / Preview bar. */
 .theme-edit-canvas .theme-banner-overlay { top: 72px; }
 .theme-edit-canvas[data-mode="preview"] .theme-edit-only { display: none; }
+/* A premium theme's photo, dragged to choose what shows in its frame (EditableThemePhoto): not in Preview. */
+.theme-edit-canvas:not([data-mode="preview"]) .theme-photo-draggable { cursor: grab; touch-action: none; user-select: none; -webkit-user-select: none; }
 .theme-empty-placeholder { display: inline-block; padding: 10px 16px; border: 1.5px dashed currentColor; border-radius: 10px; font-style: italic; opacity: 0.6; }
 /* An empty gallery isn't shown on the live page, so not in Preview either. */
 .theme-edit-canvas[data-mode="preview"] .section:has(.theme-gallery-empty) { display: none; }
@@ -1132,6 +1134,17 @@ a.dash-user-menu-item { box-sizing: border-box; text-decoration: none; }
   .theme-edit-modes button { padding: 7px 10px; }
   .theme-edit-modes button svg { display: none; }
 }
+/* A premium theme not bought yet: a slim gold line above the bar (not
+   pinned), the Buy button beside it (EditorCanvas.tsx). */
+.theme-edit-premium { display: flex; align-items: center; justify-content: center; gap: 8px 16px; flex-wrap: wrap; padding: 8px 16px; background: linear-gradient(90deg, #F7EEDC, #FBF5EA 50%, #F7EEDC); border-bottom: 1px solid #E2CFA4; font-family: system-ui, sans-serif; }
+.theme-edit-premium p { display: flex; align-items: center; gap: 8px; margin: 0; font-size: 13.5px; line-height: 1.45; color: #5C4520; }
+.theme-edit-premium p svg { width: 18px; height: 18px; flex-shrink: 0; color: #9A7434; }
+.theme-edit-premium p strong { color: #3F2E12; }
+.theme-edit-premium-buy { border: 1px solid #7D5E2B; background: #7D5E2B; color: #fff; border-radius: 999px; padding: 7px 16px; font: 600 13px/1.2 system-ui, sans-serif; cursor: pointer; white-space: nowrap; }
+.theme-edit-premium-buy:hover { background: #5F4620; }
+.theme-edit-premium-buy:disabled { opacity: 0.7; cursor: default; }
+.theme-edit-premium .theme-edit-premium-error { width: 100%; justify-content: center; color: #9A2F22; font-size: 13px; }
+@media (max-width: 600px) { .theme-edit-premium p { font-size: 12.5px; text-align: left; } }
 /* Unverified accounts: a slim line above the bar (not pinned) — the link
    that shows what's locked, the Resend button, and the details. */
 .theme-edit-verify-strip { padding: 5px 16px; background: #FFF8E7; border-bottom: 1px solid #E8D9A8; font-family: system-ui, sans-serif; }
@@ -1500,7 +1513,7 @@ a.dash-user-menu-item { box-sizing: border-box; text-decoration: none; }
 /* ── Plus on a free page (app/ui/dashboard/plus-gate.tsx) ─────────────── */
 .dash-plus-note {
   display: flex; align-items: center; gap: 12px; flex-wrap: wrap;
-  margin: 0 0 22px; padding: 12px 14px 12px 12px;
+  margin: 18px 0 22px; padding: 12px 14px 12px 12px; /* room under the top bar */
   background: #FBF4F1; border: 1px solid #EBD3CC; border-radius: 12px;
   font-family: system-ui, sans-serif;
 }
@@ -1557,6 +1570,12 @@ a.dash-user-menu-item { box-sizing: border-box; text-decoration: none; }
 }
 .dash-plus-only-btn:hover { background: #FBF0EC; }
 .dash-plus-only-btn:disabled { opacity: 0.7; cursor: default; }
+/* Each choice's name on its own line; Live Party's button filled. */
+.dash-plus-only-name { display: block; font-size: 15px; margin-bottom: 2px; }
+.dash-plus-only { margin: 0 0 12px; }
+.dash-plus-only-btn--go { border-color: #B6584A; background: #B6584A; color: #fff; }
+.dash-plus-only-btn--go:hover { background: #9A4738; }
+.dash-plus-only + .dash-plus-error, .dash-plus-only + .dash-plus-actions { margin-top: 18px; }
 .dash-plus-actions { display: flex; gap: 10px; justify-content: flex-end; flex-wrap: wrap; }
 .dash-plus-later, .dash-plus-go {
   padding: 11px 18px; border-radius: 9px; font: 600 15px system-ui, sans-serif; cursor: pointer;

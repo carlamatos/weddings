@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useState } from 'react';
+import { SparklesIcon } from '@heroicons/react/24/outline';
 import { useSearchParams } from 'next/navigation';
 import { EyeIcon, PencilSquareIcon } from '@heroicons/react/24/outline';
 import { OPEN_PARAM } from './open-editor';
@@ -21,7 +22,11 @@ const KEY = 'mygala-editor-mode';
 
 // dateButton: "Edit date & location" (EditableHeroDate as a button), before
 // the Edit / Preview switch.
-export default function EditorCanvas({ children, unverified, dateButton }: { children: React.ReactNode; unverified?: { uploadsPerDay: number }; dateButton?: React.ReactNode }) {
+// premium: the page's theme is a premium one not bought for it yet
+// (app/lib/premium-themes.ts): a slim line above the bar says guests see
+// Champagne until it's bought, with the Buy button (Stripe Checkout).
+export type PremiumNotice = { pageId: number; slug: string; name: string; price: string };
+export default function EditorCanvas({ children, unverified, dateButton, premium }: { children: React.ReactNode; unverified?: { uploadsPerDay: number }; dateButton?: React.ReactNode; premium?: PremiumNotice }) {
   const d = useDashText();
   const [mode, setMode] = useState<'edit' | 'preview'>('edit');
   const [showLocked, setShowLocked] = useState(false);
@@ -71,6 +76,7 @@ export default function EditorCanvas({ children, unverified, dateButton }: { chi
           )}
         </div>
       )}
+      {premium && <PremiumStrip premium={premium} />}
       <div className="theme-edit-bar">
         {/* Phones: this hint is hidden (.theme-edit-hint), so the bar is just the buttons. */}
         <p className="theme-edit-hint">
@@ -83,6 +89,41 @@ export default function EditorCanvas({ children, unverified, dateButton }: { chi
         </div>
       </div>
       {children}
+    </div>
+  );
+}
+
+function PremiumStrip({ premium }: { premium: PremiumNotice }) {
+  const d = useDashText();
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState(false);
+  const buy = async () => {
+    setBusy(true);
+    setError(false);
+    try {
+      const res = await fetch('/api/stripe/checkout', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ pageId: premium.pageId, theme: premium.slug, returnPath: `/dashboard/pages/${premium.pageId}` }),
+      });
+      const data = (await res.json().catch(() => ({}))) as { url?: string };
+      if (!data.url) throw new Error('No checkout');
+      window.location.href = data.url;
+    } catch {
+      setBusy(false);
+      setError(true);
+    }
+  };
+  return (
+    <div className="theme-edit-premium" role="status">
+      <p>
+        <SparklesIcon aria-hidden="true" />
+        <span>{rich(fill(d.editorCanvas.premiumNotice, { name: premium.name }), { t0: (s) => <strong>{s}</strong> })}</span>
+      </p>
+      <button type="button" className="theme-edit-premium-buy" onClick={buy} disabled={busy}>
+        {busy ? d.editorCanvas.premiumOpening : fill(d.editorCanvas.premiumBuy, { name: premium.name, price: premium.price })}
+      </button>
+      {error && <p className="theme-edit-premium-error" role="alert">{d.editorCanvas.premiumError}</p>}
     </div>
   );
 }

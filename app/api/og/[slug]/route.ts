@@ -4,6 +4,7 @@ import { isPageLocked } from '@/app/lib/page-password';
 import { isPageOffline } from '@/app/lib/page-status';
 import { OG_HEIGHT, OG_WIDTH, socialImageFor } from '@/app/lib/share';
 import { siteUrl } from '@/app/lib/site-url';
+import { pageHasFeatureNow } from '@/app/lib/page-features';
 
 // The link-preview image for an event page (its og:image): the page's top
 // banner, cropped to the 1.91:1 card every network draws and saved as a
@@ -33,7 +34,7 @@ export async function GET(_req: Request, ctx: { params: Promise<{ slug: string }
   if (!page || isPageOffline(page.status)) return fallback();
   // A password-protected page shows nothing of the event, its banner included.
   const settings = await fetchPageSettings(page.id);
-  if (isPageLocked(settings, page.plan_type === 'paid')) return fallback();
+  if (isPageLocked(settings, await pageHasFeatureNow(page, 'password'))) return fallback();
 
   const src = socialImageFor(page);
   if (!isFetchable(src)) return Response.redirect(src, 302);

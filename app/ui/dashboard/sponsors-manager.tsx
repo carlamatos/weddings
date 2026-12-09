@@ -37,10 +37,13 @@ function MessageText({ message }: { message: Message }) {
 }
 
 // Image picker with a preview; the upload happens as soon as a file is chosen.
-// An optional background colour sits behind the image (for transparent logos).
-function ImageField({ url, bg, onChange, onBgChange, onError }: {
+// An optional background colour sits behind the image (for transparent logos),
+// or the image fills its space on the card, cropped to fit (photos).
+function ImageField({ url, bg, fillArea, onChange, onBgChange, onFillChange, onError }: {
   url: string | null;
   bg: string | null;
+  fillArea: boolean;
+  onFillChange: (fill: boolean) => void;
   onChange: (url: string | null) => void;
   onBgChange: (bg: string | null) => void;
   onError: (text: string) => void;
@@ -67,10 +70,10 @@ function ImageField({ url, bg, onChange, onBgChange, onError }: {
 
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: 8, width: 160, flexShrink: 0 }}>
-      <div style={{ width: 160, height: 110, borderRadius: 8, border: '1px dashed #D9D2CB', background: (url && bg) || '#faf8f6', display: 'flex', alignItems: 'center', justifyContent: 'center', overflow: 'hidden', padding: url && bg ? 10 : 0, boxSizing: 'border-box' }}>
+      <div style={{ width: 160, height: 110, borderRadius: 8, border: '1px dashed #D9D2CB', background: (url && !fillArea && bg) || '#faf8f6', display: 'flex', alignItems: 'center', justifyContent: 'center', overflow: 'hidden', padding: url && bg && !fillArea ? 10 : 0, boxSizing: 'border-box' }}>
         {url ? (
           // eslint-disable-next-line @next/next/no-img-element
-          <img src={url} alt="" style={{ width: '100%', height: '100%', objectFit: 'contain' }} />
+          <img src={url} alt="" style={{ width: '100%', height: '100%', objectFit: fillArea ? 'cover' : 'contain' }} />
         ) : (
           <span style={{ fontSize: 12, color: '#6B6470' }}>{uploading ? d.sponsorsManager.uploading : d.sponsorsManager.noImage}</span>
         )}
@@ -80,10 +83,16 @@ function ImageField({ url, bg, onChange, onBgChange, onError }: {
           {uploading ? d.sponsorsManager.uploading : url ? d.sponsorsManager.replace : d.sponsorsManager.uploadImage}
         </button>
         {url && !uploading && (
-          <button type="button" style={{ ...btnGhost, padding: '6px 8px', fontSize: 12 }} onClick={() => { onChange(null); onBgChange(null); }}>{d.sponsorsManager.remove}</button>
+          <button type="button" style={{ ...btnGhost, padding: '6px 8px', fontSize: 12 }} onClick={() => { onChange(null); onBgChange(null); onFillChange(false); }}>{d.sponsorsManager.remove}</button>
         )}
       </div>
       {url && (
+        <label style={{ display: 'flex', alignItems: 'flex-start', gap: 6, cursor: 'pointer', fontSize: 12, color: '#241F2B', lineHeight: 1.35 }} title={d.sponsorsManager.fillAreaHint}>
+          <input type="checkbox" checked={fillArea} onChange={(e) => onFillChange(e.target.checked)} style={{ marginTop: 1 }} />
+          {d.sponsorsManager.fillArea}
+        </label>
+      )}
+      {url && !fillArea && (
         <div style={{ display: 'flex', alignItems: 'center', gap: 8, fontSize: 12, color: '#241F2B' }}>
           <label style={{ display: 'flex', alignItems: 'center', gap: 6, cursor: 'pointer' }}>
             <input type="checkbox" checked={!!bg} onChange={(e) => onBgChange(e.target.checked ? lastBg : null)} />
@@ -195,15 +204,16 @@ function SponsorRow({
   const d = useDashText();
   const [imageUrl, setImageUrl] = useState<string | null>(sponsor.image_url);
   const [imageBg, setImageBg] = useState<string | null>(sponsor.image_bg);
+  const [imageFill, setImageFill] = useState(!!sponsor.image_fill);
   const [description, setDescription] = useState(sponsor.description ?? '');
   const [saving, setSaving] = useState(false);
   const [message, setMessage] = useState<Message>(null);
-  const dirty = imageUrl !== sponsor.image_url || imageBg !== sponsor.image_bg || description.trim() !== (sponsor.description ?? '');
+  const dirty = imageUrl !== sponsor.image_url || imageBg !== sponsor.image_bg || imageFill !== !!sponsor.image_fill || description.trim() !== (sponsor.description ?? '');
 
   async function save() {
     setSaving(true);
     setMessage(null);
-    const result = await updateSponsor(pageId, sponsor.id, { imageUrl, imageBg, description });
+    const result = await updateSponsor(pageId, sponsor.id, { imageUrl, imageBg, imageFill, description });
     setSaving(false);
     if (!result.ok) {
       setMessage({ kind: 'error', text: result.error });
@@ -211,6 +221,7 @@ function SponsorRow({
     }
     setDescription(result.value.description ?? '');
     setImageBg(result.value.image_bg);
+    setImageFill(!!result.value.image_fill);
     onSaved(result.value);
     setMessage({ kind: 'ok', text: d.sponsorsManager.saved });
   }
@@ -221,8 +232,10 @@ function SponsorRow({
         <ImageField
           url={imageUrl}
           bg={imageBg}
+          fillArea={imageFill}
           onChange={(u) => { setImageUrl(u); setMessage(null); }}
           onBgChange={(b) => { setImageBg(b); setMessage(null); }}
+          onFillChange={(f) => { setImageFill(f); setMessage(null); }}
           onError={(text) => setMessage({ kind: 'error', text })}
         />
         <DescriptionField id={`sponsor-${sponsor.id}`} value={description} onChange={(v) => { setDescription(v); setMessage(null); }} />
@@ -250,6 +263,7 @@ function NewSponsorForm({ pageId, onAdded }: { pageId: number; onAdded: (s: Spon
   const d = useDashText();
   const [imageUrl, setImageUrl] = useState<string | null>(null);
   const [imageBg, setImageBg] = useState<string | null>(null);
+  const [imageFill, setImageFill] = useState(false);
   const [description, setDescription] = useState('');
   const [saving, setSaving] = useState(false);
   const [message, setMessage] = useState<Message>(null);
@@ -258,7 +272,7 @@ function NewSponsorForm({ pageId, onAdded }: { pageId: number; onAdded: (s: Spon
   async function add() {
     setSaving(true);
     setMessage(null);
-    const result = await addSponsor(pageId, { imageUrl, imageBg, description });
+    const result = await addSponsor(pageId, { imageUrl, imageBg, imageFill, description });
     setSaving(false);
     if (!result.ok) {
       setMessage({ kind: 'error', text: result.error });
@@ -267,6 +281,7 @@ function NewSponsorForm({ pageId, onAdded }: { pageId: number; onAdded: (s: Spon
     onAdded(result.value);
     setImageUrl(null);
     setImageBg(null);
+    setImageFill(false);
     setDescription('');
     setMessage({ kind: 'ok', text: d.sponsorsManager.sponsorAdded });
   }
@@ -278,8 +293,10 @@ function NewSponsorForm({ pageId, onAdded }: { pageId: number; onAdded: (s: Spon
         <ImageField
           url={imageUrl}
           bg={imageBg}
+          fillArea={imageFill}
           onChange={(u) => { setImageUrl(u); setMessage(null); }}
           onBgChange={(b) => { setImageBg(b); setMessage(null); }}
+          onFillChange={(f) => { setImageFill(f); setMessage(null); }}
           onError={(text) => setMessage({ kind: 'error', text })}
         />
         <DescriptionField id="sponsor-new" value={description} onChange={(v) => { setDescription(v); setMessage(null); }} />

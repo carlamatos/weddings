@@ -137,7 +137,7 @@ const isFlowerTone = (v: unknown): v is FlowerTone => typeof v === 'string' && v
 export const COUPLE_SAMPLE_PHOTO = '/images/themes/quiet-coastal/couple.png';
 
 // Themes whose invitation starts on one of our papers (INVITATION_PAPERS).
-const THEME_PAPER: Partial<Record<string, string>> = { nature: '/images/invitations/nature-greenery.jpg' };
+const THEME_PAPER: Partial<Record<string, string>> = { nature: '/images/invitations/nature-greenery.jpg', antique: '/images/invitations/heirloom-frame.jpg' };
 // Which theme starts with which picture.
 export const THEME_PICTURE: Partial<Record<string, InvitationPicture>> = { balloons: 'balloons', gnomes: 'gnome' };
 export const isInvitationPicture = (v: unknown): v is InvitationPicture => typeof v === 'string' && v in INVITATION_PICTURES;
@@ -177,6 +177,7 @@ const THEME_PRESETS: Record<string, Preset> = {
   'wild-flores': { bg: '#EEE3DD', textColor: '#3E3A2C', accentColor: '#BE7922', headingFont: 'playfair', bodyFont: 'lato' },
   'forest': { bg: '#FEFEFE', textColor: '#2F3532', accentColor: '#5E7165', headingFont: 'playfair', bodyFont: 'lato' },
   'champagne': { bg: '#FBF7F0', textColor: '#2B2A30', accentColor: '#8A6A35', headingFont: 'cormorant', bodyFont: 'josefin' },
+  'antique': { bg: '#F5EEE1', textColor: '#33281F', accentColor: '#7D5E2B', headingFont: 'great-vibes', bodyFont: 'cormorant' },
   'terracotta-harvest': { bg: '#F7F1E6', textColor: '#3D2B1F', accentColor: '#BC5A38', headingFont: 'playfair', bodyFont: 'lato' },
   'midnight-botanical': { bg: '#0F1F1A', textColor: '#E9E2CC', accentColor: '#C9A75D', headingFont: 'cormorant', bodyFont: 'cormorant' },
   'quiet-coastal': { bg: '#FFFFFF', textColor: '#3E4A45', accentColor: '#7D8F84', headingFont: 'cormorant', bodyFont: 'josefin' },
@@ -220,6 +221,7 @@ const THEME_DECOR: Record<string, { divider: string; frame: string }> = {
   'wild-flores': { divider: 'flourish-13', frame: '' }, // Light swirls
   'forest': { divider: 'flourish-22', frame: '' }, // Simple flourish
   'champagne': { divider: 'wedding-line', frame: 'wedding-double-rule' }, // fine gold lines, like its banner frame
+  'antique': { divider: 'gold-acanthus', frame: '' }, // its gold acanthus (the theme's own divider); its paper (heirloom-frame.jpg) has the carved frame printed on it
   'western': { divider: 'flourish-12', frame: 'wedding-classic' }, // Lens bar and the classic double rule
   'terracotta-harvest': { divider: 'flourish-16', frame: 'wedding-classic' }, // Fleur rule
   'midnight-botanical': { divider: 'wedding-line', frame: 'wedding-double-rule' }, // fine gold lines, no loops
@@ -342,6 +344,10 @@ export const INVITATION_PAPERS: Record<string, { textLeft: number; box?: { top: 
   '/images/invitations/wedding-engraved-scroll.jpeg': { textLeft: 0, box: { top: 33, right: 10, bottom: 33, left: 10 } },
   '/images/invitations/wedding-green-filigree.jpeg': { textLeft: 0, box: { top: 14, right: 15, bottom: 14, left: 15 } },
   '/images/invitations/wedding-baroque-frame.jpeg': { textLeft: 0, box: { top: 30, right: 13, bottom: 32, left: 13 } },
+  // Antique's own paper (Gemini, its sample words removed): aged card in a carved double frame;
+  // the words inside the inner frame, clear of the corner scrolls and the side ornaments.
+  // Cut with the same margin of paper outside the frame on every side.
+  '/images/invitations/heirloom-frame.jpg': { textLeft: 0, box: { top: 31, right: 21, bottom: 30, left: 21 } },
 };
 
 // An image the host uploaded (not one of our papers or theme photos).

@@ -740,7 +740,7 @@ export default function Forest({
 
       <Sec unit="livestream">
       {/* LIVE STREAM (Plus) */}
-      {isPaid && livestream && (
+      {livestream && (
         <div id="livestream" className="section section-center">
           <Reveal className="wrap-wide">
             <SectionText ctx={sectionTextCtx} k="livestream.eyebrow" className="eyebrow" fallback={t.livestreamLabel} />
@@ -890,7 +890,7 @@ export default function Forest({
 
       <Sec unit="sponsors">
       {/* SPONSORS (Plus) */}
-      {isPaid && sponsors && sponsors.length > 0 && (
+      {sponsors && sponsors.length > 0 && (
         <div className="section section-center">
           <Reveal className="wrap-wide">
             <SectionText ctx={sectionTextCtx} k="sponsors.eyebrow" className="eyebrow" fallback={t.sponsorsLabel} />
@@ -925,7 +925,7 @@ export default function Forest({
 
       <Sec unit="songs">
       {/* SONG REQUESTS — deep eucalyptus */}
-      {isPaid && galleryToken && showSongRequests !== false && (
+      {galleryToken && (showSongRequests ?? isPaid) && (
         <div className="song-section">
           <Reveal className="wrap">
             <SectionText ctx={sectionTextCtx} k="songs.eyebrow" className="eyebrow" fallback={t.buildOurPlaylist} />
