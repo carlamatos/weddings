@@ -11,25 +11,31 @@ import RsvpTool from './rsvp-tool';
 import { ThemeGrid } from './theme-grid';
 import { ZoomableScreenshot } from './zoomable-screenshot';
 import { Rich } from './rich';
+import { BLOG_UI } from '@/app/lib/marketing/blog-i18n';
+
+type Lang = keyof typeof BLOG_UI;
 
 // Article markup ([link text](/path) and **bold**) is rendered by Rich.
 export { Rich };
 
-function Block({ block }: { block: ArticleBlock }) {
+function Block({ block, lang = 'en' }: { block: ArticleBlock; lang?: Lang }) {
+  const ui = BLOG_UI[lang];
+  // Text in the article's language links "Live Party" to its own Live Party page.
+  const rich = (text: string) => <Rich text={text} liveParty={ui.liveParty} />;
   switch (block.type) {
     case 'p':
-      return <p><Rich text={block.text} /></p>;
+      return <p>{rich(block.text)}</p>;
     case 'h3':
       return <h3 className="mk-h3">{block.text}</h3>;
     case 'list':
     case 'checklist':
       return (
         <ul className={block.type === 'checklist' ? 'mk-checklist' : 'mk-list'}>
-          {block.items.map((li) => <li key={li}><Rich text={li} /></li>)}
+          {block.items.map((li) => <li key={li}>{rich(li)}</li>)}
         </ul>
       );
     case 'note':
-      return <p className="mk-note"><Rich text={block.text} /></p>;
+      return <p className="mk-note">{rich(block.text)}</p>;
     case 'image':
       return (
         <figure className="mk-figure">
@@ -47,8 +53,8 @@ function Block({ block }: { block: ArticleBlock }) {
     case 'try':
       return (
         <p className="mk-try">
-          <Link href={appHref('/register') + startQuery('website', undefined, block.occasion)} data-cta="guide-try">
-            Try it free <span aria-hidden="true">→</span>
+          <Link href={appHref(ui.register) + startQuery('website', undefined, block.occasion).replace('?', ui.register.includes('?') ? '&' : '?')} data-cta="guide-try">
+            {ui.tryIt} <span aria-hidden="true">→</span>
           </Link>
           <span>{block.text}</span>
         </p>
@@ -58,27 +64,27 @@ function Block({ block }: { block: ArticleBlock }) {
       return <div className="mk-article-templates"><ThemeGrid themes={themes} columns={2} /></div>;
     }
     case 'palette-tool':
-      return <PaletteTool />;
+      return <PaletteTool lang={lang} />;
     case 'tool':
-      return block.tool === 'budget' ? <BudgetTool /> : block.tool === 'rsvp' ? <RsvpTool /> : <GuestTool />;
+      return block.tool === 'budget' ? <BudgetTool lang={lang} /> : block.tool === 'rsvp' ? <RsvpTool lang={lang} /> : <GuestTool lang={lang} />;
     case 'cta':
       return (
         <div className="mk-article-cta">
           <p className="mk-article-cta-title">{block.title}</p>
           <p>{block.text}</p>
-          <Link href={appHref('/register')} className="btn-primary" data-cta="blog">{block.button}</Link>
+          <Link href={appHref(ui.register)} className="btn-primary" data-cta="blog">{block.button}</Link>
         </div>
       );
   }
 }
 
-export function ArticleSections({ sections }: { sections: ArticleSection[] }) {
+export function ArticleSections({ sections, lang = 'en' }: { sections: ArticleSection[]; lang?: Lang }) {
   return (
     <>
       {sections.map((s, i) => (
         <section className="mk-block" id={s.id} key={s.heading ?? i}>
           {s.heading && <h2 className="mk-h2">{s.heading}</h2>}
-          {s.blocks.map((b, j) => <Block key={j} block={b} />)}
+          {s.blocks.map((b, j) => <Block key={j} block={b} lang={lang} />)}
         </section>
       ))}
     </>

@@ -6,6 +6,7 @@ import {
   RSVP_EVENT_TYPES, addMonths, daysBetween, formatDay, isDate, rsvpCalendar, rsvpPlan, type RsvpEventType,
 } from '@/app/lib/marketing/rsvp-deadline';
 import { CopyLinkButton, NumberField, SavePlanButton } from './tool-fields';
+import { COMMON, RSVP_TYPE_WORDS, RSVP_WORDS, type ToolLang } from '@/app/lib/marketing/tool-words';
 
 // The RSVP deadline calculator in the RSVP guide: from the event date, the
 // kind of event and when the caterer needs final numbers, it sets the RSVP
@@ -15,14 +16,13 @@ import { CopyLinkButton, NumberField, SavePlanButton } from './tool-fields';
 
 const HASH = /^#rsvp=(\d{4}-\d{2}-\d{2})\.([a-z]+)\.(\d{1,2})\.([01])$/;
 
-function relative(days: number): string {
-  if (days === 0) return 'Today';
-  if (days === 1) return 'Tomorrow';
-  if (days > 0) return days < 60 ? `In ${days} days` : `In ${Math.round(days / 30.4)} months`;
-  return 'Already passed';
-}
-
-export default function RsvpTool() {
+export default function RsvpTool({ lang = 'en' }: { lang?: ToolLang }) {
+  const w = RSVP_WORDS[lang];
+  const c = COMMON[lang];
+  const relative = (days: number) =>
+    days === 0 ? w.today : days === 1 ? w.tomorrow : days > 0 ? (days < 60 ? w.inDays(days) : w.inMonths(Math.round(days / 30.4))) : w.past;
+  const typeLabel = (t: { id: string; label: string }) => (lang === 'en' ? t.label : RSVP_TYPE_WORDS[lang][t.id]);
+  const day = (d: string, withYear = true) => formatDay(d, withYear, lang);
   const [today, setToday] = useState('');
   const [eventDate, setEventDate] = useState('');
   const [type, setType] = useState<RsvpEventType>('wedding');
@@ -51,8 +51,8 @@ export default function RsvpTool() {
   }, []);
 
   const valid = isDate(eventDate);
-  const plan = useMemo(() => (valid ? rsvpPlan(eventDate, type, finalDays, seating) : null), [valid, eventDate, type, finalDays, seating]);
-  const wording = plan ? `Kindly reply by ${formatDay(plan.deadline, false)}` : '';
+  const plan = useMemo(() => (valid ? rsvpPlan(eventDate, type, finalDays, seating, lang) : null), [valid, eventDate, type, finalDays, seating, lang]);
+  const wording = plan ? w.wording(day(plan.deadline, false)) : '';
 
   function chooseType(id: RsvpEventType) {
     const t = RSVP_EVENT_TYPES.find((x) => x.id === id)!;
@@ -84,44 +84,44 @@ export default function RsvpTool() {
   return (
     <div className="pt ft" id="rsvp-tool">
       <div className="pt-step">
-        <h3 className="pt-step-title"><span>1</span> Your event</h3>
+        <h3 className="pt-step-title"><span>1</span> {w.step1}</h3>
         <fieldset className="pt-question">
-          <legend>Type of event</legend>
+          <legend>{w.typeLegend}</legend>
           <div className="pt-chips">
             {RSVP_EVENT_TYPES.map((t) => (
-              <button key={t.id} type="button" className="pt-chip" aria-pressed={type === t.id} onClick={() => chooseType(t.id)}>{t.label}</button>
+              <button key={t.id} type="button" className="pt-chip" aria-pressed={type === t.id} onClick={() => chooseType(t.id)}>{typeLabel(t)}</button>
             ))}
           </div>
         </fieldset>
         <div className="ft-fields">
           <label className="ft-field">
-            <span className="ft-label">Event date</span>
+            <span className="ft-label">{w.date}</span>
             <input className="ft-input" type="date" value={eventDate} min={today || undefined} onChange={(e) => setEventDate(e.target.value)} />
           </label>
-          <NumberField label="Final count due" value={finalDays} onChange={setFinalDays} min={1} max={60} suffix="days before" hint="Ask your caterer or venue. Most need it 7 to 14 days before." />
+          <NumberField label={w.finalDue} value={finalDays} onChange={setFinalDays} min={1} max={60} suffix={w.daysBefore} hint={w.finalHint} />
         </div>
         <label className="ft-check">
           <input type="checkbox" checked={seating} onChange={(e) => setSeating(e.target.checked)} />
-          <span>I’ll make a seating chart <small>(adds a few days to place everyone)</small></span>
+          <span>{w.seating} <small>{w.seatingNote}</small></span>
         </label>
       </div>
 
       <div className="pt-step" aria-live="polite">
-        <h3 className="pt-step-title"><span>2</span> Your RSVP deadline</h3>
+        <h3 className="pt-step-title"><span>2</span> {w.step2}</h3>
         {!plan ? (
-          <p className="pt-help">Pick your event date to see your deadline.</p>
+          <p className="pt-help">{w.pickDate}</p>
         ) : (
           <>
             <div className="ft-answer">
-              <p className="ft-answer-date">{formatDay(plan.deadline)}</p>
+              <p className="ft-answer-date">{day(plan.deadline)}</p>
               <p className="ft-answer-note">
-                {daysBetween(plan.deadline, eventDate)} days before your event
-                {today && daysBetween(today, plan.deadline) < 14 && daysBetween(today, plan.deadline) >= 0 && ' · that’s soon, so send invitations right away'}
-                {today && daysBetween(today, plan.deadline) < 0 && ' · this date has passed, so ask guests to reply as soon as they can'}
+                {w.beforeEvent(daysBetween(plan.deadline, eventDate))}
+                {today && daysBetween(today, plan.deadline) < 14 && daysBetween(today, plan.deadline) >= 0 && w.soon}
+                {today && daysBetween(today, plan.deadline) < 0 && w.passed}
               </p>
               <div className="ft-wording">
                 <span>“{wording}”</span>
-                <button type="button" className="pt-btn" onClick={copyWording}>{copied ? 'Copied!' : 'Copy wording'}</button>
+                <button type="button" className="pt-btn" onClick={copyWording}>{copied ? c.copied : w.copyWording}</button>
               </div>
             </div>
             <ol className="ft-timeline">
@@ -129,7 +129,7 @@ export default function RsvpTool() {
                 const days = today ? daysBetween(today, s.date) : null;
                 return (
                   <li key={s.id} className={`${s.key ? 'ft-key' : ''}${days !== null && days < 0 ? ' ft-past' : ''}`}>
-                    <p className="ft-when"><time dateTime={s.date}>{formatDay(s.date)}</time>{days !== null && <span>{relative(days)}</span>}</p>
+                    <p className="ft-when"><time dateTime={s.date}>{day(s.date)}</time>{days !== null && <span>{relative(days)}</span>}</p>
                     <p className="ft-what">{s.title}</p>
                     <p className="ft-why">{s.text}{s.link && <> <Link href={s.link.href}>{s.link.label} →</Link></>}</p>
                   </li>
@@ -137,9 +137,9 @@ export default function RsvpTool() {
               })}
             </ol>
             <div className="pt-actions">
-              <SavePlanButton hash={`#rsvp=${eventDate}.${type}.${finalDays}.${seating ? 1 : 0}`} what="RSVP timeline" />
-              <button type="button" className="pt-btn" onClick={downloadCalendar}>Add these dates to my calendar</button>
-              <CopyLinkButton hash={`#rsvp=${eventDate}.${type}.${finalDays}.${seating ? 1 : 0}`} label="Copy link" />
+              <SavePlanButton hash={`#rsvp=${eventDate}.${type}.${finalDays}.${seating ? 1 : 0}`} what={w.what} lang={lang} />
+              <button type="button" className="pt-btn" onClick={downloadCalendar}>{w.calendar}</button>
+              <CopyLinkButton hash={`#rsvp=${eventDate}.${type}.${finalDays}.${seating ? 1 : 0}`} label={c.copyLink} lang={lang} />
             </div>
           </>
         )}

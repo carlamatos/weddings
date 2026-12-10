@@ -29,6 +29,7 @@ export function SpanishFooter({ english }: { english: string }) {
         <div>
           <p className="site-footer-heading">MyGala en español</p>
           {Object.values(ES_PAGES).map((p) => <Link key={p.path} href={p.path}>{p.label}</Link>)}
+          <Link href="/es/blog">Blog</Link>
         </div>
         <div>
           <p className="site-footer-heading">Funciones</p>

@@ -1330,7 +1330,7 @@ export const BLOG_POSTS: BlogPost[] = [
       {
         heading: 'The extras guests will thank you for',
         blocks: [
-          { type: 'p', text: 'These features make the weeks before the wedding, and the day itself, easier for everyone. They come with MyGala Live Party, a one-time payment per wedding website.' },
+          { type: 'p', text: 'These features make the weeks before the wedding, and the day itself, easier for everyone. The first three are free on every page; the others come with MyGala Live Party, a one-time payment per wedding website, or one at a time on their own.' },
           {
             type: 'list',
             items: [
@@ -1338,7 +1338,7 @@ export const BLOG_POSTS: BlogPost[] = [
               '**A registry section** that links to any store or registry site, with your own message about gifts.',
               '**[Invitations](/features/invitations)** that match your website, sent by email, text or WhatsApp, with a one-tap RSVP.',
               '**[Reminder emails](/features/event-reminder-emails)** that go out automatically a month, a week or a day before.',
-              '**[Guest photo QR codes](/features/guest-photo-qr-code)** for the reception tables, so guests can upload their photos to your page with no app.',
+              '**[Guest photo QR codes](/features/guest-photo-qr-code)** for the reception tables, so guests can upload their photos to your page with no app (free for up to 50 photos).',
               '**A [livestream](/features/livestream)** of the ceremony for family who can’t travel, plus song requests for the DJ.',
               '**[Password protection](/features/password-protection),** if you’d like only invited guests to see the page.',
             ],

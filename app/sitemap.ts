@@ -5,6 +5,7 @@ import { EVENT_TYPES } from '@/app/lib/marketing/events';
 import { LANDING_PAGES } from '@/app/lib/marketing/landing';
 import { INVITATION_LANDING_PAGES } from '@/app/lib/marketing/invitation-landing';
 import { BLOG_POSTS, postPath } from '@/app/lib/marketing/blog';
+import { BLOG_BY_LANG, translatedPostPath } from '@/app/lib/marketing/blog-i18n';
 import { themeRegistry } from '@/app/ui/themes/registry';
 import { ES_PAGES } from '@/app/lib/marketing/es';
 import { HELP_GUIDES } from '@/app/lib/marketing/help';
@@ -49,6 +50,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
     // Articles carry their publish date; the blog index changes when the newest one is published.
     entry('/blog', 0.6, 'weekly', new Date(Math.max(...BLOG_POSTS.map((p) => Date.parse(p.published))))),
     ...BLOG_POSTS.map((p) => entry(postPath(p), 0.6, 'monthly', new Date(p.published))),
+    // The blog in Spanish and French (app/lib/marketing/blog-i18n.ts).
+    ...(['es', 'fr'] as const).flatMap((lang) => [
+      entry(`/${lang}/blog`, 0.5, 'weekly', new Date(Math.max(...BLOG_BY_LANG[lang].map((p) => Date.parse(p.published))))),
+      ...BLOG_BY_LANG[lang].map((p) => entry(translatedPostPath(lang, p), 0.5, 'monthly', new Date(p.published))),
+    ]),
     ...Object.keys(themeRegistry).map((slug) => entry(`/themes/${slug}`, 0.5)),
     entry('/about', 0.5),
     entry('/contact', 0.4),

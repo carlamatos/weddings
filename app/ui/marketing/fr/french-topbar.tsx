@@ -12,6 +12,7 @@ const LINKS = [
   { href: '/fr', label: 'Accueil' },
   { href: '/fr/mariage', label: 'Mariages' },
   { href: '/fr/reveillon-du-nouvel-an', label: 'Nouvel An' },
+  { href: '/fr/blog', label: 'Blogue' },
   { href: '/fr#tarifs', label: 'Tarifs' },
   { href: '/fr#faq', label: 'FAQ' },
 ];

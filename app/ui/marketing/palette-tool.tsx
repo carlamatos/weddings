@@ -4,9 +4,12 @@ import { useEffect, useMemo, useState } from 'react';
 import { LockClosedIcon, LockOpenIcon } from '@heroicons/react/24/outline';
 import {
   FEELS, FOURTH_USES, MIX_LABELS, PALETTE_STYLES, ROLES, SEASONS, VENUES,
-  buildPalette, colourName, contrast, isDark, normalizeHex, softerVersion, stylePalette, suggestStyles,
+  buildPalette, colourName as englishColourName, contrast, isDark, normalizeHex, softerVersion, stylePalette, suggestStyles,
   type Feel, type Palette, type PaletteStyle, type Season, type Venue,
 } from '@/app/lib/marketing/wedding-palettes';
+import { METAL_WORDS, PALETTE_CHOICE_WORDS, PALETTE_STYLE_WORDS, PALETTE_WORDS, colourIn, type ToolLang } from '@/app/lib/marketing/tool-words';
+
+type Words = (typeof PALETTE_WORDS)[ToolLang];
 
 // The wedding colour palette tool in the colour palette guide: three
 // optional questions suggest a style, the couple picks a style and a main
@@ -64,7 +67,7 @@ function Leaf({ x, y, angle, color }: { x: number; y: number; angle: number; col
 
 // The palette on an invitation: names in the most readable colour, a posy
 // of flowers in the main, second and accent colours, greenery in the fourth.
-function InvitationPreview({ colors, metal, fourthIsGreen }: { colors: string[]; metal: string; fourthIsGreen: boolean }) {
+function InvitationPreview({ colors, metal, fourthIsGreen, w }: { colors: string[]; metal: string; fourthIsGreen: boolean; w: Words }) {
   const [main, second, accent, fourth, neutral] = colors;
   const text = [accent, main, second, fourth].reduce(
     (best, c) => (contrast(c, neutral) > contrast(best, neutral) ? c : best),
@@ -73,7 +76,7 @@ function InvitationPreview({ colors, metal, fourthIsGreen }: { colors: string[];
   const ink = contrast(text, neutral) >= 4.5 ? text : isDark(neutral) ? '#FFFFFF' : '#241F2B';
   const leaf = fourthIsGreen ? fourth : '#8A9A6F';
   return (
-    <svg viewBox="0 0 240 320" className="pt-invite" role="img" aria-label="Your palette on a wedding invitation">
+    <svg viewBox="0 0 240 320" className="pt-invite" role="img" aria-label={w.invitationAria}>
       <rect x="0" y="0" width="240" height="320" rx="6" fill={neutral} />
       <rect x="12" y="12" width="216" height="296" rx="2" fill="none" stroke={metal} strokeWidth="1.5" />
       <g>
@@ -87,24 +90,24 @@ function InvitationPreview({ colors, metal, fourthIsGreen }: { colors: string[];
         <Flower x={124} y={100} r={10} color={accent} />
         {!fourthIsGreen && <Flower x={84} y={60} r={9} color={fourth} />}
       </g>
-      <text x="120" y="150" textAnchor="middle" fontSize="8.5" letterSpacing="1.6" fill={ink} fontFamily="system-ui, sans-serif">TOGETHER WITH THEIR FAMILIES</text>
+      <text x="120" y="150" textAnchor="middle" fontSize="8.5" letterSpacing="1.6" fill={ink} fontFamily="system-ui, sans-serif">{w.together}</text>
       <text x="120" y="190" textAnchor="middle" fontSize="28" fill={ink} fontFamily="Georgia, serif" fontStyle="italic">Emma &amp; Liam</text>
       <line x1="90" y1="208" x2="150" y2="208" stroke={metal} strokeWidth="1.2" />
-      <text x="120" y="232" textAnchor="middle" fontSize="11" fill={ink} fontFamily="system-ui, sans-serif">SATURDAY, JUNE 12, 2027</text>
-      <text x="120" y="250" textAnchor="middle" fontSize="10" fill={ink} opacity={0.8} fontFamily="system-ui, sans-serif">Four o’clock in the afternoon</text>
+      <text x="120" y="232" textAnchor="middle" fontSize="11" fill={ink} fontFamily="system-ui, sans-serif">{w.date}</text>
+      <text x="120" y="250" textAnchor="middle" fontSize="10" fill={ink} opacity={0.8} fontFamily="system-ui, sans-serif">{w.time}</text>
       <rect x="80" y="268" width="80" height="22" rx="11" fill={main} />
-      <text x="120" y="283" textAnchor="middle" fontSize="9" letterSpacing="1.5" fill={isDark(main) ? '#FFFFFF' : '#241F2B'} fontFamily="system-ui, sans-serif">RSVP</text>
+      <text x="120" y="283" textAnchor="middle" fontSize="9" letterSpacing="1.5" fill={isDark(main) ? '#FFFFFF' : '#241F2B'} fontFamily="system-ui, sans-serif">{w.rsvp}</text>
     </svg>
   );
 }
 
 const DRESS = 'M23 10 L21 30 Q20 42 23 54 L8 116 Q30 122 52 116 L37 54 Q40 42 39 30 L37 10 Q30 22 23 10 Z';
 
-function PartyPreview({ colors }: { colors: string[] }) {
+function PartyPreview({ colors, w }: { colors: string[]; w: Words }) {
   const [main, second, accent] = colors;
   const dresses = [second, main, main, main, second];
   return (
-    <svg viewBox="0 0 300 130" className="pt-party" role="img" aria-label="Your main and second colours on the wedding party">
+    <svg viewBox="0 0 300 130" className="pt-party" role="img" aria-label={w.partyAria}>
       {dresses.map((c, i) => (
         <g key={i} transform={`translate(${i * 58 + 6} 4)`}>
           <path d={DRESS} fill={c} stroke="rgba(0,0,0,0.12)" strokeWidth="0.8" />
@@ -117,7 +120,18 @@ function PartyPreview({ colors }: { colors: string[] }) {
 
 const SHARES = [25, 15, 5, 10, 45]; // main, second, accent, fourth, neutral (%)
 
-export default function PaletteTool() {
+export default function PaletteTool({ lang = 'en' }: { lang?: ToolLang }) {
+  const w = PALETTE_WORDS[lang];
+  // The tool's own data is in English; other languages look it up by id.
+  const tr = (id: string, english: string) => (lang === 'en' ? english : PALETTE_CHOICE_WORDS[lang][id] ?? english);
+  const opts = <T extends string>(list: { id: T; label: string }[]) => list.map((o) => ({ id: o.id, label: tr(o.id, o.label) }));
+  const named = (s: PaletteStyle) => (lang === 'en' ? s : { ...s, ...PALETTE_STYLE_WORDS[lang][s.id] });
+  const colourName = (hex: string) => colourIn(lang, englishColourName(hex));
+  const metalName = (name: string) => (lang === 'en' ? name : METAL_WORDS[lang][name] ?? name);
+  const ROLE_KEYS = ['main', 'second', 'accent', '', 'neutral'];
+  const roleLabel = (i: number, st: PaletteStyle) => (i === 3 ? tr(st.fourth, st.fourth) : tr(ROLE_KEYS[i], ROLES[i].label));
+  const roleUse = (i: number, st: PaletteStyle) =>
+    i === 3 ? tr(`use${st.fourth}`, FOURTH_USES[st.fourth]) : tr(`use${ROLE_KEYS[i][0].toUpperCase()}${ROLE_KEYS[i].slice(1)}`, ROLES[i].use);
   const [season, setSeason] = useState<Season | null>(null);
   const [venue, setVenue] = useState<Venue | null>(null);
   const [feel, setFeel] = useState<Feel | null>(null);
@@ -179,7 +193,7 @@ export default function PaletteTool() {
 
   async function copy(kind: 'colours' | 'link') {
     const text = kind === 'colours'
-      ? colors.map((c, i) => `${i === 3 ? style.fourth : ROLES[i].label}: ${colourName(c)} ${c}`).concat(`Metal: ${style.metal.name}`).join('\n')
+      ? colors.map((c, i) => `${roleLabel(i, style)}: ${colourName(c)} ${c}`).concat(`${w.metal}: ${metalName(style.metal.name)}`).join('\n')
       : `${window.location.origin}${window.location.pathname}#palette=${style.id}.${colors.map((c) => c.slice(1)).join('-')}`;
     try {
       await navigator.clipboard.writeText(text);
@@ -193,20 +207,20 @@ export default function PaletteTool() {
   return (
     <div className="pt" id="palette-tool">
       <div className="pt-step">
-        <p className="pt-step-title"><span>1</span> Tell us about your wedding <em>(optional)</em></p>
-        <p className="pt-help">Three quick questions, and we’ll suggest the styles that suit it.</p>
-        <Chips label="When is it?" options={SEASONS} value={season} onChange={setSeason} />
-        <Chips label="Where is it?" options={VENUES} value={venue} onChange={setVenue} />
-        <Chips label="How should it feel?" options={FEELS} value={feel} onChange={setFeel} />
+        <p className="pt-step-title"><span>1</span> {w.step1} <em>{w.optional}</em></p>
+        <p className="pt-help">{w.help1}</p>
+        <Chips label={w.when} options={opts(SEASONS)} value={season} onChange={setSeason} />
+        <Chips label={w.where} options={opts(VENUES)} value={venue} onChange={setVenue} />
+        <Chips label={w.feel} options={opts(FEELS)} value={feel} onChange={setFeel} />
         {suggested.length > 0 && (
           <div className="pt-suggest" aria-live="polite">
-            <p>Suggested for you:</p>
+            <p>{w.suggested}</p>
             <div className="pt-suggest-list">
               {suggested.map((s) => (
                 <button key={s.id} type="button" className="pt-suggest-card" aria-pressed={style.id === s.id} onClick={() => chooseStyle(s)}>
                   <Strip colors={s.palette} />
-                  <strong>{s.name}</strong>
-                  <span>{s.blurb}</span>
+                  <strong>{named(s).name}</strong>
+                  <span>{named(s).blurb}</span>
                 </button>
               ))}
             </div>
@@ -215,20 +229,20 @@ export default function PaletteTool() {
       </div>
 
       <div className="pt-step">
-        <p className="pt-step-title"><span>2</span> Choose a style</p>
+        <p className="pt-step-title"><span>2</span> {w.step2}</p>
         <div className="pt-styles">
           {PALETTE_STYLES.map((s) => (
             <button key={s.id} type="button" className="pt-style" aria-pressed={style.id === s.id} onClick={() => chooseStyle(s)}>
               <Strip colors={s.palette} />
-              <span>{s.name}</span>
+              <span>{named(s).name}</span>
             </button>
           ))}
         </div>
       </div>
 
       <div className="pt-step">
-        <p className="pt-step-title"><span>3</span> Pick your main colour</p>
-        <p className="pt-help">Start with a colour you love: a flower, the bridesmaid dresses, your venue. These suit {style.name.toLowerCase()}:</p>
+        <p className="pt-step-title"><span>3</span> {w.step3}</p>
+        <p className="pt-help">{w.help3(named(style).name.toLowerCase())}</p>
         <div className="pt-starters">
           {style.starters.map((c) => (
             <button key={c} type="button" className="pt-starter" aria-pressed={main === c} onClick={() => chooseMain(c)}
@@ -237,36 +251,36 @@ export default function PaletteTool() {
               <small>{colourName(c)}</small>
             </button>
           ))}
-          <label className="pt-starter pt-starter--custom" title="Any colour">
+          <label className="pt-starter pt-starter--custom" title={w.anyColour}>
             <input type="color" value={main.toLowerCase()} onChange={(e) => chooseMain(e.target.value.toUpperCase())} />
             <span className="pt-custom-swatch" aria-hidden="true" />
-            <small>Any colour</small>
+            <small>{w.anyColour}</small>
           </label>
         </div>
         {softer && (
           <p className="pt-hint">
-            This shade is brighter than most {style.name.toLowerCase()} palettes. It can work as a small accent, but as the main colour a softer version is easier to match.{' '}
+            {w.softer(named(style).name.toLowerCase())}{' '}
             <button type="button" onClick={() => chooseMain(softer)}>
-              <span style={{ background: softer }} aria-hidden="true" /> Try {colourName(softer).toLowerCase()} instead
+              <span style={{ background: softer }} aria-hidden="true" /> {w.tryInstead(colourName(softer).toLowerCase())}
             </button>
           </p>
         )}
       </div>
 
       <div className="pt-step pt-result">
-        <p className="pt-step-title"><span>4</span> Your palette</p>
+        <p className="pt-step-title"><span>4</span> {w.step4}</p>
         <p className="pt-help">
-          {palette.mix ? MIX_LABELS[palette.mix] : `The ${style.name.toLowerCase()} palette`}. Click a colour to change it, or lock the ones you love and try another mix.
+          {palette.mix ? tr(palette.mix, MIX_LABELS[palette.mix]) : w.thePalette(named(style).name.toLowerCase())}. {w.help4}
         </p>
         <ul className="pt-swatches">
           {colors.map((c, i) => {
-            const label = i === 3 ? style.fourth : ROLES[i].label;
-            const use = i === 3 ? FOURTH_USES[style.fourth] : ROLES[i].use;
+            const label = roleLabel(i, style);
+            const use = roleUse(i, style);
             return (
               <li key={i} className="pt-swatch">
                 <label className="pt-swatch-colour" style={{ background: c, color: isDark(c) ? '#fff' : '#241F2B' }}>
-                  <input type="color" value={c.toLowerCase()} onChange={(e) => editColour(i, e.target.value)} aria-label={`Change the ${label.toLowerCase()}`} />
-                  <span className="pt-swatch-edit" aria-hidden="true">Change</span>
+                  <input type="color" value={c.toLowerCase()} onChange={(e) => editColour(i, e.target.value)} aria-label={w.changeThe(label.toLowerCase())} />
+                  <span className="pt-swatch-edit" aria-hidden="true">{w.change}</span>
                 </label>
                 <div className="pt-swatch-text">
                   <span className="pt-swatch-role">{label}</span>
@@ -275,7 +289,7 @@ export default function PaletteTool() {
                   <span className="pt-swatch-use">{use}</span>
                 </div>
                 <button type="button" className="pt-lock" aria-pressed={locked[i]} onClick={() => setLocked((l) => l.map((v, j) => (j === i ? !v : v)))}
-                  aria-label={`${locked[i] ? 'Unlock' : 'Lock'} the ${label.toLowerCase()}`} title={locked[i] ? 'Locked' : 'Lock this colour'}>
+                  aria-label={locked[i] ? w.unlock(label.toLowerCase()) : w.lock(label.toLowerCase())} title={locked[i] ? w.locked : w.lockThis}>
                   {locked[i] ? <LockClosedIcon /> : <LockOpenIcon />}
                 </button>
               </li>
@@ -284,39 +298,39 @@ export default function PaletteTool() {
           <li className="pt-swatch pt-swatch--metal">
             <span className="pt-swatch-colour pt-metal" style={{ background: `linear-gradient(135deg, ${style.metal.hex}, #ffffffaa 45%, ${style.metal.hex} 70%)` }} />
             <div className="pt-swatch-text">
-              <span className="pt-swatch-role">Metal</span>
-              <strong>{style.metal.name}</strong>
-              <span className="pt-swatch-use">Cutlery, candle holders, frames</span>
+              <span className="pt-swatch-role">{w.metal}</span>
+              <strong>{metalName(style.metal.name)}</strong>
+              <span className="pt-swatch-use">{w.metalUse}</span>
             </div>
           </li>
         </ul>
 
         <div className="pt-actions">
-          <button type="button" className="pt-btn pt-btn--main" onClick={tryAnother}>Try another mix</button>
-          <button type="button" className="pt-btn" onClick={() => copy('colours')}>{copied === 'colours' ? 'Copied!' : 'Copy colours'}</button>
-          <button type="button" className="pt-btn" onClick={() => copy('link')}>{copied === 'link' ? 'Link copied!' : 'Copy link to this palette'}</button>
+          <button type="button" className="pt-btn pt-btn--main" onClick={tryAnother}>{w.another}</button>
+          <button type="button" className="pt-btn" onClick={() => copy('colours')}>{copied === 'colours' ? (lang === 'en' ? 'Copied!' : lang === 'es' ? '¡Copiado!' : 'Copié !') : w.copyColours}</button>
+          <button type="button" className="pt-btn" onClick={() => copy('link')}>{copied === 'link' ? (lang === 'en' ? 'Link copied!' : lang === 'es' ? '¡Enlace copiado!' : 'Lien copié !') : w.copyLink}</button>
         </div>
 
-        <div className="pt-share" aria-label="How much of each colour">
-          <p className="pt-share-title">How much of each</p>
+        <div className="pt-share" aria-label={w.shareAria}>
+          <p className="pt-share-title">{w.shareTitle}</p>
           <div className="pt-share-bar">
-            {colors.map((c, i) => <span key={i} style={{ background: c, flexGrow: SHARES[i] }} title={`${colourName(c)}: about ${SHARES[i]}%`} />)}
+            {colors.map((c, i) => <span key={i} style={{ background: c, flexGrow: SHARES[i] }} title={`${colourName(c)}: ${w.about(SHARES[i])}`} />)}
           </div>
-          <p className="pt-share-note">Mostly neutral, then your main colour, with the accent in small touches.</p>
+          <p className="pt-share-note">{w.shareNote}</p>
         </div>
 
         <div className="pt-previews">
           <figure>
-            <InvitationPreview colors={colors} metal={style.metal.hex} fourthIsGreen={style.fourth === 'Greenery'} />
-            <figcaption>On your invitation</figcaption>
+            <InvitationPreview colors={colors} metal={style.metal.hex} fourthIsGreen={style.fourth === 'Greenery'} w={w} />
+            <figcaption>{w.onInvitation}</figcaption>
           </figure>
           <figure>
-            <PartyPreview colors={colors} />
-            <figcaption>On your wedding party</figcaption>
+            <PartyPreview colors={colors} w={w} />
+            <figcaption>{w.onParty}</figcaption>
           </figure>
         </div>
 
-        <p className="pt-tip"><strong>{style.name} tip:</strong> {style.tip}</p>
+        <p className="pt-tip"><strong>{w.tip(named(style).name)}</strong> {named(style).tip}</p>
       </div>
     </div>
   );

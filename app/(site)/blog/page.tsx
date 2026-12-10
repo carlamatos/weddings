@@ -16,7 +16,9 @@ const SEO: SeoMeta = {
   keywords: ['wedding planning blog', 'event planning tips', 'wedding planning guide', 'event planning checklist'],
 };
 
-export const metadata: Metadata = marketingMetadata(SEO, '/blog');
+const BASE = marketingMetadata(SEO, '/blog');
+// The same blog in Spanish and French (app/lib/marketing/blog-i18n.ts).
+export const metadata: Metadata = { ...BASE, alternates: { ...BASE.alternates, languages: { 'en-CA': '/blog', es: '/es/blog', 'fr-CA': '/fr/blog' } } };
 
 export default function BlogIndex() {
   const crumbs = [{ name: 'Home', path: '/' }, { name: 'Blog', path: '/blog' }];

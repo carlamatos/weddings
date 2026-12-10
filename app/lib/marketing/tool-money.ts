@@ -22,11 +22,12 @@ export const CURRENCY_NAMES: Record<Currency, string> = {
 
 // Shown the Canadian way: $ for Canadian dollars, US$, A$ and MX$ for the
 // other dollars, so an amount in another dollar is never mistaken for CAD.
-export function formatMoney(amount: number, currency: Currency): string {
-  return new Intl.NumberFormat('en-CA', { style: 'currency', currency, maximumFractionDigits: 0 }).format(Math.round(amount));
+// locale: the page's (fr-CA writes 30 000 $).
+export function formatMoney(amount: number, currency: Currency, locale = 'en-CA'): string {
+  return new Intl.NumberFormat(locale, { style: 'currency', currency, maximumFractionDigits: 0 }).format(Math.round(amount));
 }
 
 // The currency's symbol on its own, for the label in front of an input.
-export function currencySymbol(currency: Currency): string {
-  return new Intl.NumberFormat('en-CA', { style: 'currency', currency }).formatToParts(0).find((p) => p.type === 'currency')?.value ?? '$';
+export function currencySymbol(currency: Currency, locale = 'en-CA'): string {
+  return new Intl.NumberFormat(locale, { style: 'currency', currency }).formatToParts(0).find((p) => p.type === 'currency')?.value ?? '$';
 }

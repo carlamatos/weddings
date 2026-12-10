@@ -1,10 +1,10 @@
 'use client';
 
 import { useEffect, useMemo, useState } from 'react';
-import Link from 'next/link';
 import { GUEST_GROUPS, TRAVEL, estimateGuests, guestHash, parseGuestHash, type Travel } from '@/app/lib/marketing/guest-count';
 import { CURRENCIES, CURRENCY_NAMES, DEFAULT_CURRENCY, currencySymbol, formatMoney, isCurrency, type Currency } from '@/app/lib/marketing/tool-money';
 import { CopyLinkButton, NumberField, SavePlanButton } from './tool-fields';
+import { COMMON, CURRENCY_NAMES_I18N, GUEST_GROUP_WORDS, GUEST_WORDS, TRAVEL_WORDS, type ToolLang } from '@/app/lib/marketing/tool-words';
 
 // The guest count planner in the guest count guide: the host enters how many
 // people they'll invite from each group, and sees how many are likely to
@@ -15,7 +15,10 @@ import { CopyLinkButton, NumberField, SavePlanButton } from './tool-fields';
 const EXAMPLE: Record<string, number> = { family: 12, extended: 30, close: 20, friends: 25, parents: 10, work: 8, plus: 15, kids: 0 };
 const DEFAULT_RATES = Object.fromEntries(GUEST_GROUPS.map((g) => [g.id, g.rate]));
 
-export default function GuestTool() {
+export default function GuestTool({ lang = 'en' }: { lang?: ToolLang }) {
+  const w = GUEST_WORDS[lang];
+  const c = COMMON[lang];
+  const group = (g: { id: string; label: string; hint: string }) => (lang === 'en' ? g : { ...g, ...GUEST_GROUP_WORDS[lang][g.id] });
   const [counts, setCounts] = useState<Record<string, number>>(EXAMPLE);
   const [rates, setRates] = useState<Record<string, number>>(DEFAULT_RATES);
   const [travel, setTravel] = useState<Travel>('local');
@@ -40,7 +43,7 @@ export default function GuestTool() {
   }, []);
 
   const est = useMemo(() => estimateGuests(counts, rates, travel), [counts, rates, travel]);
-  const money = (n: number) => formatMoney(n, currency);
+  const money = (n: number) => formatMoney(n, currency, c.locale);
   const rate = Math.max(est.averageRate, 1) / 100;
   // Plan for the high end of the range, so a good turnout still fits.
   const room = capacity - est.high;
@@ -51,77 +54,73 @@ export default function GuestTool() {
   return (
     <div className="pt ft" id="guest-tool">
       <div className="pt-step">
-        <h3 className="pt-step-title"><span>1</span> Who you’re inviting</h3>
-        <p className="pt-help">Enter how many people you’ll invite from each group. The percentages are typical; change them if you know your crowd.</p>
+        <h3 className="pt-step-title"><span>1</span> {w.step1}</h3>
+        <p className="pt-help">{w.help}</p>
         <div className="ft-groups">
           {GUEST_GROUPS.map((g) => (
             <div key={g.id} className="ft-group">
-              <p className="ft-group-name"><strong>{g.label}</strong><small>{g.hint}</small></p>
-              <NumberField label="Invited" value={counts[g.id] ?? 0} onChange={(v) => setCounts((c) => ({ ...c, [g.id]: v }))} min={0} max={2000} />
-              <NumberField label="Likely to come" value={rates[g.id] ?? g.rate} onChange={(v) => setRates((r) => ({ ...r, [g.id]: v }))} min={0} max={100} step={5} suffix="%" />
+              <p className="ft-group-name"><strong>{group(g).label}</strong><small>{group(g).hint}</small></p>
+              <NumberField label={w.invited} value={counts[g.id] ?? 0} onChange={(v) => setCounts((c) => ({ ...c, [g.id]: v }))} min={0} max={2000} />
+              <NumberField label={w.likely} value={rates[g.id] ?? g.rate} onChange={(v) => setRates((r) => ({ ...r, [g.id]: v }))} min={0} max={100} step={5} suffix="%" />
             </div>
           ))}
         </div>
         <fieldset className="pt-question" style={{ marginTop: 18 }}>
-          <legend>How far are guests travelling?</legend>
+          <legend>{w.travelLegend}</legend>
           <div className="pt-chips">
-            {TRAVEL.map((t) => <button key={t.id} type="button" className="pt-chip" aria-pressed={travel === t.id} onClick={() => setTravel(t.id)}>{t.label}</button>)}
+            {TRAVEL.map((t) => <button key={t.id} type="button" className="pt-chip" aria-pressed={travel === t.id} onClick={() => setTravel(t.id)}>{lang === 'en' ? t.label : TRAVEL_WORDS[lang][t.id]}</button>)}
           </div>
         </fieldset>
       </div>
 
       <div className="pt-step">
-        <h3 className="pt-step-title"><span>2</span> Your venue <em>Optional</em></h3>
+        <h3 className="pt-step-title"><span>2</span> {w.step2} <em>{c.optional}</em></h3>
         <div className="ft-fields">
-          <NumberField label="Venue capacity" value={capacity} onChange={setCapacity} min={0} max={5000} step={10} suffix="people" />
+          <NumberField label={w.capacity} value={capacity} onChange={setCapacity} min={0} max={5000} step={10} suffix={w.people} />
           <label className="ft-field">
-            <span className="ft-label">Seats per table</span>
+            <span className="ft-label">{w.perTable}</span>
             <select className="ft-input" value={table} onChange={(e) => setTable(Number(e.target.value))}>
               {[6, 8, 10, 12].map((n) => <option key={n} value={n}>{n}</option>)}
             </select>
           </label>
-          <NumberField label="Catering per guest" value={cost} onChange={setCost} min={0} max={100000} step={5} prefix={currencySymbol(currency)} />
+          <NumberField label={w.catering} value={cost} onChange={setCost} min={0} max={100000} step={5} prefix={currencySymbol(currency, c.locale)} />
           <label className="ft-field">
-            <span className="ft-label">Currency</span>
+            <span className="ft-label">{c.currency}</span>
             <select className="ft-input" value={currency} onChange={(e) => isCurrency(e.target.value) && setCurrency(e.target.value)}>
-              {CURRENCIES.map((c) => <option key={c} value={c}>{c} · {CURRENCY_NAMES[c]}</option>)}
+              {CURRENCIES.map((k) => <option key={k} value={k}>{k} · {lang === 'en' ? CURRENCY_NAMES[k] : CURRENCY_NAMES_I18N[lang][k]}</option>)}
             </select>
           </label>
         </div>
       </div>
 
       <div className="pt-step" aria-live="polite">
-        <h3 className="pt-step-title"><span>3</span> How many will come</h3>
+        <h3 className="pt-step-title"><span>3</span> {w.step3}</h3>
         <div className="ft-answer">
-          <p className="ft-answer-date">About {est.expected} guests</p>
-          <p className="ft-answer-note">
-            Likely between <strong>{est.low}</strong> and <strong>{est.high}</strong> of the {est.invited} people you invite ({est.averageRate}% on average).
-          </p>
+          <p className="ft-answer-date">{w.about(est.expected)}</p>
+          <p className="ft-answer-note">{w.range(est.low, est.high, est.invited, est.averageRate)}</p>
         </div>
         {capacity > 0 && est.invited > 0 && (
           <div className="ft-capacity">
-            <div className="ft-meter" role="img" aria-label={`A good turnout fills ${Math.round((est.high / capacity) * 100)}% of the venue`}>
+            <div className="ft-meter" role="img" aria-label={w.fillLabel(Math.round((est.high / capacity) * 100))}>
               <span style={{ width: `${fill}%` }} className={room < 0 ? 'ft-over' : undefined} />
             </div>
             <p>
-              {room >= 0
-                ? <>Even with a good turnout you’ll fit, with <strong>{room}</strong> seats to spare. You could invite about <strong>{moreInvites}</strong> more people.</>
-                : <>A good turnout would be <strong>{-room}</strong> over capacity. Invite about <strong>{fewerInvites}</strong> fewer people, or send a second round of invitations as replies come in.</>}
+              {room >= 0 ? w.fits(room, moreInvites) : w.over(-room, fewerInvites)}
             </p>
           </div>
         )}
         <div className="ft-stats">
-          <p><strong>{Math.ceil(est.high / table)}</strong><span>tables of {table} for a good turnout</span></p>
+          <p><strong>{Math.ceil(est.high / table)}</strong><span>{w.tables(table)}</span></p>
           {cost > 0
-            ? <p><strong>{money(est.low * cost)} – {money(est.high * cost)}</strong><span>catering, for {est.low} to {est.high} guests</span></p>
-            : <p><strong>{est.invited - est.expected}</strong><span>people likely to say no</span></p>}
-          <p><strong>{Math.round(est.invited * 0.15)}</strong><span>may miss the RSVP deadline, so plan to follow up</span></p>
+            ? <p><strong>{money(est.low * cost)} – {money(est.high * cost)}</strong><span>{w.cateringFor(est.low, est.high)}</span></p>
+            : <p><strong>{est.invited - est.expected}</strong><span>{w.sayNo}</span></p>}
+          <p><strong>{Math.round(est.invited * 0.15)}</strong><span>{w.late}</span></p>
         </div>
-        <p className="pt-tip">Next: set an RSVP deadline that gives you time to chase late replies with the <Link href="/rsvp-deadline-calculator">RSVP deadline calculator</Link>, and see what your guest count means for the rest of your spending with the <Link href="/wedding-budget-calculator">wedding budget calculator</Link>.</p>
+        <p className="pt-tip">{w.tip}</p>
         <div className="pt-actions">
-          <SavePlanButton hash={guestHash(counts, rates, travel, capacity, table, cost, currency)} what="guest count plan" />
-          <CopyLinkButton hash={guestHash(counts, rates, travel, capacity, table, cost, currency)} label="Copy link" />
-          <button type="button" className="pt-btn" onClick={() => { setCounts(Object.fromEntries(GUEST_GROUPS.map((g) => [g.id, 0]))); setRates(DEFAULT_RATES); }}>Start from zero</button>
+          <SavePlanButton hash={guestHash(counts, rates, travel, capacity, table, cost, currency)} what={w.what} lang={lang} />
+          <CopyLinkButton hash={guestHash(counts, rates, travel, capacity, table, cost, currency)} label={c.copyLink} lang={lang} />
+          <button type="button" className="pt-btn" onClick={() => { setCounts(Object.fromEntries(GUEST_GROUPS.map((g) => [g.id, 0]))); setRates(DEFAULT_RATES); }}>{w.reset}</button>
         </div>
       </div>
     </div>
