@@ -69,6 +69,283 @@ function MORE_TOOLS(except: string): ArticleSection {
 
 export const BLOG_POSTS: BlogPost[] = [
   {
+    slug: 'qr-code-seating-chart',
+    seo: {
+      title: 'QR Code Seating Chart: How Guests Find Their Table',
+      description:
+        'How a QR code seating chart works at a wedding or gala, how it compares with escort cards and a printed board, and how to set one up in minutes.',
+      keywords: ['QR code seating chart', 'how do guests find their table at a wedding', 'digital seating chart', 'wedding seating chart alternative', 'escort card alternative', 'seating chart QR code wedding', 'find your table'],
+    },
+    eyebrow: 'Seating',
+    title: 'QR code seating charts: how guests find their table',
+    lead:
+      'A seating chart has one job: get every guest to the right table quickly. A QR code seating chart does it with one small sign at the door. Guests scan it, type their name and see their table on their own phone. Here’s how it works, how it compares with escort cards and a printed board, and how to set one up.',
+    summary: 'How a QR code seating chart works, why it beats a printed board, and how to set one up in minutes.',
+    cardImage: '/images/blog/find-your-table-how-it-works.jpg',
+    cardAlt: 'A guest scans a QR sign, types their name on their phone and sees their table, Table 4',
+    published: '2026-12-10',
+    readMinutes: 6,
+    sections: [
+      {
+        blocks: [
+          { type: 'image', src: '/images/blog/find-your-table-how-it-works.svg', alt: 'Three steps: a guest scans the QR sign at the entrance, types their name on their phone, and sees their table, Table 4', caption: 'Scan, type a name, see the table. That’s the whole thing for your guests.' },
+          { type: 'p', text: 'At most receptions, the seating chart is a big printed board on an easel by the door. It looks lovely, but as guests arrive, a crowd forms around it while everyone hunts for their own name. And if a guest cancels or two tables swap the night before, the board is already printed.' },
+        ],
+      },
+      {
+        heading: 'Three ways to tell guests where to sit',
+        id: 'options',
+        blocks: [
+          { type: 'h3', text: 'A printed seating board' },
+          { type: 'p', text: 'One large board with every table and its guests. **Good:** it’s a nice piece of décor, and one print does it. **Less good:** guests crowd around it, names are hard to find on a long list, and any change means a reprint or a handwritten correction.' },
+          { type: 'h3', text: 'Escort cards' },
+          { type: 'p', text: 'A small card for each guest with their name and table, laid out alphabetically. **Good:** each guest picks up their own card. **Less good:** one card per guest to print, sort and lay out, and a guest whose card is missing or misplaced holds up the line.' },
+          { type: 'h3', text: 'A QR code seating chart' },
+          { type: 'p', text: 'One small sign with a QR code. Guests scan it with their phone camera, type their name and see their table. **Good:** no crowd, nothing to reprint, and every change is live. **Less good:** it needs a phone, so keep one copy of the list with your coordinator for the odd guest without one.' },
+          { type: 'image', src: '/images/blog/printed-vs-qr-seating-chart.svg', alt: 'Left: guests crowd around a printed seating chart with a Reprint note. Right: a small QR sign, and each guest looks up their table on their own phone', caption: 'Same job, very different line at the door.' },
+        ],
+      },
+      {
+        heading: 'Why couples and hosts switch to a QR seating chart',
+        id: 'advantages',
+        blocks: [
+          {
+            type: 'list',
+            items: [
+              '**No crowd at the door.** Everyone looks up their table at the same time, on their own phone, so the line keeps moving.',
+              '**Changes right up to the last minute.** Move a guest the morning of the wedding and the sign already shows the new table. There’s nothing to reprint.',
+              '**Private.** Guests see only the names that match what they type, never the whole plan, so nobody is reading who sits where.',
+              '**Easy to read.** The table appears in large letters on the guest’s own phone, which helps anyone who struggles with small print on a board.',
+              '**Forgiving.** Accents and capital letters don’t matter, and part of a name works: “ana m” finds Ana Martínez.',
+              '**Less to print.** One small sign (or four table cards) replaces a large board or a stack of escort cards.',
+            ],
+          },
+          { type: 'note', text: 'Love the look of a seating board? Keep a decorative one with just the table names, and let the QR code do the finding.' },
+        ],
+      },
+      {
+        heading: 'How to set up a QR code seating chart with MyGala',
+        id: 'how-to',
+        blocks: [
+          { type: 'p', text: 'MyGala’s [Find Your Table](/features/find-your-table) works with the guest list on your event page, so guests look up the same names you invited.' },
+          {
+            type: 'checklist',
+            items: [
+              'Add your guests in **Guests & RSVPs**: import a spreadsheet or your contacts, or add them one by one.',
+              'Open **Find Your Table** and create your tables: how many seats, round or long, and a number or a name like “Sunflower”.',
+              'Drag guests onto their tables. Prefer a list? Type each guest’s table, or paste your chart straight from Excel or Google Sheets.',
+              'Switch on **Let guests look up their table** and print the QR sign: one large sign, or four smaller cards per page.',
+              'Scan it with your own phone, look up a guest or two, then put it at the entrance, the welcome table or the bar.',
+            ],
+          },
+          { type: 'screenshot', src: '/images/features/find-your-table-seating-map.webp', alt: 'The Find Your Table seating map in the MyGala dashboard: guests not seated yet on the left, and round tables filling up as guests are dragged onto them', caption: 'The seating map: drag guests from “Not seated” onto a table and watch the seats fill up.', width: 1920, height: 911 },
+          { type: 'p', text: 'Plus-ones and children sit with the guest who invited them, so you seat each invitation once. If two guests share a name, they’re asked for their full name. The lookup page follows your event’s language (English, French or Spanish), and if your page has a password, guests enter it first.' },
+          { type: 'try', text: 'Create a free event page and start seating your guests', occasion: 'wedding' },
+        ],
+      },
+      {
+        heading: 'What it costs',
+        id: 'cost',
+        blocks: [
+          { type: 'p', text: 'You can build your guest list and seat everyone for free. Letting guests look up their table needs **Find Your Table, $9.99 CAD on its own**, or [MyGala Live Party](/live-party) ($49.99 CAD), which includes it along with the photo slideshow, song requests and every other paid feature. Either way it’s one payment for one event page, for 12 months, with no subscription. If you start with Find Your Table and upgrade later, what you paid comes off Live Party.' },
+          { type: 'p', text: 'Step-by-step help: [How do guests find their table?](/help/seat-your-guests)' },
+        ],
+      },
+    ],
+    faqs: [
+      { q: 'How do guests find their table at a wedding?', a: 'Usually with a printed seating board, escort cards, or a QR code seating chart. With a QR chart, guests scan a sign at the entrance with their phone camera, type their name and see their table.' },
+      { q: 'Do guests need an app to use a QR code seating chart?', a: 'Not with MyGala. Guests scan the code with their phone’s camera and the page opens in their browser. There’s nothing to install and no account to create.' },
+      { q: 'Can guests see where everyone else is sitting?', a: 'No. Guests see only the names that match what they type, with their tables. If too many names match, nobody is shown until they type their full name.' },
+      { q: 'What if I change a table after printing the sign?', a: 'Nothing to do. The sign opens the latest seating, so you can move guests right up until they arrive.' },
+      { q: 'What about guests without a smartphone?', a: 'Keep one printed copy of your list with your coordinator or at the welcome table. Most guests will use their phones, and the few who don’t can simply ask.' },
+      { q: 'How much does a QR code seating chart cost on MyGala?', a: 'Find Your Table is $9.99 CAD on its own, or included in MyGala Live Party ($49.99 CAD). Both are one-time payments for one event page, for 12 months. Seating your guests is free; only the guest lookup needs it.' },
+    ],
+    related: ['find-your-table', 'invitations', 'guest-photo-qr-code', 'live-photo-slideshow'],
+    cta: { title: 'Skip the seating chart board', text: 'Create your free event page, seat your guests in minutes, and put one QR sign at the door.' },
+  },
+  {
+    slug: 'how-to-show-guest-photos-on-a-screen',
+    seo: {
+      title: 'How to Show Guests’ Photos on a TV at Your Wedding or Party',
+      description:
+        'Put the photos your guests take on a TV or projector during the party: how a live photo slideshow works, your options, and how to set one up in minutes.',
+      keywords: ['how to show guest photos on a TV at a wedding', 'live photo slideshow', 'wedding photo slideshow on screen', 'guest photo slideshow', 'party photo wall projector', 'real-time photo slideshow event', 'QR code photo sharing'],
+    },
+    eyebrow: 'Guest photos',
+    title: 'How to show your guests’ photos on a screen at your event',
+    lead:
+      'Your guests take hundreds of photos at your event, and most of them stay on their phones. A live photo slideshow puts them on the big screen while the party is still going: a guest takes a photo, shares it, and a few seconds later the whole room sees it. Here’s how it works and how to set one up.',
+    summary: 'How a live photo slideshow works, your options, and how to put guests’ photos on a TV in minutes.',
+    cardImage: '/images/blog/photo-slideshow-how-it-works.jpg',
+    cardAlt: 'A guest shares a photo from their phone and it plays seconds later on a TV, marked Just shared',
+    published: '2026-12-10',
+    readMinutes: 6,
+    sections: [
+      {
+        blocks: [
+          { type: 'image', src: '/images/blog/photo-slideshow-how-it-works.svg', alt: 'A guest scans the QR card on their table and shares a photo from their phone. Seconds later it plays on the TV, marked Just shared, with a guest’s message in the corner', caption: 'A photo from the dance floor, on the screen a few seconds later.' },
+          { type: 'p', text: 'A live slideshow does two things at once. It gives the room something to watch during dinner and between speeches, and it gets guests sharing their photos with you, because they want to see them on the screen. By the end of the night, you have the photos from every phone in the room.' },
+        ],
+      },
+      {
+        heading: 'Your options',
+        id: 'options',
+        blocks: [
+          { type: 'h3', text: 'A slideshow you make before the event' },
+          { type: 'p', text: 'Photos of the two of you, or of the guest of honour, put together ahead of time. Lovely, but it can’t show anything from the day itself.' },
+          { type: 'h3', text: 'A shared album cast to a TV' },
+          { type: 'p', text: 'Guests add photos to a shared phone album, and someone plays it on the TV. It can work, but guests need the right app or account, and new photos don’t always appear until someone restarts the slideshow.' },
+          { type: 'h3', text: 'A photo booth service' },
+          { type: 'p', text: 'Great fun, but it’s priced per event, it only shows the booth’s own photos, and it needs space and staff.' },
+          { type: 'h3', text: 'A live slideshow from your event page' },
+          { type: 'p', text: 'Guests share from their own phones, with no app, and new photos play on the screen within seconds. This is what MyGala’s [live photo slideshow](/features/live-photo-slideshow) does.' },
+        ],
+      },
+      {
+        heading: 'How the MyGala slideshow works',
+        id: 'how-it-works',
+        blocks: [
+          {
+            type: 'list',
+            items: [
+              '**Guests share from their phones.** They scan a QR card on the tables (or the QR code in the corner of the screen) and upload photos from their browser. No app, no account.',
+              '**New photos come up next.** Each new photo is marked **Just shared**, then joins the loop. The slideshow checks for new ones every few seconds.',
+              '**Messages from the guest wall.** Guests can leave a short message too, and messages rotate in the corner of the screen over the photos.',
+              '**Every photo looks right.** Portrait photos from phones sit on a soft blurred copy of themselves, so nothing is awkwardly cropped.',
+              '**You stay in control.** Delete a photo in your dashboard and it leaves the screen within seconds.',
+            ],
+          },
+          { type: 'screenshot', src: '/images/features/live-photo-slideshow.webp', alt: 'The MyGala live photo slideshow playing a wedding photo full screen, with the couple’s names in the corner and a QR code inviting guests to share their photos', caption: 'On the venue screen: each photo fills the screen, and the QR code invites everyone to add theirs.', width: 1600, height: 900 },
+        ],
+      },
+      {
+        heading: 'How to set it up at your venue',
+        id: 'how-to',
+        blocks: [
+          { type: 'image', src: '/images/blog/photo-slideshow-setup.svg', alt: 'Open the slideshow link on a laptop connected to the TV by HDMI, press F to fill the screen, and let it loop all night', caption: 'A laptop and an HDMI cable is all it takes. A smart TV’s browser works too.' },
+          {
+            type: 'checklist',
+            items: [
+              'Switch on **Guest Photos** on your event page and print the QR table cards.',
+              'Choose **Photo Slideshow** in your dashboard and copy the link.',
+              'On the laptop connected to the TV or projector (or in a smart TV’s web browser), open the link and press **F** to fill the screen.',
+              'Leave it running. Pause, go back or skip with the space bar and arrow keys, and choose 5, 8 or 12 seconds per photo.',
+            ],
+          },
+          { type: 'note', text: 'Before the day, test it on the venue’s Wi-Fi, plug the laptop into power, and ask your DJ or MC to mention the QR cards once. That one announcement makes a big difference.' },
+          { type: 'try', text: 'Create a free event page and switch on Guest Photos', occasion: 'wedding' },
+        ],
+      },
+      {
+        heading: 'What it costs',
+        id: 'cost',
+        blocks: [
+          { type: 'p', text: 'Guest Photos is free on every MyGala page, for up to 50 photos. The live slideshow and the message wall are **$9.99 CAD on their own**, or included in [MyGala Live Party](/live-party) ($49.99 CAD), which also raises the photo limit to 500 and adds a memories page with everyone’s photos and messages after the event. Both are one-time payments for one event page, for 12 months.' },
+          { type: 'p', text: 'You can open the slideshow and try it before paying. Only you can see it until your page has the slideshow. Step-by-step help: [How do I show guests’ photos on a screen?](/help/show-a-photo-slideshow)' },
+        ],
+      },
+    ],
+    faqs: [
+      { q: 'How do I show guest photos on a TV at my wedding?', a: 'Use a live photo slideshow. With MyGala, guests share photos from their phones by scanning a QR code, and you open the slideshow link on a laptop connected to the TV or in the TV’s own browser. New photos appear within seconds.' },
+      { q: 'Do guests need to download an app?', a: 'No. Guests scan the QR code with their phone camera and upload from the browser, with no app and no account.' },
+      { q: 'What do I need at the venue?', a: 'A screen, an internet connection, and either a laptop with an HDMI cable or a smart TV with a web browser.' },
+      { q: 'Can I remove a photo during the party?', a: 'Yes. Delete it in Guest Photos in your dashboard and it leaves the slideshow within seconds, without restarting it.' },
+      { q: 'How many photos can it show?', a: 'Every photo on your Guest Photo Wall: up to 50 on a free page, or up to 500 with MyGala Live Party.' },
+      { q: 'How much does the live photo slideshow cost?', a: 'The slideshow and message wall are $9.99 CAD on their own, or included in MyGala Live Party ($49.99 CAD). Both are one-time payments for one event page, for 12 months.' },
+    ],
+    related: ['live-photo-slideshow', 'guest-photo-qr-code', 'find-your-table', 'livestream'],
+    cta: { title: 'Put your guests’ photos on the big screen', text: 'Create your free event page, switch on Guest Photos, and play them live at your party.' },
+  },
+  {
+    slug: 'wedding-song-requests',
+    seo: {
+      title: 'How to Collect Song Requests From Wedding Guests',
+      description:
+        'How to collect song requests from your wedding or party guests, let them vote, and give your DJ a live list sorted by the songs people want most.',
+      keywords: ['wedding song requests', 'how to collect song requests from guests', 'song request list for DJ', 'party song requests online', 'wedding playlist from guests', 'guest song voting', 'DJ request list'],
+    },
+    eyebrow: 'Music',
+    title: 'How to collect song requests from your guests (and get them to your DJ)',
+    lead:
+      'Nothing fills a dance floor like a song people asked for. The trick is collecting requests in a way your DJ can actually use: one list, with the favourites at the top, that keeps up during the party. Here’s how to do it, from a free question on your RSVP to a live request list your DJ can follow.',
+    summary: 'Collect song requests from guests, let them vote, and give your DJ a live list sorted by votes.',
+    cardImage: '/images/blog/song-requests-how-it-works.jpg',
+    cardAlt: 'Guests request songs on their phones, vote with hearts, and the DJ sees a queue sorted by votes',
+    published: '2026-12-10',
+    readMinutes: 5,
+    sections: [
+      {
+        blocks: [
+          { type: 'image', src: '/images/blog/song-requests-how-it-works.svg', alt: 'Guests request songs on the event page, everyone votes with hearts, and the DJ sees a private queue sorted by votes with a Played button', caption: 'Guests request, everyone votes, and your DJ plays the favourites.' },
+          { type: 'p', text: 'Asking guests for songs makes them feel part of the night, and it tells your DJ what this crowd actually likes. The hard part is the list: requests on napkins, in text messages and shouted at the booth are hard to keep track of.' },
+        ],
+      },
+      {
+        heading: 'Ways to collect song requests',
+        id: 'options',
+        blocks: [
+          { type: 'h3', text: 'Cards on the tables' },
+          { type: 'p', text: 'Classic and charming, but someone has to collect the cards and carry them to the DJ, and there’s no way to see which songs many guests want.' },
+          { type: 'h3', text: 'A question on your RSVP' },
+          { type: 'p', text: 'Ask “What song will get you on the dance floor?” when guests reply. On MyGala this is **free**: switch on the song question in **Guests & RSVPs**, and every answer lands in your Song Requests list to pass to your DJ.' },
+          { type: 'h3', text: 'A live request list on your event page' },
+          { type: 'p', text: 'Guests request songs on your page before and during the party, vote for each other’s picks, and your DJ follows the list live. This is MyGala’s **Song Requests**.' },
+        ],
+      },
+      {
+        heading: 'How Song Requests works',
+        id: 'how-it-works',
+        blocks: [
+          {
+            type: 'list',
+            items: [
+              '**Guests request.** On your event page, guests type a song and artist, with suggestions as they type, and add their name.',
+              '**Everyone votes.** Guests tap a heart on the songs they want to hear. Each guest gets one vote per song, so the favourites rise to the top.',
+              '**Your DJ gets a live queue.** Send your DJ a private link. It shows every request sorted by votes and refreshes every few seconds, on a tablet, phone or laptop.',
+              '**Played songs move down.** Your DJ taps **Played** and the song drops to the bottom, so the list always shows what’s next.',
+              '**You see everything.** Every request is in your dashboard, and you can remove any you’d rather not hear.',
+            ],
+          },
+          { type: 'note', text: 'Got a “please don’t play” list? Give it to your DJ with the link. They see every request and decide what fits the moment.' },
+        ],
+      },
+      {
+        heading: 'How to set it up',
+        id: 'how-to',
+        blocks: [
+          {
+            type: 'checklist',
+            items: [
+              'Choose **Song Requests** in your dashboard and switch the section on.',
+              'Share your event page. Guests can request and vote any time before the party, and during it.',
+              'Copy the **DJ link** from Song Requests and send it to your DJ or band.',
+              'On the night, your DJ opens the link and plays the favourites.',
+            ],
+          },
+          { type: 'try', text: 'Create a free event page with a song question on your RSVP', occasion: 'wedding' },
+        ],
+      },
+      {
+        heading: 'What it costs',
+        id: 'cost',
+        blocks: [
+          { type: 'p', text: 'The song question on your RSVP is free. The song request section with votes and the DJ link is **$5.99 CAD on its own**, or included in [MyGala Live Party](/live-party) ($49.99 CAD), with the photo slideshow, Find Your Table and every other paid feature. Both are one-time payments for one event page, for 12 months. With Live Party, the most-voted songs also appear on your memories page after the event.' },
+          { type: 'p', text: 'Step-by-step help: [Can guests request songs?](/help/take-song-requests)' },
+        ],
+      },
+    ],
+    faqs: [
+      { q: 'How do I collect song requests from wedding guests?', a: 'Ask for a song on your RSVP, put request cards on the tables, or use a live request list on your event page. With MyGala Song Requests, guests request and vote on your page and your DJ follows a live list sorted by votes.' },
+      { q: 'Is there a free way to collect song requests?', a: 'Yes. On MyGala, switch on the song question in Guests & RSVPs: guests suggest a song when they RSVP, and you see every answer in your dashboard to pass to your DJ.' },
+      { q: 'Does my DJ need an account or an app?', a: 'No. Your DJ opens a private link in any browser. It shows every request sorted by votes and refreshes on its own.' },
+      { q: 'Can guests vote more than once?', a: 'Each guest gets one vote per song, so the list reflects what the room really wants.' },
+      { q: 'Can I remove a song request?', a: 'Yes. Delete any request in Song Requests in your dashboard.' },
+      { q: 'How much does Song Requests cost?', a: 'The RSVP song question is free. The song request section with votes and the DJ link is $5.99 CAD on its own, or included in MyGala Live Party ($49.99 CAD). Both are one-time payments for one event page, for 12 months.' },
+    ],
+    related: ['live-photo-slideshow', 'find-your-table', 'invitations', 'guest-photo-qr-code'],
+    cta: { title: 'Fill your dance floor', text: 'Create your free event page, ask guests for a song when they RSVP, and give your DJ a live request list.' },
+  },
+  {
     slug: 'how-to-plan-a-birthday-party-in-canada',
     seo: {
       title: 'How to Plan a Birthday Party in Canada (Checklist)',
