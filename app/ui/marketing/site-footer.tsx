@@ -23,6 +23,7 @@ export default function SiteFooter() {
         <div>
           <p className="site-footer-heading">Events</p>
           {EVENT_TYPES.map((e) => <Link key={e.slug} href={`/events/${e.slug}`}>{e.name}</Link>)}
+          <Link href="/event-website-builder-canada">Event websites in Canada</Link>
           <Link href="/events">All event types</Link>
         </div>
         <div>

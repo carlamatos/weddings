@@ -24,6 +24,557 @@ function moreTools(except: string): ArticleSection {
 
 export const BLOG_FR: TranslatedPost[] = [
   {
+    slug: 'diffuser-un-mariage-en-direct',
+    en: 'how-to-livestream-a-wedding',
+    seo: {
+      title: 'Comment diffuser un mariage en direct pour les invités absents',
+      description: 'Comment diffuser votre cérémonie de mariage en direct avec YouTube, Zoom, Vimeo ou Facebook, ce qu’il faut le jour J et comment mettre la diffusion sur votre site de mariage.',
+      keywords: ['diffuser un mariage en direct', 'mariage en direct', 'diffusion en direct mariage YouTube', 'mariage sur Zoom', 'diffuser la cérémonie de mariage', 'invités à distance mariage'],
+    },
+    eyebrow: 'Diffusion en direct',
+    title: 'Comment diffuser un mariage en direct pour les invités qui ne peuvent pas venir',
+    lead: 'Une grand-mère qui ne peut pas voyager, des amis à l’étranger, une cousine avec un nouveau-né : certaines personnes que vous aimez ne pourront pas être à votre mariage. Une diffusion en direct leur permet de voir la cérémonie pendant qu’elle se déroule. Voici comment choisir un service, ce qu’il vous faut le jour J et comment mettre la diffusion sur votre site de mariage pour que vos invités la trouvent facilement.',
+    summary: 'Choisir un service de diffusion, se préparer pour le jour J et mettre la diffusion sur votre site de mariage.',
+    cardImage: '/images/blog/livestream-how-it-works-fr.jpg',
+    cardAlt: 'Une caméra diffuse la cérémonie sur YouTube, Vimeo ou Zoom, et les invités au loin la regardent en direct sur la page des mariés',
+    published: '2026-12-10',
+    readMinutes: 6,
+    sections: [
+      {
+        blocks: [
+          { type: 'image', src: '/images/blog/livestream-how-it-works-fr.svg', alt: 'Une caméra diffuse la cérémonie sur un service comme YouTube, Vimeo ou Zoom; vous collez son lien dans MyGala, et les invités au loin regardent la vidéo en direct sur votre page', caption: 'Diffusez avec le service de votre choix, et vos invités regardent sur la page qu’ils connaissent déjà.' },
+          { type: 'p', text: 'Diffuser un mariage en direct ne demande pas d’équipe de production. La plupart des couples diffusent la cérémonie avec un téléphone ou une caméra, et un ami s’en occupe. Le plus important, c’est que les invités au loin sachent où regarder et à quelle heure se connecter.' },
+        ],
+      },
+      {
+        heading: 'Choisir un service de diffusion',
+        id: 'services',
+        blocks: [
+          { type: 'h3', text: 'YouTube en direct' },
+          { type: 'p', text: 'Gratuit, fonctionne sur tous les appareils, et vos invités n’ont pas besoin de compte. Réglez la diffusion sur **Non répertoriée** pour que seules les personnes qui ont le lien la trouvent. **À savoir :** activer le direct sur une nouvelle chaîne peut prendre jusqu’à 24 heures, et diffuser depuis l’application YouTube sur un téléphone demande une chaîne avec quelques abonnés (50 au moment d’écrire ces lignes). Avec une nouvelle chaîne, diffusez depuis un ordinateur portable avec une webcam, et préparez tout une semaine à l’avance.' },
+          { type: 'h3', text: 'Zoom ou Google Meet' },
+          { type: 'p', text: 'Idéal si vous voulez que les invités au loin soient vus et entendus, par exemple pour saluer les mariés après la cérémonie. Ils ont besoin du lien de la réunion, et certains devront installer l’application. Les forfaits gratuits ont une limite de temps : vérifiez la vôtre avant le jour J.' },
+          { type: 'h3', text: 'Vimeo, Facebook Live ou Twitch' },
+          { type: 'p', text: 'Ça fonctionne aussi. Facebook ne marche que si la vidéo est publique, ce que la plupart des couples ne veulent pas. Vimeo est un bon choix si vous avez déjà un compte.' },
+          { type: 'note', text: 'Vous hésitez? Choisissez YouTube en direct, non répertoriée. C’est gratuit, la vidéo joue directement sur votre site de mariage et vos invités peuvent revoir l’enregistrement ensuite.' },
+        ],
+      },
+      {
+        heading: 'Ce qu’il vous faut le jour J',
+        id: 'jour-j',
+        blocks: [
+          {
+            type: 'checklist',
+            items: [
+              '**Un téléphone, une webcam ou une caméra sur un trépied**, tourné vers l’endroit où vous serez, à hauteur de poitrine, à l’horizontale.',
+              '**Un bon son.** Le micro du téléphone capte la salle, pas vos vœux. Demandez à l’officiant ou au DJ si vous pouvez prendre le son de leur micro, ou mettez un micro-cravate à l’officiant.',
+              '**Internet.** Testez le Wi-Fi de la salle à l’endroit exact. S’il est faible, utilisez un téléphone qui capte bien les données, branché sur un chargeur.',
+              '**Un ami responsable.** Quelqu’un qui lance la diffusion, surveille le clavardage et n’est pas aussi demoiselle d’honneur.',
+              '**Un essai.** Diffusez cinq minutes depuis la salle quelques jours avant, et regardez depuis un autre téléphone.',
+            ],
+          },
+        ],
+      },
+      {
+        heading: 'Mettre la diffusion sur votre site de mariage',
+        id: 'sur-votre-page',
+        blocks: [
+          { type: 'p', text: 'Vos invités au loin ne devraient pas fouiller leurs courriels pour trouver un lien le jour J. Mettez la diffusion sur votre page d’événement, celle où ils ont répondu à l’invitation. Avec la section **Diffusion en direct** de MyGala :' },
+          {
+            type: 'list',
+            items: [
+              '**YouTube, Vimeo, Twitch et Facebook jouent sur votre page.** Vos invités appuient sur lecture sans quitter votre site de mariage.',
+              '**Zoom, Google Meet, Teams et les autres ont un bouton « Regarder en direct »** qui ouvre l’appel, car ces services ne permettent pas d’afficher leurs appels dans d’autres sites.',
+              '**Ajoutez un message au-dessus du lecteur,** par exemple « La cérémonie commence à 15 h 30, heure de l’Est », pour que les invités dans d’autres fuseaux horaires sachent quand se connecter.',
+              '**Collez le lien tôt.** YouTube et la plupart des services donnent le lien quand vous programmez la diffusion : il peut être sur votre page des semaines à l’avance.',
+              '**Désactivez-la ensuite,** ou laissez-la pour que vos invités revoient l’enregistrement.',
+            ],
+          },
+          {
+            type: 'checklist',
+            items: [
+              'Programmez votre diffusion sur YouTube, Zoom ou un autre service et copiez son lien.',
+              'Dans votre tableau de bord MyGala, choisissez **Diffusion en direct** et collez le lien.',
+              'Choisissez **Lecteur vidéo sur la page** ou **Un bouton « Regarder en direct »**, et ajoutez votre message.',
+              'Cliquez sur **Enregistrer la diffusion**, puis vérifiez votre page.',
+            ],
+          },
+          { type: 'note', text: 'Faites un rappel à vos invités au loin la veille. Mentionnez la diffusion et l’heure de début dans la note de votre courriel de rappel, avec le lien de votre page.' },
+          { type: 'try', text: 'Créez votre site de mariage gratuit et ajoutez votre diffusion', occasion: 'wedding' },
+        ],
+      },
+      {
+        heading: 'Combien ça coûte',
+        id: 'cout',
+        blocks: [
+          { type: 'p', text: 'Diffuser sur YouTube est gratuit. Sur MyGala, la section Diffusion en direct est **offerte seule à 5,99 $ CA**, ou incluse dans [MyGala Live Party](/live-party) (49,99 $ CA) avec les rappels par courriel, le diaporama photo, Find Your Table et toutes les autres fonctions payantes. Les deux sont un seul paiement pour une page d’événement, pour 12 mois.' },
+        ],
+      },
+    ],
+    faqs: [
+      { q: 'Quelle est la façon la plus simple de diffuser un mariage en direct?', a: 'Utilisez YouTube en direct, en diffusion non répertoriée, avec une caméra ou un portable sur un trépied. Mettez le lien sur votre site de mariage pour que vos invités au loin sachent où regarder.' },
+      { q: 'Puis-je diffuser mon mariage sur Zoom?', a: 'Oui. Zoom est un bon choix si vous voulez que les invités au loin soient vus et entendus. Sur MyGala, un lien Zoom s’affiche comme un bouton « Regarder en direct » qui ouvre la réunion.' },
+      { q: 'Est-ce que MyGala diffuse la vidéo?', a: 'Non. Vous diffusez avec YouTube, Zoom, Vimeo, Facebook ou un autre service, et MyGala affiche cette diffusion sur votre page d’événement.' },
+      { q: 'Comment garder la diffusion de mon mariage privée?', a: 'Réglez la diffusion YouTube sur Non répertoriée pour qu’elle n’apparaisse pas dans les recherches, et partagez le lien seulement sur votre site de mariage. Pour plus d’intimité, protégez votre page par un mot de passe.' },
+      { q: 'Les invités peuvent-ils revoir la diffusion?', a: 'Avec YouTube et Vimeo, l’enregistrement reste au même lien après la diffusion : il continue de jouer sur votre page jusqu’à ce que vous désactiviez la section.' },
+      { q: 'Combien coûte la section Diffusion en direct?', a: 'Elle est offerte seule à 5,99 $ CA, ou incluse dans MyGala Live Party (49,99 $ CA). Les deux sont un seul paiement pour une page d’événement, pour 12 mois.' },
+    ],
+    related: ['livestream', 'event-reminder-emails', 'password-protection', 'live-photo-slideshow'],
+    cta: { title: 'Réunissez tout le monde à votre cérémonie', text: 'Créez votre site de mariage gratuit et ajoutez votre diffusion en une minute.' },
+  },
+  {
+    slug: 'mot-de-passe-site-de-mariage',
+    en: 'wedding-website-password',
+    seo: {
+      title: 'Votre site de mariage devrait-il avoir un mot de passe?',
+      description: 'Ce qu’un mot de passe protège sur votre site de mariage et ce qu’il ne protège pas, quand ça vaut la peine et comment vos invités entrent sans complication.',
+      keywords: ['mot de passe site de mariage', 'site de mariage privé', 'site de mariage protégé par mot de passe', 'confidentialité site de mariage', 'cacher son site de mariage de Google'],
+    },
+    eyebrow: 'Confidentialité',
+    title: 'Votre site de mariage devrait-il avoir un mot de passe?',
+    lead: 'Votre site de mariage affiche vos noms, la date, le lieu et peut-être votre ville. La plupart des couples partagent le lien sans mot de passe, et tout va bien. Pour certains, un mot de passe vaut l’étape de plus. Voici ce qu’il protège, ce qu’il ne protège pas et comment le rendre facile pour vos invités.',
+    summary: 'Ce qu’un mot de passe protège sur votre site de mariage, ce qu’il ne protège pas, et comment vos invités entrent.',
+    cardImage: '/images/blog/wedding-website-password-fr.jpg',
+    cardAlt: 'Le mot de passe imprimé sur l’invitation, un écran de page privée sur un téléphone et le site de mariage qui s’ouvre',
+    published: '2026-12-10',
+    readMinutes: 5,
+    sections: [
+      {
+        blocks: [
+          { type: 'image', src: '/images/blog/wedding-website-password-fr.svg', alt: 'Le mot de passe est imprimé sur l’invitation à côté du lien; les invités le tapent une fois sur un écran de page privée, et le site de mariage s’ouvre', caption: 'Imprimez le mot de passe à côté du lien, et vos invités le tapent une seule fois.' },
+        ],
+      },
+      {
+        heading: 'Sans mot de passe, qui peut voir votre page?',
+        id: 'sans-mot-de-passe',
+        blocks: [
+          { type: 'p', text: 'Toute personne qui a le lien. Sur MyGala, une nouvelle page n’apparaît pas dans les moteurs de recherche à moins que vous le choisissiez : un inconnu tombe donc rarement dessus. Mais un lien voyage : il est transféré, collé dans une conversation de groupe ou partagé par un invité sur les réseaux sociaux, et l’aperçu montre vos noms et votre photo.' },
+        ],
+      },
+      {
+        heading: 'Quand un mot de passe vaut la peine',
+        id: 'quand',
+        blocks: [
+          {
+            type: 'list',
+            items: [
+              '**Votre mariage a lieu dans une maison privée,** ou votre page affiche votre adresse.',
+              '**Vous êtes des personnalités publiques,** ou l’un de vous travaille avec le public et veut garder sa vie privée à part.',
+              '**Votre liste d’invités est petite** et vous ne voulez pas que des gens non invités voient les détails.',
+              '**Votre page contient des photos de famille ou d’enfants** que vous préférez montrer seulement à ceux qui vous connaissent.',
+              '**Un lien a déjà trop circulé,** par exemple pour un anniversaire ou un événement précédent.',
+            ],
+          },
+          { type: 'p', text: 'Si rien de cela ne s’applique, vous n’en avez probablement pas besoin. Un mot de passe, c’est une chose de plus à taper, et certains invités plus âgés trouvent ça mêlant.' },
+        ],
+      },
+      {
+        heading: 'Ce qu’un mot de passe protège, et ce qu’il ne protège pas',
+        id: 'ce-qu-il-protege',
+        blocks: [
+          { type: 'h3', text: 'Il protège' },
+          {
+            type: 'list',
+            items: [
+              '**Tout ce qui est sur votre page :** les détails, le lieu, votre histoire et vos photos.',
+              '**Tout ce que vos invités peuvent y faire :** répondre, partager des photos, demander des chansons, chercher leur table et s’inscrire au repas-partage. Tout demande le mot de passe.',
+              '**Les résultats de recherche et les aperçus de liens.** Une page verrouillée est tenue à l’écart des moteurs de recherche, et un lien partagé affiche une carte générale « événement privé » au lieu de vos noms et de votre photo.',
+            ],
+          },
+          { type: 'h3', text: 'Il ne protège pas' },
+          {
+            type: 'list',
+            items: [
+              '**Ce que vos invités transmettent.** Un invité peut transférer le lien avec le mot de passe, ou prendre une capture d’écran. Un mot de passe garde les inconnus dehors, pas les invités déterminés.',
+              '**Ce que vous publiez ailleurs.** Si le lieu et la date sont sur vos réseaux sociaux, le mot de passe ne les cache pas.',
+              '**Vos invitations.** Une invitation envoyée par courriel ou texto montre la carte avec la date et le lieu, comme une invitation papier.',
+            ],
+          },
+          { type: 'note', text: 'Voyez le mot de passe comme la serrure de la porte, pas comme un coffre-fort. Il empêche les mauvaises personnes d’entrer, et c’est tout ce dont la plupart des couples ont besoin.' },
+        ],
+      },
+      {
+        heading: 'Comment vos invités entrent',
+        id: 'comment-entrer',
+        blocks: [
+          {
+            type: 'list',
+            items: [
+              '**Mettez le mot de passe à côté du lien.** Quand vous envoyez vos invitations depuis MyGala, le mot de passe est inclus pour vous : vos invités ont les deux ensemble.',
+              '**Ils le tapent une fois.** La page reste ensuite ouverte sur ce téléphone ou cet ordinateur pendant 30 jours.',
+              '**Ni compte ni courriel.** Vos invités tapent seulement le mot de passe.',
+              '**Le changer déconnecte tout le monde.** S’il a trop circulé, choisissez-en un nouveau, et chacun devra taper le nouveau la prochaine fois.',
+            ],
+          },
+          { type: 'p', text: 'Choisissez quelque chose de facile à taper et à dire à voix haute : un mot qui compte pour vous deux, comme **lilas** ou **erable2027**. Évitez les caractères qui se ressemblent, comme **0** et **O**.' },
+          {
+            type: 'checklist',
+            items: [
+              'Dans votre tableau de bord MyGala, choisissez **Mot de passe**.',
+              'Tapez un mot de passe (au moins 4 caractères) et activez la protection.',
+              'Envoyez vos invitations. Le mot de passe est inclus à côté de votre lien.',
+            ],
+          },
+          { type: 'try', text: 'Créez votre site de mariage gratuit', occasion: 'wedding' },
+        ],
+      },
+      {
+        heading: 'Combien ça coûte',
+        id: 'cout',
+        blocks: [
+          { type: 'p', text: 'Sur MyGala, la protection par mot de passe est **offerte seule à 9,99 $ CA**, ou incluse dans [MyGala Live Party](/live-party) (49,99 $ CA) avec toutes les autres fonctions payantes. Les deux sont un seul paiement pour une page d’événement, pour 12 mois. Elle fonctionne aussi sur votre propre domaine.' },
+        ],
+      },
+    ],
+    faqs: [
+      { q: 'Mon site de mariage devrait-il être protégé par un mot de passe?', a: 'Seulement si vous en avez besoin : par exemple si le mariage a lieu dans une maison privée, si votre page affiche votre adresse ou si vous voulez réserver les détails à vos invités. Sinon, une page qui n’apparaît pas dans les moteurs de recherche est assez privée pour la plupart des couples.' },
+      { q: 'Peut-on trouver mon site de mariage sur Google?', a: 'Sur MyGala, non, à moins que vous choisissiez d’afficher votre page dans les recherches. Une page protégée par mot de passe est toujours tenue à l’écart des moteurs de recherche.' },
+      { q: 'Mes invités doivent-ils créer un compte?', a: 'Non. Ils tapent seulement le mot de passe que vous leur avez donné. Ni inscription ni courriel.' },
+      { q: 'Doivent-ils taper le mot de passe chaque fois?', a: 'Non. Une fois entré, la page reste ouverte sur cet appareil pendant 30 jours, à moins que vous changiez le mot de passe.' },
+      { q: 'Comment donner le mot de passe à mes invités?', a: 'Mettez-le à côté de votre lien sur vos invitations. Les invitations envoyées depuis MyGala l’incluent pour vous.' },
+      { q: 'Combien coûte la protection par mot de passe?', a: 'Sur MyGala, elle est offerte seule à 9,99 $ CA, ou incluse dans MyGala Live Party (49,99 $ CA). Les deux sont un seul paiement pour une page d’événement, pour 12 mois.' },
+    ],
+    related: ['password-protection', 'custom-domain', 'invitations', 'livestream'],
+    cta: { title: 'Partagez votre mariage seulement avec vos invités', text: 'Créez votre site de mariage gratuit, et ajoutez un mot de passe quand vous voulez.' },
+  },
+  {
+    slug: 'rappels-mariage-par-courriel',
+    en: 'wedding-reminder-emails',
+    seo: {
+      title: 'Rappels de mariage par courriel : quoi envoyer et quand',
+      description: 'Un calendrier simple pour les courriels de votre mariage : réservez la date, invitations, relances, rappels une semaine et un jour avant, et remerciements.',
+      keywords: ['rappel de mariage par courriel', 'quand envoyer les rappels de mariage', 'calendrier des invitations de mariage', 'relance réponse mariage', 'quand envoyer les faire-part de mariage', 'rappel la veille du mariage'],
+    },
+    eyebrow: 'Invités',
+    title: 'Rappels de mariage par courriel : quoi envoyer et quand',
+    lead: 'Entre le « réservez la date » et la carte de remerciement, vos invités ont de vos nouvelles cinq ou six fois. Si vous envoyez trop peu, ils oublient de répondre ou arrivent à la mauvaise heure. Si vous envoyez trop, ils arrêtent de lire. Voici un calendrier simple, quoi mettre dans chaque message et lesquels peuvent partir tout seuls.',
+    summary: 'Un calendrier des courriels de mariage, du « réservez la date » aux remerciements, et quoi écrire dans chacun.',
+    cardImage: '/images/blog/wedding-email-timeline-fr.jpg',
+    cardAlt: 'Un calendrier : réservez la date, invitation, date limite, relance, rappels une semaine et un jour avant, et remerciements',
+    published: '2026-12-10',
+    readMinutes: 6,
+    sections: [
+      {
+        blocks: [
+          { type: 'image', src: '/images/blog/wedding-email-timeline-fr.svg', alt: 'Réservez la date 6 à 8 mois avant, invitation 6 à 8 semaines avant, date limite de réponse 3 à 4 semaines avant, une relance aux invités sans réponse, des rappels une semaine et un jour avant, et des remerciements dans les 3 mois après le mariage', caption: 'Tout le calendrier d’un coup d’œil. Pour un mariage à destination, ajoutez quelques semaines à chaque étape.' },
+        ],
+      },
+      {
+        heading: 'Le calendrier',
+        id: 'calendrier',
+        blocks: [
+          { type: 'h3', text: '1. Réservez la date : 6 à 8 mois avant' },
+          { type: 'p', text: 'L’essentiel seulement : vos noms, la date, la ville et « invitation à suivre ». Pour un mariage à destination ou une longue fin de semaine, envoyez-le 8 à 12 mois avant pour que vos invités puissent réserver leur voyage.' },
+          { type: 'h3', text: '2. Invitation : 6 à 8 semaines avant' },
+          { type: 'p', text: 'Tous les détails et comment répondre, avec votre date limite. Trois mois avant pour un mariage à destination.' },
+          { type: 'h3', text: '3. Date limite de réponse : 3 à 4 semaines avant' },
+          { type: 'p', text: 'Assez tôt pour donner le nombre final au traiteur et terminer le plan de table. Pas sûrs de la date? Essayez le [calculateur de date limite de réponse](/fr/blog/calculateur-date-limite-reponse), gratuit.' },
+          { type: 'h3', text: '4. Une relance pour ceux qui n’ont pas répondu' },
+          { type: 'p', text: 'Quelques jours avant la date limite, une note courte et aimable, seulement aux invités qui n’ont pas répondu. Restez léger : « On aimerait savoir si vous serez des nôtres. Merci de répondre d’ici vendredi. »' },
+          { type: 'h3', text: '5. Rappel : 1 semaine avant' },
+          { type: 'p', text: 'Le côté pratique dont vos invités ont besoin maintenant : l’heure de début, l’adresse, le stationnement, le code vestimentaire, le plan en cas de pluie et le lien de la diffusion pour ceux qui regardent de chez eux.' },
+          { type: 'h3', text: '6. Rappel : 1 jour avant' },
+          { type: 'p', text: 'Court et chaleureux : l’heure, l’adresse et « à demain ». C’est celui que la plupart des invités ouvrent vraiment le jour J.' },
+          { type: 'h3', text: '7. Remerciements : dans les 3 mois après' },
+          { type: 'p', text: 'Remerciez vos invités d’être venus et pour leur cadeau. Ajoutez un lien vers les photos qu’ils ont partagées, pour qu’ils revivent la journée.' },
+        ],
+      },
+      {
+        heading: 'Quoi écrire dans un rappel',
+        id: 'quoi-ecrire',
+        blocks: [
+          { type: 'p', text: 'Vos invités lisent en diagonale. Mettez la ligne la plus utile en premier, et gardez le reste court.' },
+          {
+            type: 'list',
+            items: [
+              '**Quand :** « La cérémonie commence à 15 h pile. Merci d’arriver vers 14 h 30. »',
+              '**Où :** le nom de la salle et l’adresse, et quelle entrée si ce n’est pas évident.',
+              '**Comment s’y rendre :** stationnement, navette ou la station de métro la plus proche.',
+              '**Quoi apporter ou porter :** « La cérémonie est dehors, sur le gazon : talons larges et une petite laine. »',
+              '**Un lien** vers votre site de mariage pour tout le reste.',
+            ],
+          },
+          { type: 'note', text: 'Ne répétez pas toute l’invitation. Un rappel de cinq lignes se lit; un rappel de cinquante lignes, non.' },
+        ],
+      },
+      {
+        heading: 'Comment les envoyer avec MyGala',
+        id: 'avec-mygala',
+        blocks: [
+          { type: 'h3', text: 'Réservez la date, invitations et remerciements' },
+          { type: 'p', text: 'Créez-les dans **Inviter** : choisissez un « réservez la date », une invitation ou une carte de remerciement, changez le texte et envoyez par courriel, texto ou WhatsApp. Vous pouvez envoyer tout de suite ou programmer l’envoi. Pour relancer les invités qui n’ont pas répondu, filtrez par **Sans réponse** et renvoyez-leur le courriel. Tout cela est gratuit.' },
+          { type: 'h3', text: 'Les rappels avant l’événement' },
+          { type: 'p', text: 'Avec les rappels par courriel, vous choisissez quand ils partent (1 mois, 3 semaines, 2 semaines, 1 semaine, 3 jours ou 1 jour avant), vous écrivez une note, et MyGala envoie chacun le bon jour :' },
+          {
+            type: 'list',
+            items: [
+              '**Seulement aux invités qui ont dit oui** et demandé les mises à jour. Ceux qui ont décliné ne les reçoivent pas.',
+              '**Chaque courriel contient la date, l’heure et le lieu,** votre note et un bouton vers votre page.',
+              '**Dans la langue de votre page :** français, anglais ou espagnol.',
+              '**Si votre date change,** les rappels à venir suivent.',
+              '**Chaque rappel a un lien de désabonnement en un clic.**',
+            ],
+          },
+          {
+            type: 'checklist',
+            items: [
+              'Recevez les réponses sur votre page MyGala. Les invités qui laissent cochée la case **Je souhaite recevoir des mises à jour par courriel** rejoignent votre liste de rappels.',
+              'Choisissez **Rappels** dans votre tableau de bord et cochez quand ils doivent partir.',
+              'Écrivez votre note (stationnement, code vestimentaire, heure de la diffusion) et vérifiez l’aperçu.',
+              'Enregistrez. Chaque rappel part tout seul.',
+            ],
+          },
+          { type: 'try', text: 'Créez votre site de mariage gratuit et envoyez vos invitations', occasion: 'wedding' },
+        ],
+      },
+      {
+        heading: 'Combien ça coûte',
+        id: 'cout',
+        blocks: [
+          { type: 'p', text: 'Envoyer les « réservez la date », les invitations et les cartes de remerciement est gratuit sur MyGala. Les rappels automatiques sont **offerts seuls à 9,99 $ CA**, ou inclus dans [MyGala Live Party](/live-party) (49,99 $ CA) avec toutes les autres fonctions payantes. Les deux sont un seul paiement pour une page d’événement, pour 12 mois.' },
+        ],
+      },
+    ],
+    faqs: [
+      { q: 'Quand envoyer un rappel de mariage?', a: 'Une semaine avant et un jour avant fonctionnent le mieux. Celui d’une semaine couvre le transport, le stationnement et le code vestimentaire; celui de la veille est un court « à demain » avec l’heure et l’adresse.' },
+      { q: 'Comment relancer les invités qui n’ont pas répondu sans être impoli?', a: 'Envoyez une note courte et aimable quelques jours avant votre date limite, seulement aux invités qui n’ont pas répondu. Sur MyGala, filtrez vos invités par « Sans réponse » et renvoyez-leur le courriel.' },
+      { q: 'Quand envoyer les invitations de mariage?', a: 'Six à huit semaines avant le mariage, avec le « réservez la date » six à huit mois avant. Pour un mariage à destination, ajoutez quelques mois à chacun.' },
+      { q: 'Qui reçoit les rappels automatiques de MyGala?', a: 'Les invités qui ont répondu oui avec une adresse courriel et laissé cochée la case des mises à jour. Ceux qui ont décliné ne les reçoivent pas.' },
+      { q: 'Les rappels peuvent-ils être en français?', a: 'Oui. Ils sont envoyés dans la langue de votre page : français, anglais ou espagnol.' },
+      { q: 'Combien coûtent les rappels par courriel?', a: 'Les invitations, les « réservez la date » et les cartes de remerciement sont gratuits. Les rappels automatiques sont offerts seuls à 9,99 $ CA, ou inclus dans MyGala Live Party (49,99 $ CA), un seul paiement pour 12 mois.' },
+    ],
+    related: ['event-reminder-emails', 'invitations', 'rsvp-timeline-reminders', 'livestream'],
+    cta: { title: 'Laissez les rappels partir tout seuls', text: 'Créez votre site de mariage gratuit, recevez les réponses et envoyez chaque message au même endroit.' },
+  },
+  {
+    slug: 'nom-de-domaine-site-de-mariage',
+    en: 'wedding-website-custom-domain',
+    seo: {
+      title: 'Comment utiliser votre propre nom de domaine pour votre site de mariage',
+      description: 'Comment donner à votre site de mariage sa propre adresse, comme anaetleo.com : choisir le nom, l’acheter, les deux entrées DNS à ajouter et combien ça coûte.',
+      keywords: ['nom de domaine site de mariage', 'domaine pour mariage', 'connecter un domaine à mon site de mariage', 'idées de nom de domaine mariage', 'acheter un domaine pour son mariage'],
+    },
+    eyebrow: 'Votre adresse',
+    title: 'Comment utiliser votre propre nom de domaine pour votre site de mariage',
+    lead: 'Un site de mariage à anaetleo.com est plus facile à retenir, plus facile à dire à voix haute, et il est superbe sur une invitation papier. La configuration prend une quinzaine de minutes et coûte moins qu’une boîte d’enveloppes. Voici comment choisir un bon nom, l’acheter et le connecter.',
+    summary: 'Choisissez un nom de domaine, achetez-le, ajoutez deux entrées DNS, et votre site de mariage a sa propre adresse.',
+    cardImage: '/images/blog/custom-domain-how-it-works-fr.jpg',
+    cardAlt: 'Achetez un domaine comme anaetleo.com, ajoutez deux entrées DNS, et le site de mariage s’ouvre à cette adresse',
+    published: '2026-12-10',
+    readMinutes: 5,
+    sections: [
+      {
+        blocks: [
+          { type: 'image', src: '/images/blog/custom-domain-how-it-works-fr.svg', alt: 'Achetez un domaine comme anaetleo.com chez n’importe quel registraire, ajoutez une entrée A et une entrée CNAME depuis votre tableau de bord, et vos invités voient votre site de mariage à votre propre adresse, avec HTTPS', caption: 'Trois étapes, et c’est Internet qui fait la plus grande partie de l’attente.' },
+        ],
+      },
+      {
+        heading: 'Avez-vous besoin de votre propre domaine?',
+        id: 'besoin',
+        blocks: [
+          { type: 'p', text: 'Non. Votre page MyGala a déjà un lien comme **mygala.ca/ana-et-leo**, et il fonctionne parfaitement. Un domaine à vous est un beau plus quand :' },
+          {
+            type: 'list',
+            items: [
+              '**Vous imprimez des invitations,** et vos invités taperont l’adresse au lieu de toucher un lien.',
+              '**Vos invités l’entendront** dans un discours ou au téléphone, et devront s’en souvenir.',
+              '**Vous voulez qu’elle vous ressemble,** avec vos noms et rien d’autre.',
+            ],
+          },
+        ],
+      },
+      {
+        heading: 'Choisir un bon nom',
+        id: 'choisir',
+        blocks: [
+          {
+            type: 'list',
+            items: [
+              '**Vos noms :** anaetleo.com, ana-leo.com, ou leoetana.com si l’autre est pris.',
+              '**Votre nom de famille :** lesgagnon.com ou mariagegagnon.com.',
+              '**Ajoutez l’année** si vos noms sont pris : anaetleo2027.com.',
+              '**Évitez** les traits d’union si possible, et les accents, qui sont difficiles à taper dans une adresse.',
+              '**Le .com est le plus facile à retenir.** Le .ca, .love ou .wedding fonctionnent aussi, mais vos invités pourraient taper .com par habitude.',
+            ],
+          },
+          { type: 'note', text: 'Lisez le nom à voix haute à un ami et demandez-lui de le taper. S’il le tape bien du premier coup, c’est un bon nom.' },
+        ],
+      },
+      {
+        heading: 'Acheter le domaine',
+        id: 'acheter',
+        blocks: [
+          { type: 'p', text: 'Achetez-le chez n’importe quel registraire de noms de domaine, comme Namecheap, GoDaddy, Cloudflare ou un registraire canadien. La plupart des noms coûtent environ **10 à 20 $ par année**. Le domaine vous appartient, pas à MyGala, et vous pouvez le garder tant que vous le renouvelez, par exemple pour partager des photos après le mariage.' },
+          { type: 'p', text: 'Ignorez les extras proposés au moment de payer (courriel, créateurs de sites, forfaits SEO). Vous avez seulement besoin du domaine.' },
+        ],
+      },
+      {
+        heading: 'Le connecter à votre site de mariage',
+        id: 'connecter',
+        blocks: [
+          { type: 'p', text: 'Connecter un domaine, c’est lui dire où se trouve votre site. On le fait avec deux **entrées DNS**, quelques lignes de réglages chez votre registraire. MyGala vous montre exactement quoi taper.' },
+          {
+            type: 'checklist',
+            items: [
+              'Dans votre tableau de bord MyGala, choisissez **Domaine** et tapez votre domaine.',
+              'Chez votre registraire, ouvrez les **réglages DNS** de votre domaine.',
+              'Ajoutez une **entrée A** pour **@** avec l’adresse IP affichée dans MyGala.',
+              'Ajoutez une **entrée CNAME** pour **www** avec l’adresse affichée dans MyGala.',
+              'Attendez que votre tableau de bord indique **Actif**. La plupart des domaines sont prêts en moins d’une heure, mais ça peut prendre jusqu’à 48 heures.',
+            ],
+          },
+          { type: 'p', text: 'Une fois actif, votre page s’ouvre sur votre domaine avec HTTPS (le cadenas dans la barre d’adresse), sans frais de plus. Vos liens de partage, les aperçus et les codes QR des tables passent à votre domaine, et votre lien mygala.ca fonctionne toujours.' },
+          { type: 'note', text: 'Si votre registraire a déjà des entrées pour @ ou www (souvent une page « parquée »), supprimez-les d’abord, sinon votre domaine continuera d’afficher la page du registraire.' },
+          { type: 'try', text: 'Créez votre site de mariage gratuit', occasion: 'wedding' },
+        ],
+      },
+      {
+        heading: 'Combien ça coûte',
+        id: 'cout',
+        blocks: [
+          { type: 'p', text: 'Le domaine coûte environ 10 à 20 $ par année chez votre registraire. Sur MyGala, le connecter est **offert seul à 9,99 $ CA**, ou inclus dans [MyGala Live Party](/live-party) (49,99 $ CA) avec toutes les autres fonctions payantes. Les deux sont un seul paiement pour une page d’événement, pour 12 mois. S’ils prennent fin, votre page reste en ligne à son adresse mygala.ca.' },
+        ],
+      },
+    ],
+    faqs: [
+      { q: 'Comment obtenir un nom de domaine pour mon site de mariage?', a: 'Achetez un domaine chez n’importe quel registraire, puis ajoutez les deux entrées DNS que votre site vous donne : une entrée A pour @ et une entrée CNAME pour www. Sur MyGala, votre tableau de bord affiche les deux et vous dit quand le domaine est actif.' },
+      { q: 'Combien coûte un domaine pour un site de mariage?', a: 'Habituellement 10 à 20 $ par année chez un registraire. Le connecter sur MyGala est offert seul à 9,99 $ CA, ou inclus dans MyGala Live Party (49,99 $ CA).' },
+      { q: 'Dois-je acheter le domaine chez MyGala?', a: 'Non. Achetez-le chez le registraire de votre choix. Le domaine vous appartient entièrement.' },
+      { q: 'Combien de temps avant que mon domaine fonctionne?', a: 'Habituellement de quelques minutes à une heure après l’ajout des entrées DNS, mais les changements DNS peuvent prendre jusqu’à 48 heures.' },
+      { q: 'Le HTTPS est-il inclus?', a: 'Oui. MyGala configure un certificat SSL gratuit pour votre domaine une fois les entrées vérifiées.' },
+      { q: 'Qu’arrive-t-il à mon lien mygala.ca?', a: 'Il fonctionne toujours. Les invités qui l’ont déjà peuvent continuer de l’utiliser.' },
+    ],
+    related: ['custom-domain', 'password-protection', 'invitations', 'event-templates'],
+    cta: { title: 'Donnez à votre mariage sa propre adresse', text: 'Créez votre site de mariage gratuit, puis connectez votre domaine en quelques minutes.' },
+  },
+  {
+    slug: 'remercier-commanditaires-gala',
+    en: 'thank-sponsors-at-your-event',
+    seo: {
+      title: 'Comment remercier les commanditaires de votre gala ou de votre fête',
+      description: 'Des idées pour remercier les commanditaires de votre gala, de votre soirée-bénéfice ou de votre quinceañera : avant, pendant et après l’événement, aussi sur votre page.',
+      keywords: ['comment remercier les commanditaires', 'remerciements commanditaires gala', 'commanditaires soirée-bénéfice', 'logos des commanditaires site d’événement', 'reconnaissance des commanditaires', 'parrains quinceañera'],
+    },
+    eyebrow: 'Commanditaires',
+    title: 'Comment remercier les commanditaires de votre gala, de votre soirée-bénéfice ou de votre fête',
+    lead: 'Derrière beaucoup de grandes célébrations, il y a des gens qui ont donné un coup de main : les parrains qui ont offert le gâteau ou la robe d’une quinceañera, les commerces locaux qui commanditent un gala, une entreprise qui paie le bar d’une soirée-bénéfice. Bien les remercier, et en public, compte beaucoup pour eux. Voici comment le faire avant, pendant et après votre événement.',
+    summary: 'Des idées pour remercier vos commanditaires avant, pendant et après votre événement, aussi sur votre page.',
+    cardImage: '/images/blog/sponsors-section-fr.jpg',
+    cardAlt: 'Une section de page d’événement intitulée Nos commanditaires avec quatre cartes : une boulangerie, une photo d’un oncle et d’une tante, une fleuriste et un DJ',
+    published: '2026-12-10',
+    readMinutes: 5,
+    sections: [
+      {
+        blocks: [
+          { type: 'image', src: '/images/blog/sponsors-section-fr.svg', alt: 'Une section de page d’événement intitulée Nos commanditaires avec quatre cartes : le logo d’une boulangerie, la photo d’une tante et d’un oncle qui ont offert la robe, le logo d’une fleuriste et celui d’un DJ, chacune avec un mot de remerciement', caption: 'Un logo ou une photo pour chaque commanditaire, et une ligne sur ce qu’il a offert.' },
+          { type: 'p', text: 'Les commanditaires et les parrains donnent parce qu’ils tiennent à vous ou à votre cause. Ce qu’ils veulent en retour est simple : être vus, et se sentir appréciés. La bonne nouvelle, c’est que les deux coûtent très peu.' },
+        ],
+      },
+      {
+        heading: 'Qui compte comme commanditaire?',
+        id: 'qui',
+        blocks: [
+          {
+            type: 'list',
+            items: [
+              '**À un gala ou une soirée-bénéfice :** les entreprises qui commanditent une table, donnent des prix pour l’encan ou paient la salle.',
+              '**À une quinceañera :** les parrains et marraines (padrinos) qui offrent la robe, le gâteau, la dernière poupée, la tiare, la musique ou le photographe.',
+              '**À un mariage :** la famille qui a payé une partie de la journée, ou les padrinos dans plusieurs traditions latino-américaines et philippines.',
+              '**À un événement scolaire ou communautaire :** les commerces locaux, le comité de parents, une paroisse ou un club.',
+            ],
+          },
+        ],
+      },
+      {
+        heading: 'Avant l’événement',
+        id: 'avant',
+        blocks: [
+          {
+            type: 'list',
+            items: [
+              '**Mettez-les sur votre page d’événement.** Vos invités la consultent souvent avant le jour J : vos commanditaires sont vus bien plus que dans un programme imprimé.',
+              '**Dites ce qu’ils ont offert.** « Panadería Sol, pour le gâteau » vaut plus qu’un logo tout seul.',
+              '**Demandez avant de publier.** Certains parrains de la famille préfèrent ne pas être nommés. Les entreprises veulent presque toujours leur logo : demandez-leur une bonne copie.',
+            ],
+          },
+        ],
+      },
+      {
+        heading: 'Pendant l’événement',
+        id: 'pendant',
+        blocks: [
+          {
+            type: 'list',
+            items: [
+              '**Un merci dans les discours.** Nommez chaque commanditaire, ou chaque groupe, à voix haute.',
+              '**Des affichettes là où est leur cadeau.** Une petite carte près du gâteau ou des fleurs : « Le gâteau, offert avec amour par Panadería Sol. »',
+              '**Leurs logos à l’écran.** S’il y a un écran dans la salle, montrez les logos de vos commanditaires entre les discours.',
+              '**Une place d’honneur** pour les parrains de la famille.',
+            ],
+          },
+        ],
+      },
+      {
+        heading: 'Après l’événement',
+        id: 'apres',
+        blocks: [
+          {
+            type: 'list',
+            items: [
+              '**Une carte de remerciement personnelle** dans les semaines qui suivent, idéalement avec une photo de leur cadeau à la fête.',
+              '**Gardez-les sur votre page** quelque temps, pour que les invités qui reviennent voir les photos les voient aussi.',
+              '**Identifiez-les** quand vous partagez les photos, si c’est une entreprise et qu’elle le souhaite.',
+            ],
+          },
+          { type: 'note', text: 'Pour une entreprise commanditaire, le meilleur merci est une courte note avec le nombre d’invités et une photo de son logo à l’événement. Ça l’aide à justifier sa commandite l’an prochain.' },
+        ],
+      },
+      {
+        heading: 'Ajouter une section Commanditaires à votre page',
+        id: 'sur-votre-page',
+        blocks: [
+          { type: 'p', text: 'La section **Commanditaires** de MyGala montre chaque commanditaire sur sa propre carte, sur la même page où vos invités répondent :' },
+          {
+            type: 'list',
+            items: [
+              '**Un logo ou une photo** pour chacun, avec une courte description de 280 caractères maximum.',
+              '**Les logos à fond transparent** peuvent aller sur une couleur de votre choix; les photos peuvent remplir tout l’espace.',
+              '**Jusqu’à 30 commanditaires,** dans l’ordre que vous voulez.',
+              '**Votre propre titre,** comme « Merci à nos commanditaires », et une page en français, en anglais ou en espagnol.',
+            ],
+          },
+          {
+            type: 'checklist',
+            items: [
+              'Dans votre tableau de bord MyGala, choisissez **Commanditaires** et cliquez sur **Ajouter un commanditaire**.',
+              'Téléversez son logo ou une photo, et écrivez ce qu’il a offert.',
+              'Placez-les dans l’ordre avec les flèches, et activez la section.',
+              'Ouvrez votre page pour vérifier, et renommez la section dans l’éditeur si vous voulez.',
+            ],
+          },
+          { type: 'try', text: 'Créez la page gratuite de votre événement', occasion: 'celebration' },
+        ],
+      },
+      {
+        heading: 'Combien ça coûte',
+        id: 'cout',
+        blocks: [
+          { type: 'p', text: 'Créer votre page d’événement est gratuit. La section Commanditaires est **offerte seule à 5,99 $ CA**, ou incluse dans [MyGala Live Party](/live-party) (49,99 $ CA) avec le diaporama photo, les demandes de chansons et toutes les autres fonctions payantes. Les deux sont un seul paiement pour une page d’événement, pour 12 mois.' },
+        ],
+      },
+    ],
+    faqs: [
+      { q: 'Comment remercier les commanditaires d’un événement?', a: 'Nommez-les sur votre page d’événement avant le jour J, remerciez-les dans les discours, mettez de petites affichettes près de ce qu’ils ont offert, et envoyez une carte de remerciement personnelle après, idéalement avec une photo.' },
+      { q: 'Que font les padrinos à une quinceañera?', a: 'Les padrinos et madrinas sont des proches qui offrent ou paient une partie de la fête, comme la robe, le gâteau, la tiare, la dernière poupée ou la musique. On les remercie souvent par leur nom pendant la célébration.' },
+      { q: 'Dois-je demander avant d’afficher un commanditaire?', a: 'Oui. Les entreprises veulent presque toujours leur logo : demandez-leur une bonne copie. Certains parrains de la famille préfèrent ne pas être nommés en public.' },
+      { q: 'Combien de commanditaires puis-je ajouter sur MyGala?', a: 'Jusqu’à 30, chacun avec un logo ou une photo et une courte description.' },
+      { q: 'La section peut-elle être en français?', a: 'Oui. Votre page peut être en français, en anglais ou en espagnol, et vous pouvez donner votre propre titre à la section.' },
+      { q: 'Combien coûte la section Commanditaires?', a: 'Elle est offerte seule à 5,99 $ CA, ou incluse dans MyGala Live Party (49,99 $ CA). Les deux sont un seul paiement pour une page d’événement, pour 12 mois.' },
+    ],
+    related: ['live-photo-slideshow', 'custom-sections', 'invitations', 'event-page-translations'],
+    cta: { title: 'Donnez à vos commanditaires le merci qu’ils méritent', text: 'Créez votre page d’événement gratuite et ajoutez vos commanditaires en quelques minutes.' },
+  },
+  {
     slug: 'plan-de-table-code-qr',
     en: 'qr-code-seating-chart',
     seo: {

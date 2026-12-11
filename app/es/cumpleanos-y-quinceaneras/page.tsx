@@ -88,7 +88,7 @@ export default function BirthdaysAndQuinceaneras() {
               </p>
               <div className="mk-cta-row" style={{ marginTop: 28 }}>
                 <Link {...registerHref('quince-section')} className="btn-primary">Crea la página de tus XV</Link>
-                <Link href="/themes/alegria?lang=es" className="btn-secondary">Ver el tema Alegría</Link>
+                <Link href={ES_PAGES.quinceanera.path} className="btn-secondary">Todo para quinceañeras</Link>
               </div>
             </div>
             <div className="es-phone reveal delay-1" aria-hidden="true">

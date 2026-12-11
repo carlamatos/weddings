@@ -236,9 +236,10 @@ export const INVITATION_LANDING_PAGES: Record<LandingKey, InvitationLandingPage>
     key: 'weddings',
     path: '/wedding-website',
     seo: {
-      title: 'Free Wedding Website & Invitations with RSVP',
+      title: 'Free Wedding Website Builder with Matching Invitations',
       description:
-        'Create your free wedding website and matching invitations in minutes. Beautiful templates, RSVPs with guest counts, schedule, map, guest photos — share one link by email, text or WhatsApp.',
+        'A free wedding website builder: create your wedding website and matching invitations in minutes. Beautiful templates, RSVPs with guest counts, schedule, map and guest photos, shared in one link.',
+      keywords: ['free wedding website builder', 'free wedding website', 'wedding website builder', 'wedding website and invitations', 'make a wedding website'],
     },
     start: 'website',
     tryPath: '/design-your-wedding-invitation',

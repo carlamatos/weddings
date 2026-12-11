@@ -8,7 +8,7 @@ import { FEATURES, getFeature } from '@/app/lib/marketing/features';
 import { EVENT_TYPES } from '@/app/lib/marketing/events';
 import SiteSearch from '@/app/ui/marketing/site-search';
 
-const EVENT_LINKS = EVENT_TYPES.map((e) => ({ href: `/events/${e.slug}`, label: e.name }));
+const EVENT_LINKS = EVENT_TYPES.filter((e) => !e.parent).map((e) => ({ href: `/events/${e.slug}`, label: e.name }));
 // The desktop Features mega menu: every feature, grouped. A feature not
 // listed here still shows, at the end of the last group.
 const FEATURE_GROUPS = (() => {

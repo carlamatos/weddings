@@ -24,6 +24,558 @@ function moreTools(except: string): ArticleSection {
 
 export const BLOG_ES: TranslatedPost[] = [
   {
+    slug: 'como-transmitir-una-boda-en-vivo',
+    en: 'how-to-livestream-a-wedding',
+    seo: {
+      title: 'Cómo transmitir una boda en vivo para los invitados que no pueden ir',
+      description: 'Cómo transmitir en vivo la ceremonia de tu boda con YouTube, Zoom, Vimeo o Facebook, qué necesitas el día y cómo poner la transmisión en tu página de boda.',
+      keywords: ['cómo transmitir una boda en vivo', 'transmisión en vivo de boda', 'boda en vivo por YouTube', 'boda por Zoom', 'transmitir ceremonia de boda', 'invitados virtuales boda'],
+    },
+    eyebrow: 'Transmisión en vivo',
+    title: 'Cómo transmitir una boda en vivo para los invitados que no pueden ir',
+    lead: 'Una abuela que no puede viajar, amigos en otro país, una prima con un recién nacido: algunas personas que quieres no podrán estar en tu boda. Una transmisión en vivo les permite ver la ceremonia mientras sucede. Te contamos cómo elegir un servicio, qué necesitas el día y cómo poner la transmisión en tu página de boda para que tus invitados la encuentren fácil.',
+    summary: 'Elige un servicio de transmisión, prepárate para el día y pon la transmisión en tu página de boda.',
+    cardImage: '/images/blog/livestream-how-it-works-es.jpg',
+    cardAlt: 'Una cámara transmite la ceremonia a YouTube, Vimeo o Zoom, y los invitados lejanos la ven en vivo en la página de los novios',
+    published: '2026-12-10',
+    readMinutes: 6,
+    sections: [
+      {
+        blocks: [
+          { type: 'image', src: '/images/blog/livestream-how-it-works-es.svg', alt: 'Una cámara transmite la ceremonia a un servicio como YouTube, Vimeo o Zoom; pegas su enlace en MyGala, y los invitados lejanos ven el video en vivo en tu página', caption: 'Transmite con el servicio que prefieras, y tus invitados lo ven en la página que ya conocen.' },
+          { type: 'p', text: 'Transmitir una boda en vivo no necesita un equipo de producción. La mayoría de las parejas transmite la ceremonia desde un teléfono o una cámara, y un amigo se encarga de vigilarla. Lo más importante es que los invitados que están lejos sepan dónde verla y a qué hora conectarse.' },
+        ],
+      },
+      {
+        heading: 'Elige un servicio de transmisión',
+        id: 'servicios',
+        blocks: [
+          { type: 'h3', text: 'YouTube en vivo' },
+          { type: 'p', text: 'Gratis, funciona en cualquier dispositivo y tus invitados no necesitan cuenta. Configura la transmisión como **No listada** para que solo la encuentre quien tenga el enlace. **Ten en cuenta:** activar las transmisiones en un canal nuevo puede tardar hasta 24 horas, y transmitir desde la aplicación de YouTube en el teléfono requiere un canal con algunos suscriptores (50 al momento de escribir esto). Con un canal nuevo, transmite desde una laptop con cámara web, y prepáralo todo una semana antes.' },
+          { type: 'h3', text: 'Zoom o Google Meet' },
+          { type: 'p', text: 'Lo mejor si quieres que los invitados lejanos se vean y se escuchen, por ejemplo para saludar después de la ceremonia. Necesitan el enlace de la reunión, y algunos tendrán que instalar la aplicación. Los planes gratuitos tienen límite de tiempo, así que revisa el tuyo antes del día.' },
+          { type: 'h3', text: 'Vimeo, Facebook Live o Twitch' },
+          { type: 'p', text: 'También funcionan. Facebook solo sirve si el video es público, algo que la mayoría de las parejas no quiere. Vimeo es buena opción si ya tienes cuenta.' },
+          { type: 'note', text: '¿No sabes cuál elegir? YouTube en vivo, como No listada. Es gratis, el video se ve directamente en tu página de boda y tus invitados pueden ver la grabación después.' },
+        ],
+      },
+      {
+        heading: 'Qué necesitas el día de la boda',
+        id: 'el-dia',
+        blocks: [
+          {
+            type: 'checklist',
+            items: [
+              '**Un teléfono, una cámara web o una cámara en un trípode**, apuntando a donde estarán, a la altura del pecho, en horizontal.',
+              '**Buen sonido.** El micrófono del teléfono capta el salón, no tus votos. Pregunta al oficiante o al DJ si puedes tomar el sonido de su micrófono, o ponle un micrófono de solapa al oficiante.',
+              '**Internet.** Prueba el wifi del lugar desde el punto exacto. Si es débil, usa un teléfono con buena señal de datos, conectado al cargador.',
+              '**Un amigo a cargo.** Alguien que inicie la transmisión, lea el chat y no sea también dama de honor.',
+              '**Una prueba.** Transmite cinco minutos desde el lugar unos días antes, y mírala desde otro teléfono.',
+            ],
+          },
+        ],
+      },
+      {
+        heading: 'Pon la transmisión en tu página de boda',
+        id: 'en-tu-pagina',
+        blocks: [
+          { type: 'p', text: 'Tus invitados lejanos no deberían buscar un enlace entre sus correos el día de la boda. Pon la transmisión en tu página de evento, la misma donde confirmaron su asistencia. Con la sección **Transmisión en vivo** de MyGala:' },
+          {
+            type: 'list',
+            items: [
+              '**YouTube, Vimeo, Twitch y Facebook se ven en tu página.** Tus invitados le dan play sin salir de tu página de boda.',
+              '**Zoom, Google Meet, Teams y otros tienen un botón «Ver en vivo»** que abre la llamada, porque esos servicios no permiten mostrar sus llamadas dentro de otras páginas.',
+              '**Agrega un mensaje sobre el video,** por ejemplo «La ceremonia empieza a las 3:30 p. m., hora del centro», para que los invitados en otras zonas horarias sepan cuándo conectarse.',
+              '**Pega el enlace con tiempo.** YouTube y la mayoría de los servicios te dan el enlace al programar la transmisión, así que puede estar en tu página semanas antes.',
+              '**Apágala después,** o déjala para que tus invitados vean la grabación.',
+            ],
+          },
+          {
+            type: 'checklist',
+            items: [
+              'Programa tu transmisión en YouTube, Zoom u otro servicio y copia su enlace.',
+              'En tu panel de MyGala, elige **Transmisión en vivo** y pega el enlace.',
+              'Elige **Reproductor de video en la página** o **Un botón «Ver en vivo»**, y agrega tu mensaje.',
+              'Haz clic en **Guardar transmisión** y revisa cómo se ve tu página.',
+            ],
+          },
+          { type: 'note', text: 'Recuérdaselo a tus invitados lejanos el día anterior. Menciona la transmisión y la hora de inicio en la nota de tu correo de recordatorio, con el enlace a tu página.' },
+          { type: 'try', text: 'Crea tu página de boda gratis y agrega tu transmisión', occasion: 'wedding' },
+        ],
+      },
+      {
+        heading: 'Cuánto cuesta',
+        id: 'costo',
+        blocks: [
+          { type: 'p', text: 'Transmitir en YouTube es gratis. En MyGala, la sección de transmisión en vivo cuesta **$5.99 CAD por separado**, o viene incluida en [MyGala Live Party](/es/live-party) ($49.99 CAD) con los recordatorios por correo, la presentación de fotos, Find Your Table y todas las demás funciones de pago. Los dos son un solo pago para una página de evento, por 12 meses.' },
+        ],
+      },
+    ],
+    faqs: [
+      { q: '¿Cuál es la forma más fácil de transmitir una boda en vivo?', a: 'Usa YouTube en vivo con la transmisión como No listada, desde una cámara o una laptop en un trípode. Pon el enlace en tu página de boda para que tus invitados lejanos sepan dónde verla.' },
+      { q: '¿Puedo transmitir mi boda por Zoom?', a: 'Sí. Zoom es buena opción si quieres que los invitados lejanos se vean y se escuchen. En MyGala, un enlace de Zoom aparece como un botón «Ver en vivo» que abre la reunión.' },
+      { q: '¿MyGala transmite el video?', a: 'No. Transmites con YouTube, Zoom, Vimeo, Facebook u otro servicio, y MyGala muestra esa transmisión en tu página de evento.' },
+      { q: '¿Cómo mantengo privada la transmisión de mi boda?', a: 'Configura la transmisión de YouTube como No listada para que no aparezca en búsquedas, y comparte el enlace solo en tu página de boda. Para más privacidad, ponle contraseña a tu página.' },
+      { q: '¿Los invitados pueden ver la transmisión después?', a: 'Con YouTube y Vimeo, la grabación queda en el mismo enlace al terminar, así que sigue en tu página hasta que apagues la sección.' },
+      { q: '¿Cuánto cuesta la sección de transmisión en vivo?', a: 'Cuesta $5.99 CAD por separado, o viene incluida en MyGala Live Party ($49.99 CAD). Los dos son un solo pago para una página de evento, por 12 meses.' },
+    ],
+    related: ['livestream', 'event-reminder-emails', 'password-protection', 'live-photo-slideshow'],
+    cta: { title: 'Que todos estén en tu ceremonia', text: 'Crea tu página de boda gratis y agrega tu transmisión en un minuto.' },
+  },
+  {
+    slug: 'contrasena-para-pagina-de-boda',
+    en: 'wedding-website-password',
+    seo: {
+      title: '¿Tu página de boda debería tener contraseña?',
+      description: 'Qué protege una contraseña en tu página de boda y qué no, cuándo vale la pena y cómo entran tus invitados sin complicaciones.',
+      keywords: ['contraseña página de boda', 'página de boda privada', 'página web de boda con contraseña', 'privacidad página de boda', 'ocultar página de boda de Google'],
+    },
+    eyebrow: 'Privacidad',
+    title: '¿Tu página de boda debería tener contraseña?',
+    lead: 'Tu página de boda tiene sus nombres, la fecha, el lugar y quizás su ciudad. La mayoría de las parejas comparte el enlace sin contraseña y no pasa nada. Para algunas, una contraseña vale el paso extra. Te contamos qué protege, qué no, y cómo hacer que sea fácil para tus invitados.',
+    summary: 'Qué protege una contraseña en tu página de boda, qué no, y cómo entran tus invitados.',
+    cardImage: '/images/blog/wedding-website-password-es.jpg',
+    cardAlt: 'La contraseña impresa en la invitación, una pantalla de página privada en un teléfono y la página de boda abriéndose',
+    published: '2026-12-10',
+    readMinutes: 5,
+    sections: [
+      {
+        blocks: [
+          { type: 'image', src: '/images/blog/wedding-website-password-es.svg', alt: 'La contraseña está impresa en la invitación junto al enlace; los invitados la escriben una vez en una pantalla de página privada, y se abre la página de boda', caption: 'Imprime la contraseña junto al enlace, y tus invitados la escriben una sola vez.' },
+        ],
+      },
+      {
+        heading: 'Sin contraseña, ¿quién puede ver tu página?',
+        id: 'sin-contrasena',
+        blocks: [
+          { type: 'p', text: 'Cualquiera que tenga el enlace. En MyGala, una página nueva no aparece en los buscadores a menos que tú lo elijas, así que es raro que un desconocido llegue a ella. Pero un enlace viaja: se reenvía, se pega en un chat de grupo o un invitado lo comparte en redes, y la vista previa muestra sus nombres y su foto.' },
+        ],
+      },
+      {
+        heading: 'Cuándo vale la pena una contraseña',
+        id: 'cuando',
+        blocks: [
+          {
+            type: 'list',
+            items: [
+              '**Tu boda es en una casa particular,** o tu página muestra tu dirección.',
+              '**Son figuras públicas,** o uno de ustedes trabaja de cara al público y prefiere separar su vida personal.',
+              '**Su lista de invitados es pequeña** y no quieren que gente no invitada vea los detalles.',
+              '**Tu página tiene fotos familiares o de niños** que prefieres mostrar solo a quienes los conocen.',
+              '**Ya les pasó que un enlace se compartió de más,** por ejemplo en un cumpleaños o un evento anterior.',
+            ],
+          },
+          { type: 'p', text: 'Si nada de esto aplica, probablemente no la necesites. Una contraseña es una cosa más que escribir, y a algunos invitados mayores les confunde.' },
+        ],
+      },
+      {
+        heading: 'Qué protege una contraseña, y qué no',
+        id: 'que-protege',
+        blocks: [
+          { type: 'h3', text: 'Protege' },
+          {
+            type: 'list',
+            items: [
+              '**Todo lo que hay en tu página:** los detalles, el lugar, su historia y sus fotos.',
+              '**Todo lo que tus invitados pueden hacer ahí:** confirmar, compartir fotos, pedir canciones, buscar su mesa y anotarse en la comida compartida. Todo necesita la contraseña.',
+              '**Los resultados de búsqueda y las vistas previas.** Una página con contraseña no aparece en los buscadores, y un enlace compartido muestra una tarjeta general de «evento privado» en lugar de sus nombres y su foto.',
+            ],
+          },
+          { type: 'h3', text: 'No protege' },
+          {
+            type: 'list',
+            items: [
+              '**Lo que tus invitados compartan.** Un invitado puede reenviar el enlace con la contraseña, o tomar una captura de pantalla. Una contraseña deja fuera a los desconocidos, no a un invitado decidido.',
+              '**Lo que publiques en otro lado.** Si el lugar y la fecha están en tus redes, la contraseña no los oculta.',
+              '**Tus invitaciones.** Una invitación que envías por correo o mensaje muestra la tarjeta con la fecha y el lugar, igual que una de papel.',
+            ],
+          },
+          { type: 'note', text: 'Piensa en la contraseña como el cerrojo de la puerta, no como una caja fuerte. Evita que entre quien no debe, que es todo lo que la mayoría de las parejas necesita.' },
+        ],
+      },
+      {
+        heading: 'Cómo entran tus invitados',
+        id: 'como-entran',
+        blocks: [
+          {
+            type: 'list',
+            items: [
+              '**Pon la contraseña junto al enlace.** Cuando envías tus invitaciones desde MyGala, la contraseña se incluye por ti, así que tus invitados tienen las dos cosas juntas.',
+              '**La escriben una vez.** La página queda abierta en ese teléfono o computadora durante 30 días.',
+              '**Sin cuentas ni correos.** Tus invitados solo escriben la contraseña.',
+              '**Cambiarla cierra la sesión de todos.** Si se compartió de más, elige una nueva, y todos necesitarán la nueva la próxima vez.',
+            ],
+          },
+          { type: 'p', text: 'Elige algo fácil de escribir y de decir en voz alta: una palabra que signifique algo para ustedes, como **lila** o **maple2027**. Evita caracteres que se parecen, como **0** y **O**.' },
+          {
+            type: 'checklist',
+            items: [
+              'En tu panel de MyGala, elige **Contraseña**.',
+              'Escribe una contraseña (de al menos 4 caracteres) y activa la protección.',
+              'Envía tus invitaciones. La contraseña va junto a tu enlace.',
+            ],
+          },
+          { type: 'try', text: 'Crea tu página de boda gratis', occasion: 'wedding' },
+        ],
+      },
+      {
+        heading: 'Cuánto cuesta',
+        id: 'costo',
+        blocks: [
+          { type: 'p', text: 'En MyGala, la página con contraseña cuesta **$9.99 CAD por separado**, o viene incluida en [MyGala Live Party](/es/live-party) ($49.99 CAD) con todas las demás funciones de pago. Los dos son un solo pago para una página de evento, por 12 meses. También funciona con tu propio dominio.' },
+        ],
+      },
+    ],
+    faqs: [
+      { q: '¿Mi página de boda debería tener contraseña?', a: 'Solo si la necesitas: por ejemplo, si la boda es en una casa particular, tu página muestra tu dirección o quieres que los detalles los vean solo los invitados. Si no, una página que no aparece en los buscadores es suficientemente privada para la mayoría.' },
+      { q: '¿Pueden encontrar mi página de boda en Google?', a: 'En MyGala, no, a menos que elijas mostrarla en los buscadores. Una página con contraseña nunca aparece en ellos.' },
+      { q: '¿Mis invitados tienen que crear una cuenta?', a: 'No. Solo escriben la contraseña que compartiste. Sin registro y sin correo.' },
+      { q: '¿Tienen que escribir la contraseña cada vez?', a: 'No. Una vez que la escriben, la página queda abierta en ese dispositivo durante 30 días, a menos que cambies la contraseña.' },
+      { q: '¿Cómo les doy la contraseña a mis invitados?', a: 'Ponla junto a tu enlace en tus invitaciones. Las invitaciones enviadas desde MyGala la incluyen por ti.' },
+      { q: '¿Cuánto cuesta la página con contraseña?', a: 'En MyGala cuesta $9.99 CAD por separado, o viene incluida en MyGala Live Party ($49.99 CAD). Los dos son un solo pago para una página de evento, por 12 meses.' },
+    ],
+    related: ['password-protection', 'custom-domain', 'invitations', 'livestream'],
+    cta: { title: 'Comparte tu boda solo con tus invitados', text: 'Crea tu página de boda gratis, y ponle contraseña cuando quieras.' },
+  },
+  {
+    slug: 'recordatorios-de-boda-por-correo',
+    en: 'wedding-reminder-emails',
+    seo: {
+      title: 'Recordatorios de boda por correo: qué enviar y cuándo',
+      description: 'Un calendario sencillo para los correos de tu boda: reserva la fecha, invitaciones, recordatorios de confirmación, avisos una semana y un día antes, y agradecimientos.',
+      keywords: ['recordatorio de boda por correo', 'cuándo enviar recordatorios de boda', 'calendario de invitaciones de boda', 'recordar confirmar asistencia', 'cuándo enviar invitaciones de boda', 'recordatorio un día antes de la boda'],
+    },
+    eyebrow: 'Invitados',
+    title: 'Recordatorios de boda por correo: qué enviar y cuándo',
+    lead: 'Entre el reserva la fecha y la tarjeta de agradecimiento, tus invitados reciben noticias tuyas cinco o seis veces. Si envías muy poco, se les olvida confirmar o llegan a la hora equivocada. Si envías demasiado, dejan de leer. Aquí tienes un calendario sencillo, qué poner en cada mensaje y cuáles pueden salir solos.',
+    summary: 'Un calendario de correos de boda, del reserva la fecha al agradecimiento, y qué escribir en cada uno.',
+    cardImage: '/images/blog/wedding-email-timeline-es.jpg',
+    cardAlt: 'Un calendario: reserva la fecha, invitación, fecha límite, insistir, recordatorios una semana y un día antes, y agradecimiento',
+    published: '2026-12-10',
+    readMinutes: 6,
+    sections: [
+      {
+        blocks: [
+          { type: 'image', src: '/images/blog/wedding-email-timeline-es.svg', alt: 'Reserva la fecha de 6 a 8 meses antes, invitación de 6 a 8 semanas antes, fecha límite de 3 a 4 semanas antes, un mensaje a quienes no han respondido, recordatorios una semana y un día antes, y un agradecimiento en los 3 meses después de la boda', caption: 'Todo el calendario de un vistazo. Para una boda de destino, súmale unas semanas a cada paso.' },
+        ],
+      },
+      {
+        heading: 'El calendario',
+        id: 'calendario',
+        blocks: [
+          { type: 'h3', text: '1. Reserva la fecha: de 6 a 8 meses antes' },
+          { type: 'p', text: 'Solo lo esencial: sus nombres, la fecha, la ciudad y «invitación a continuación». Para una boda de destino o un fin de semana largo, envíalo de 8 a 12 meses antes para que puedan reservar el viaje.' },
+          { type: 'h3', text: '2. Invitación: de 6 a 8 semanas antes' },
+          { type: 'p', text: 'Todos los detalles y cómo confirmar, con tu fecha límite. Tres meses antes para una boda de destino.' },
+          { type: 'h3', text: '3. Fecha límite para confirmar: de 3 a 4 semanas antes' },
+          { type: 'p', text: 'Con tiempo para darle el número final al banquete y terminar el plano de mesas. ¿No sabes qué fecha poner? Prueba la [calculadora de fecha límite de confirmación](/es/blog/calculadora-fecha-limite-confirmacion), gratis.' },
+          { type: 'h3', text: '4. Un mensaje para quienes no han respondido' },
+          { type: 'p', text: 'Unos días antes de la fecha límite, una nota corta y amable solo para los invitados que no han respondido. Que sea ligera: «Nos encantaría saber si puedes venir. Por favor responde antes del viernes».' },
+          { type: 'h3', text: '5. Recordatorio: 1 semana antes' },
+          { type: 'p', text: 'Lo práctico que tus invitados necesitan ahora: la hora de inicio, la dirección, el estacionamiento, el código de vestimenta, el plan si llueve y el enlace de la transmisión para quien la vea desde casa.' },
+          { type: 'h3', text: '6. Recordatorio: 1 día antes' },
+          { type: 'p', text: 'Corto y cálido: la hora, la dirección y «nos vemos mañana». Es el que la mayoría de los invitados abre de verdad el día.' },
+          { type: 'h3', text: '7. Agradecimiento: en los 3 meses después' },
+          { type: 'p', text: 'Agradece a tus invitados por venir y por su regalo. Agrega un enlace a las fotos que compartieron, para que revivan el día.' },
+        ],
+      },
+      {
+        heading: 'Qué escribir en un recordatorio',
+        id: 'que-escribir',
+        blocks: [
+          { type: 'p', text: 'Tus invitados leen por encima. Pon primero la línea más útil, y lo demás, corto.' },
+          {
+            type: 'list',
+            items: [
+              '**Cuándo:** «La ceremonia empieza a las 3:00 p. m. en punto. Por favor lleguen a las 2:30».',
+              '**Dónde:** el nombre del lugar y la dirección, y por qué entrada si no es obvio.',
+              '**Cómo llegar:** estacionamiento, transporte o la estación de metro más cercana.',
+              '**Qué llevar o ponerse:** «La ceremonia es al aire libre, sobre pasto: tacón ancho y un abrigo ligero».',
+              '**Un enlace** a tu página de boda para todo lo demás.',
+            ],
+          },
+          { type: 'note', text: 'No repitas toda la invitación. Un recordatorio de cinco líneas se lee; uno de cincuenta, no.' },
+        ],
+      },
+      {
+        heading: 'Cómo enviarlos con MyGala',
+        id: 'con-mygala',
+        blocks: [
+          { type: 'h3', text: 'Reserva la fecha, invitaciones y agradecimientos' },
+          { type: 'p', text: 'Diséñalos en **Invitar**: elige reserva la fecha, invitación o tarjeta de agradecimiento, cambia el texto y envíalo por correo, mensaje de texto o WhatsApp. Puedes enviar ahora o programar el envío. Para insistir a quienes no han respondido, filtra por **Sin respuesta** y vuelve a enviarles el correo. Todo esto es gratis.' },
+          { type: 'h3', text: 'Recordatorios antes del evento' },
+          { type: 'p', text: 'Con los recordatorios por correo, eliges cuándo salen (1 mes, 3 semanas, 2 semanas, 1 semana, 3 días o 1 día antes), escribes una nota, y MyGala envía cada uno el día correcto:' },
+          {
+            type: 'list',
+            items: [
+              '**Solo a los invitados que dijeron que sí** y pidieron recibir novedades. Quienes no van, no los reciben.',
+              '**Cada correo lleva la fecha, la hora y el lugar,** tu nota y un botón a tu página.',
+              '**En el idioma de tu página:** español, inglés o francés.',
+              '**Si cambias la fecha,** los recordatorios que faltan se mueven con ella.',
+              '**Cada recordatorio tiene un enlace para darse de baja con un clic.**',
+            ],
+          },
+          {
+            type: 'checklist',
+            items: [
+              'Recibe las confirmaciones en tu página de MyGala. Los invitados que dejan marcado **Quisiera recibir actualizaciones del evento por correo** entran a tu lista de recordatorios.',
+              'Elige **Recordatorios** en tu panel y marca cuándo deben salir.',
+              'Escribe tu nota (estacionamiento, vestimenta, hora de la transmisión) y revisa la vista previa.',
+              'Guarda. Cada recordatorio sale solo.',
+            ],
+          },
+          { type: 'try', text: 'Crea tu página de boda gratis y envía tus invitaciones', occasion: 'wedding' },
+        ],
+      },
+      {
+        heading: 'Cuánto cuesta',
+        id: 'costo',
+        blocks: [
+          { type: 'p', text: 'Enviar reserva la fecha, invitaciones y agradecimientos es gratis en MyGala. Los recordatorios automáticos cuestan **$9.99 CAD por separado**, o vienen incluidos en [MyGala Live Party](/es/live-party) ($49.99 CAD) con todas las demás funciones de pago. Los dos son un solo pago para una página de evento, por 12 meses.' },
+        ],
+      },
+    ],
+    faqs: [
+      { q: '¿Cuándo debo enviar un recordatorio de boda?', a: 'Una semana antes y un día antes funcionan mejor. El de una semana cubre el viaje, el estacionamiento y la vestimenta; el del día anterior es un «nos vemos mañana» corto con la hora y la dirección.' },
+      { q: '¿Cómo recuerdo a mis invitados que confirmen sin ser descortés?', a: 'Envía una nota corta y amable unos días antes de tu fecha límite, solo a quienes no han respondido. En MyGala, filtra tus invitados por «Sin respuesta» y vuelve a enviarles el correo.' },
+      { q: '¿Cuándo se envían las invitaciones de boda?', a: 'De seis a ocho semanas antes de la boda, con el reserva la fecha de seis a ocho meses antes. Para una boda de destino, súmale unos meses a cada uno.' },
+      { q: '¿Quién recibe los recordatorios automáticos de MyGala?', a: 'Los invitados que confirmaron que sí con un correo y dejaron marcada la casilla para recibir actualizaciones. Quienes no van, no los reciben.' },
+      { q: '¿Los recordatorios pueden ir en español?', a: 'Sí. Se envían en el idioma de tu página: español, inglés o francés.' },
+      { q: '¿Cuánto cuestan los recordatorios por correo?', a: 'Las invitaciones, el reserva la fecha y los agradecimientos son gratis. Los recordatorios automáticos cuestan $9.99 CAD por separado, o vienen incluidos en MyGala Live Party ($49.99 CAD), un solo pago por 12 meses.' },
+    ],
+    related: ['event-reminder-emails', 'invitations', 'rsvp-timeline-reminders', 'livestream'],
+    cta: { title: 'Que los recordatorios salgan solos', text: 'Crea tu página de boda gratis, recibe las confirmaciones y envía cada mensaje desde un solo lugar.' },
+  },
+  {
+    slug: 'dominio-propio-para-pagina-de-boda',
+    en: 'wedding-website-custom-domain',
+    seo: {
+      title: 'Cómo usar tu propio dominio para tu página de boda',
+      description: 'Cómo darle a tu página de boda su propia dirección, como anayleo.com: elegir el nombre, comprarlo, los dos registros DNS que debes agregar y cuánto cuesta.',
+      keywords: ['dominio propio página de boda', 'dominio para boda', 'cómo conectar un dominio a mi página de boda', 'ideas de dominio para boda', 'comprar dominio para boda'],
+    },
+    eyebrow: 'Tu dirección',
+    title: 'Cómo usar tu propio dominio para tu página de boda',
+    lead: 'Una página de boda en anayleo.com es más fácil de recordar, más fácil de decir en voz alta y se ve preciosa en una invitación de papel. Configurarla toma unos quince minutos y cuesta menos que una caja de sobres. Te contamos cómo elegir un buen nombre, comprarlo y conectarlo.',
+    summary: 'Elige un nombre de dominio, cómpralo, agrega dos registros DNS, y tu página de boda tiene su propia dirección.',
+    cardImage: '/images/blog/custom-domain-how-it-works-es.jpg',
+    cardAlt: 'Compra un dominio como anayleo.com, agrega dos registros DNS y la página de boda se abre en esa dirección',
+    published: '2026-12-10',
+    readMinutes: 5,
+    sections: [
+      {
+        blocks: [
+          { type: 'image', src: '/images/blog/custom-domain-how-it-works-es.svg', alt: 'Compra un dominio como anayleo.com en cualquier registrador, agrega un registro A y un registro CNAME desde tu panel, y tus invitados ven tu página de boda en tu propia dirección con HTTPS', caption: 'Tres pasos, y la mayor parte de la espera la hace internet.' },
+        ],
+      },
+      {
+        heading: '¿Necesitas tu propio dominio?',
+        id: 'lo-necesitas',
+        blocks: [
+          { type: 'p', text: 'No. Tu página de MyGala ya tiene un enlace como **mygala.ca/ana-y-leo**, y funciona perfecto. Un dominio propio es un buen extra cuando:' },
+          {
+            type: 'list',
+            items: [
+              '**Vas a imprimir invitaciones,** y tus invitados escribirán la dirección en lugar de tocar un enlace.',
+              '**Tus invitados la van a escuchar** en un brindis o una llamada, y tienen que recordarla.',
+              '**Quieres que se sienta tuya,** con sus nombres y nada más.',
+            ],
+          },
+        ],
+      },
+      {
+        heading: 'Cómo elegir un buen nombre',
+        id: 'elegir',
+        blocks: [
+          {
+            type: 'list',
+            items: [
+              '**Sus nombres:** anayleo.com, ana-leo.com, o leoyana.com si el otro está ocupado.',
+              '**Su apellido de casados:** losgarcia.com o bodagarcia.com.',
+              '**Agrega el año** si sus nombres están ocupados: anayleo2027.com.',
+              '**Evita** los guiones si puedes, y las palabras con acentos o la ñ, porque son difíciles de escribir en una dirección.',
+              '**.com es lo más fácil de recordar.** .ca, .mx, .love o .wedding también funcionan, pero tus invitados pueden escribir .com por costumbre.',
+            ],
+          },
+          { type: 'note', text: 'Lee el nombre en voz alta a un amigo y pídele que lo escriba. Si lo escribe bien a la primera, es un buen nombre.' },
+        ],
+      },
+      {
+        heading: 'Compra el dominio',
+        id: 'comprar',
+        blocks: [
+          { type: 'p', text: 'Cómpralo en cualquier registrador de dominios, como Namecheap, GoDaddy, Cloudflare o uno de tu país. La mayoría de los nombres cuesta entre **$10 y $20 al año**. El dominio es tuyo, no de MyGala, y puedes conservarlo mientras lo renueves, por ejemplo para compartir fotos después de la boda.' },
+          { type: 'p', text: 'Sáltate los extras que el registrador te ofrece al pagar (correo, creadores de páginas, paquetes de SEO). Solo necesitas el dominio.' },
+        ],
+      },
+      {
+        heading: 'Conéctalo a tu página de boda',
+        id: 'conectar',
+        blocks: [
+          { type: 'p', text: 'Conectar un dominio es decirle dónde vive tu página. Se hace con dos **registros DNS**, unas líneas de configuración en tu registrador. MyGala te muestra exactamente qué escribir.' },
+          {
+            type: 'checklist',
+            items: [
+              'En tu panel de MyGala, elige **Dominio** y escribe tu dominio.',
+              'En tu registrador, abre la **configuración DNS** de tu dominio.',
+              'Agrega un **registro A** para **@** con la dirección IP que muestra MyGala.',
+              'Agrega un **registro CNAME** para **www** con la dirección que muestra MyGala.',
+              'Espera a que diga **Activo** en tu panel. La mayoría de los dominios está listo en menos de una hora, pero puede tardar hasta 48 horas.',
+            ],
+          },
+          { type: 'p', text: 'Cuando está activo, tu página se abre en tu dominio con HTTPS (el candado en la barra de direcciones), sin costo extra. Tus enlaces para compartir, las vistas previas y los códigos QR de las mesas pasan a tu dominio, y tu enlace de mygala.ca sigue funcionando.' },
+          { type: 'note', text: 'Si tu registrador ya tiene registros para @ o www (a menudo una página «estacionada»), bórralos primero, o tu dominio seguirá mostrando la página del registrador.' },
+          { type: 'try', text: 'Crea tu página de boda gratis', occasion: 'wedding' },
+        ],
+      },
+      {
+        heading: 'Cuánto cuesta',
+        id: 'costo',
+        blocks: [
+          { type: 'p', text: 'El dominio cuesta entre $10 y $20 al año en tu registrador. En MyGala, conectarlo cuesta **$9.99 CAD por separado**, o viene incluido en [MyGala Live Party](/es/live-party) ($49.99 CAD) con todas las demás funciones de pago. Los dos son un solo pago para una página de evento, por 12 meses. Si terminan, tu página sigue en línea en su dirección de mygala.ca.' },
+        ],
+      },
+    ],
+    faqs: [
+      { q: '¿Cómo consigo un dominio propio para mi página de boda?', a: 'Compra un dominio en cualquier registrador y agrega los dos registros DNS que te da tu página: un registro A para @ y un registro CNAME para www. En MyGala, tu panel te muestra los dos y te avisa cuando el dominio está activo.' },
+      { q: '¿Cuánto cuesta un dominio para una página de boda?', a: 'Normalmente entre $10 y $20 al año en un registrador. Conectarlo en MyGala cuesta $9.99 CAD por separado, o viene incluido en MyGala Live Party ($49.99 CAD).' },
+      { q: '¿Tengo que comprar el dominio en MyGala?', a: 'No. Cómpralo en el registrador que quieras. El dominio es tuyo.' },
+      { q: '¿Cuánto tarda en funcionar mi dominio?', a: 'Normalmente de minutos a una hora después de agregar los registros DNS, pero los cambios de DNS pueden tardar hasta 48 horas.' },
+      { q: '¿Incluye HTTPS?', a: 'Sí. MyGala configura un certificado SSL gratis para tu dominio cuando se verifican los registros.' },
+      { q: '¿Qué pasa con mi enlace de mygala.ca?', a: 'Sigue funcionando. Los invitados que ya lo tienen pueden seguir usándolo.' },
+    ],
+    related: ['custom-domain', 'password-protection', 'invitations', 'event-templates'],
+    cta: { title: 'Dale a tu boda su propia dirección', text: 'Crea tu página de boda gratis y conecta tu dominio en minutos.' },
+  },
+  {
+    slug: 'como-agradecer-a-padrinos-y-patrocinadores',
+    en: 'thank-sponsors-at-your-event',
+    seo: {
+      title: 'Cómo agradecer a padrinos y patrocinadores en tu quinceañera, boda o gala',
+      description: 'Ideas para agradecer a los padrinos de tu quinceañera o boda y a los patrocinadores de tu gala o evento benéfico: antes, durante y después, también en tu página.',
+      keywords: ['cómo agradecer a los padrinos', 'padrinos de quinceañera', 'agradecimiento a patrocinadores', 'padrinos de XV años', 'padrinos de boda', 'patrocinadores de gala', 'logos de patrocinadores en página de evento'],
+    },
+    eyebrow: 'Padrinos',
+    title: 'Cómo agradecer a padrinos y patrocinadores en tu quinceañera, boda o gala',
+    lead: 'Detrás de muchas grandes celebraciones hay personas que pusieron de su parte: los padrinos que regalaron el pastel o el vestido de unos XV años, los negocios locales que patrocinaron una gala, una empresa que pagó la barra en un evento benéfico. Agradecerles bien, y en público, significa mucho para ellos. Te contamos cómo hacerlo antes, durante y después de tu evento.',
+    summary: 'Ideas para agradecer a padrinos y patrocinadores antes, durante y después de tu evento, también en tu página.',
+    cardImage: '/images/blog/sponsors-section-es.jpg',
+    cardAlt: 'Una sección de página de evento titulada Nuestros padrinos con cuatro tarjetas: una panadería, una foto de los tíos, una florería y un DJ',
+    published: '2026-12-10',
+    readMinutes: 5,
+    sections: [
+      {
+        blocks: [
+          { type: 'image', src: '/images/blog/sponsors-section-es.svg', alt: 'Una sección de página de evento titulada Nuestros padrinos con cuatro tarjetas: el logo de una panadería, una foto de los tíos que regalaron el vestido, el logo de una florería y el de un DJ, cada una con unas palabras de agradecimiento', caption: 'Un logo o una foto para cada padrino, y una línea sobre lo que regaló.' },
+          { type: 'p', text: 'Los padrinos y patrocinadores dan porque te quieren a ti o a tu causa. Lo que esperan a cambio es sencillo: que se les vea y sentirse apreciados. Lo bueno es que hacer las dos cosas cuesta muy poco.' },
+        ],
+      },
+      {
+        heading: '¿Quién cuenta como padrino o patrocinador?',
+        id: 'quien',
+        blocks: [
+          {
+            type: 'list',
+            items: [
+              '**En unos XV años:** padrinos y madrinas del vestido, el pastel, la última muñeca, la tiara, la música o el fotógrafo.',
+              '**En una boda:** los padrinos de lazo, de arras, de anillos o de velación, o la familia que pagó parte del día.',
+              '**En una gala o evento benéfico:** negocios que patrocinan una mesa, donan premios para la subasta o cubren el salón.',
+              '**En un evento escolar o comunitario:** tiendas locales, la asociación de padres, una iglesia o un club.',
+            ],
+          },
+        ],
+      },
+      {
+        heading: 'Antes del evento',
+        id: 'antes',
+        blocks: [
+          {
+            type: 'list',
+            items: [
+              '**Ponlos en tu página de evento.** Tus invitados la ven muchas veces antes del día, así que tus padrinos se ven mucho más que en un programa impreso.',
+              '**Di lo que regalaron.** «Panadería Sol, por el pastel» significa más que un logo solo.',
+              '**Pregunta antes de publicar.** Algunos padrinos de la familia prefieren que no se les nombre. Los negocios casi siempre quieren su logo, así que pídeles una buena copia.',
+            ],
+          },
+        ],
+      },
+      {
+        heading: 'Durante el evento',
+        id: 'durante',
+        blocks: [
+          {
+            type: 'list',
+            items: [
+              '**Un agradecimiento en los discursos.** Nombra a cada padrino, o a cada grupo, en voz alta. En unos XV años, a los padrinos se les suele llamar durante la misa o la presentación.',
+              '**Letreros donde está su regalo.** Una tarjetita junto al pastel o las flores: «El pastel, con cariño de Panadería Sol».',
+              '**Una pantalla con sus logos.** Si hay una pantalla en el salón, muestra los logos de tus patrocinadores entre los discursos.',
+              '**Un lugar de honor** para los padrinos de la familia.',
+            ],
+          },
+        ],
+      },
+      {
+        heading: 'Después del evento',
+        id: 'despues',
+        blocks: [
+          {
+            type: 'list',
+            items: [
+              '**Una tarjeta de agradecimiento personal** en unas semanas, idealmente con una foto de su regalo en la fiesta.',
+              '**Déjalos en tu página** un tiempo después, para que los invitados que vuelvan a ver las fotos también los vean.',
+              '**Etiquétalos** cuando compartas fotos, si son un negocio y les gusta la idea.',
+            ],
+          },
+          { type: 'note', text: 'Para un patrocinador que es un negocio, la mejor manera de agradecer es una nota corta con el número de invitados y una foto de su logo en el evento. Le ayuda a justificar patrocinarte otra vez el próximo año.' },
+        ],
+      },
+      {
+        heading: 'Agrega una sección de padrinos a tu página',
+        id: 'en-tu-pagina',
+        blocks: [
+          { type: 'p', text: 'La sección **Patrocinadores** de MyGala muestra a cada padrino en su propia tarjeta, en la misma página donde tus invitados confirman:' },
+          {
+            type: 'list',
+            items: [
+              '**Un logo o una foto** para cada uno, con una descripción corta de hasta 280 caracteres.',
+              '**Los logos con fondo transparente** pueden ir sobre un color que elijas; las fotos pueden llenar todo el espacio.',
+              '**Hasta 30 padrinos,** en el orden que quieras.',
+              '**Tu propio título,** como «Nuestros padrinos» o «Gracias a nuestros patrocinadores», y tu página en español.',
+            ],
+          },
+          {
+            type: 'checklist',
+            items: [
+              'En tu panel de MyGala, elige **Patrocinadores** y haz clic en **Añadir un patrocinador**.',
+              'Sube su logo o una foto, y escribe lo que regaló.',
+              'Ordénalos con las flechas y activa la sección.',
+              'Abre tu página para revisarla, y cambia el título de la sección en el editor si quieres.',
+            ],
+          },
+          { type: 'p', text: '¿Organizas unos XV años? Mira todo lo que puedes poner en tu [página para quinceañera](/es/pagina-para-quinceanera).' },
+          { type: 'try', text: 'Crea gratis la página de tu celebración', occasion: 'celebration' },
+        ],
+      },
+      {
+        heading: 'Cuánto cuesta',
+        id: 'costo',
+        blocks: [
+          { type: 'p', text: 'Crear tu página de evento es gratis. La sección de patrocinadores cuesta **$5.99 CAD por separado**, o viene incluida en [MyGala Live Party](/es/live-party) ($49.99 CAD) con la presentación de fotos, las peticiones de canciones y todas las demás funciones de pago. Los dos son un solo pago para una página de evento, por 12 meses.' },
+        ],
+      },
+    ],
+    faqs: [
+      { q: '¿Cómo se agradece a los padrinos en una quinceañera?', a: 'Nómbralos en tu página antes del día, llámalos durante la misa o la presentación, pon letreros junto a lo que regalaron y envíales una tarjeta de agradecimiento después, idealmente con una foto.' },
+      { q: '¿Qué hacen los padrinos en unos XV años?', a: 'Los padrinos y madrinas son familiares y amigos que regalan o pagan una parte de la celebración, como el vestido, el pastel, la tiara, la última muñeca o la música. Se les suele agradecer por su nombre durante la fiesta.' },
+      { q: '¿Debo preguntar antes de poner a un padrino en la página?', a: 'Sí. Los negocios casi siempre quieren su logo, así que pídeles una buena copia. Algunos padrinos de la familia prefieren que no se les nombre en público.' },
+      { q: '¿Cuántos padrinos puedo agregar en MyGala?', a: 'Hasta 30, cada uno con un logo o una foto y una descripción corta.' },
+      { q: '¿La sección puede estar en español?', a: 'Sí. Tu página puede estar en español, inglés o francés, y puedes darle a la sección tu propio título, como «Nuestros padrinos».' },
+      { q: '¿Cuánto cuesta la sección de patrocinadores?', a: 'Cuesta $5.99 CAD por separado, o viene incluida en MyGala Live Party ($49.99 CAD). Los dos son un solo pago para una página de evento, por 12 meses.' },
+    ],
+    related: ['live-photo-slideshow', 'custom-sections', 'invitations', 'event-page-translations'],
+    cta: { title: 'Dales a tus padrinos el agradecimiento que merecen', text: 'Crea tu página de evento gratis y agrega a tus padrinos en unos minutos.' },
+  },
+  {
     slug: 'plano-de-mesas-con-codigo-qr',
     en: 'qr-code-seating-chart',
     seo: {

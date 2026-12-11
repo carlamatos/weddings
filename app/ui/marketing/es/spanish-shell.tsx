@@ -3,6 +3,7 @@ import { greatVibes } from '@/app/ui/fonts';
 import MarketingReveal from '@/app/ui/marketing-reveal';
 import { COMPANY, copyrightLine } from '@/app/lib/company';
 import { ES_FEATURES, ES_PAGES } from '@/app/lib/marketing/es';
+import { EVENT_PAGES_I18N } from '@/app/lib/marketing/event-pages-i18n';
 import SpanishTopbar from './spanish-topbar';
 import '@/app/ui/marketing.css';
 import './es.css';
@@ -29,6 +30,7 @@ export function SpanishFooter({ english }: { english: string }) {
         <div>
           <p className="site-footer-heading">MyGala en español</p>
           {Object.values(ES_PAGES).map((p) => <Link key={p.path} href={p.path}>{p.label}</Link>)}
+          {Object.values(EVENT_PAGES_I18N.es).map((p) => <Link key={p.path} href={p.path}>{p.label}</Link>)}
           <Link href="/es/blog">Blog</Link>
         </div>
         <div>

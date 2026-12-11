@@ -190,9 +190,9 @@ export const TRY_INVITATION_PAGES: Record<'default' | 'christmas' | 'wedding' | 
     occasion: 'wedding',
     defaultTheme: 'the-day',
     seo: {
-      title: 'Free Wedding Invitation Maker with a Matching Website',
-      description: 'Design your wedding invitation and wedding website free. Pick a theme, add your names and date, and see both instantly. No sign-up needed to try.',
-      keywords: ['wedding invitation maker', 'free wedding invitations', 'online wedding invitations', 'wedding website and invitations', 'digital wedding invitation', 'design your own wedding invitation'],
+      title: 'Digital Wedding Invitations, Free, with a Matching Website',
+      description: 'Design digital wedding invitations free, with a matching wedding website. Pick a theme, add your names and date, and see both instantly. Send by email, text or WhatsApp.',
+      keywords: ['digital wedding invitations', 'wedding invitation maker', 'free wedding invitations', 'online wedding invitations', 'wedding website and invitations', 'digital wedding invitation', 'design your own wedding invitation'],
     },
     breadcrumb: 'Wedding invitation maker',
     eyebrow: 'Free wedding website & invitations',

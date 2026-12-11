@@ -8,6 +8,7 @@ import { BLOG_POSTS, postPath } from '@/app/lib/marketing/blog';
 import { BLOG_BY_LANG, translatedPostPath } from '@/app/lib/marketing/blog-i18n';
 import { themeRegistry } from '@/app/ui/themes/registry';
 import { ES_PAGES } from '@/app/lib/marketing/es';
+import { ALL_EVENT_PAGES_I18N } from '@/app/lib/marketing/event-pages-i18n';
 import { HELP_GUIDES } from '@/app/lib/marketing/help';
 
 // The sitemap is generated once per deploy, and every listed page is
@@ -33,9 +34,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
     entry('/live-party', 0.9),
     ...FEATURES.map((f) => entry(`/features/${f.slug}`, 0.8)),
     ...EVENT_TYPES.map((e) => entry(`/events/${e.slug}`, 0.8)),
+    entry('/event-website-builder-canada', 0.8),
     ...LANDING_PAGES.map((p) => entry(`/events/${p.slug}/start`, 0.8)),
     entry('/fr', 0.9),
     entry('/fr/mariage', 0.8),
+    ...ALL_EVENT_PAGES_I18N.map(({ page }) => entry(page.path, 0.7)),
     ...Object.values(ES_PAGES).map((p) => entry(p.path, p.path === '/es' ? 0.9 : 0.8)),
     // (The Spanish New Year's page is also in ES_PAGES: listed once.)
     ...Object.values(INVITATION_LANDING_PAGES).filter((p) => !Object.values(ES_PAGES).some((e) => e.path === p.path)).map((p) => entry(p.path, 0.9)),

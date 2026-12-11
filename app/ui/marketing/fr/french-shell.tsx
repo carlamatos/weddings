@@ -3,6 +3,7 @@ import { greatVibes } from '@/app/ui/fonts';
 import MarketingReveal from '@/app/ui/marketing-reveal';
 import { COMPANY, copyrightLine } from '@/app/lib/company';
 import { FR_PAGES } from '@/app/lib/marketing/fr';
+import { EVENT_PAGES_I18N } from '@/app/lib/marketing/event-pages-i18n';
 import FrenchTopbar from './french-topbar';
 import SocialLinks from '@/app/ui/marketing/social-links';
 import '@/app/ui/marketing.css';
@@ -30,6 +31,7 @@ export function FrenchFooter({ english = '/' }: { english?: string }) {
         <div>
           <p className="site-footer-heading">MyGala en français</p>
           {Object.values(FR_PAGES).map((p) => <Link key={p.path} href={p.path}>{p.label}</Link>)}
+          {Object.values(EVENT_PAGES_I18N.fr).map((p) => <Link key={p.path} href={p.path}>{p.label}</Link>)}
           <Link href="/fr/blog">Blogue</Link>
         </div>
         <div>

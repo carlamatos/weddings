@@ -6,6 +6,7 @@ import { appHref } from '@/app/lib/app-url';
 import { JsonLd } from '@/app/ui/marketing/json-ld';
 import { Breadcrumbs } from '@/app/ui/marketing/breadcrumbs';
 import { previewImage } from '@/app/ui/themes/preview-image';
+import { BlogList, type BlogListCard } from '@/app/ui/marketing/blog-list';
 import SpanishShell from '@/app/ui/marketing/es/spanish-shell';
 
 // /es/blog: the blog's articles, translated (app/lib/marketing/blog-es.ts).
@@ -25,6 +26,14 @@ export function generateMetadata(): Metadata {
 
 export default function TranslatedBlog() {
   const posts = BLOG_BY_LANG.es;
+  const cards: BlogListCard[] = posts.map((p, i) => ({
+    href: translatedPostPath('es', p),
+    img: previewImage(p.cardImage, '(max-width: 760px) 100vw, 360px', { eager: i < 3 }),
+    meta: `${p.eyebrow} · ${formatPostDateIn('es', p.published)}`,
+    title: p.title,
+    summary: p.summary,
+    search: [p.title, p.summary, p.eyebrow, ...(p.seo.keywords ?? [])].join(' '),
+  }));
   return (
     <SpanishShell english="/blog">
       <JsonLd data={{ ...blogJsonLd(W.seo, PATH, posts.map((p) => ({ title: p.title, path: translatedPostPath('es', p), published: p.published, image: p.cardImage }))), inLanguage: 'es' }} />
@@ -39,18 +48,7 @@ export default function TranslatedBlog() {
       </header>
       <div className="wrap">
         <section className="mk-related" style={{ paddingTop: 48 }}>
-          <div className="mk-cards">
-            {posts.map((p) => (
-              <Link key={p.slug} href={translatedPostPath('es', p)} className="mk-card mk-post-card">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img {...previewImage(p.cardImage, '(max-width: 760px) 100vw, 360px', { eager: true })} alt="" className="mk-post-card-img" />
-                <span className="mk-post-meta">{p.eyebrow} · {formatPostDateIn('es', p.published)}</span>
-                <h2 className="mk-card-title">{p.title}</h2>
-                <p>{p.summary}</p>
-                <span className="mk-card-more">{W.read} →</span>
-              </Link>
-            ))}
-          </div>
+          <BlogList cards={cards} lang="es" readLabel={W.read} />
         </section>
       </div>
       <div className="final-cta">

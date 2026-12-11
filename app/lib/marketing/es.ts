@@ -13,6 +13,7 @@ import type { Faq, SeoMeta, Video } from './types';
 export const ES_PAGES = {
   home: { path: '/es', label: 'Inicio' },
   quince: { path: '/es/cumpleanos-y-quinceaneras', label: 'Cumpleaños y quinceañeras' },
+  quinceanera: { path: '/es/pagina-para-quinceanera', label: 'Página para quinceañera' },
   newYears: { path: '/es/fiesta-de-ano-nuevo', label: 'Fiestas de Año Nuevo' },
   features: { path: '/es/funciones', label: 'Funciones' },
   liveParty: { path: '/es/live-party', label: 'Live Party' },
@@ -28,6 +29,7 @@ export const ES_PRICE = `$${PLAN_ONE_TIME_PRICE} ${PLAN_CURRENCY}`;
 export const ES_ALTERNATES: Record<string, string> = {
   '/es': '/',
   '/es/cumpleanos-y-quinceaneras': '/events/celebrations',
+  '/es/pagina-para-quinceanera': '/events/quinceaneras',
   '/es/fiesta-de-ano-nuevo': '/new-years-eve-party',
   '/es/funciones': '/features',
   '/es/live-party': '/live-party',
@@ -35,7 +37,7 @@ export const ES_ALTERNATES: Record<string, string> = {
 };
 
 // The French pages a Spanish page has (hreflang).
-const ES_FRENCH: Record<string, string> = { '/es': '/fr' };
+const ES_FRENCH: Record<string, string> = { '/es': '/fr', '/es/pagina-para-quinceanera': '/fr/site-quinceanera' };
 
 // ---------------------------------------------------------------------------
 // The videos, in Spanish (public/videos/es). A video shows once its file is
@@ -204,6 +206,51 @@ export const ES_QUINCE = {
     { q: '¿Puedo presentar a mi corte de honor?', a: 'Sí, gratis: agrega tus propias secciones, con texto y fotos, para presentar a tus damas, chambelanes y padrinos. Con un tema premium como Antique también tienes una sección para tu cortejo, con la foto, el papel y unas palabras de cada persona.' },
     { q: '¿La página puede estar en español y en inglés?', a: 'Tu página se muestra en el idioma que elijas, y tus propios textos se muestran tal como los escribes. Muchas familias escriben sus textos en los dos idiomas para sus invitados.' },
     { q: '¿Cuánto cuesta?', a: `Crear tu página, enviar invitaciones y recibir confirmaciones es gratis. Live Party, con todo para el día de la fiesta (mesas, presentación de fotos, transmisión en vivo y hasta 500 fotos), es un solo pago de ${ES_PRICE} más impuestos por evento. Si solo necesitas una función, cada una también se vende por separado, desde $5.99.` },
+  ] satisfies Faq[],
+};
+
+// ---------------------------------------------------------------------------
+// /es/pagina-para-quinceanera: only quinceañeras (English: /events/quinceaneras).
+
+export const ES_QUINCEANERA = {
+  seo: {
+    title: 'Página para quinceañera con confirmación de asistencia',
+    description: 'Crea la página web de tus XV años: invitación por WhatsApp, confirmación de asistencia, programa de la misa y la fiesta, padrinos, canciones y fotos de tus invitados. Gratis y en español.',
+    keywords: ['página para quinceañera', 'página web para quinceañera', 'invitación digital de quinceañera', 'invitación de XV años por WhatsApp', 'confirmación de asistencia XV años', 'página de padrinos quinceañera', 'mis XV años'],
+  } satisfies SeoMeta,
+  highlights: [
+    { title: 'Todo en un enlace', text: 'La misa, la recepción, el mapa, la mesa de regalos y la confirmación, en una sola página para toda la familia.' },
+    { title: 'Invitación por WhatsApp', text: 'Diseña tu invitación gratis y envíala por WhatsApp, mensaje de texto o correo. Ves quién la abrió y quién falta por confirmar.' },
+    { title: 'En español, o en inglés', text: 'Los botones, las fechas y el formulario aparecen en el idioma que elijas. La abuela la lee en español y tus amigas, también.' },
+  ],
+  day: [
+    { title: 'El programa del día', text: 'La misa, la sesión de fotos, la entrada, el vals, la cena y el baile sorpresa, cada uno con su hora y su lugar.' },
+    { title: 'Confirmación por familia', text: 'Cada familia confirma una vez y dice cuántas personas vienen. También puedes preguntar el menú y las alergias.' },
+    { title: 'Mesa de regalos o lluvia de sobres', text: 'Comparte el enlace de tu mesa de regalos, o explica que prefieres sobres, para que nadie tenga que preguntar.' },
+    { title: 'Tus padrinos y madrinas', text: 'Agradece a cada padrino con su foto y lo que regaló: el vestido, el pastel, la última muñeca, la música.' },
+    { title: 'Tu corte de honor', text: 'Agrega una sección con fotos y unas palabras para presentar a tus damas y chambelanes.' },
+    { title: 'Las fotos de todos', text: 'Una tarjeta con código QR en cada mesa, y las fotos de tus invitados llegan a tu página. Hasta 50 gratis.' },
+  ],
+  party: [
+    'Canciones: tus invitados piden y votan las canciones, y el DJ sigue la lista en vivo.',
+    'Presentación de fotos en vivo en la pantalla del salón, con las fotos de tus invitados al momento.',
+    'Encuentra tu mesa: un letrero con código QR en la entrada, y cada invitado ve su mesa en su teléfono.',
+    'Transmisión en vivo de la misa o del vals para la familia que no puede viajar.',
+    'Recordatorios por correo una semana y un día antes, en español.',
+  ],
+  themes: [
+    { slug: 'alegria', name: 'Alegría', desc: 'Rosa, lila y dorado. Romántico y alegre, pensado para quinceañeras y dulces dieciséis.' },
+    { slug: 'fun-party', name: 'Fun Party', desc: 'Rosa neón, azul y amarillo sobre grafiti. Atrevido, para una quinceañera que quiere destacar.' },
+    { slug: 'blessings', name: 'Blessings', desc: 'Marfil, dorado suave y una paloma. Sereno y luminoso, para unos XV con misa y mucha familia.' },
+    { slug: 'balloons', name: 'Balloons', desc: 'Rojo, azul y dorado con globos y confeti. Divertido y festivo.' },
+  ],
+  faqs: [
+    { q: '¿Cómo hago una página web para mi quinceañera?', a: 'Crea tu cuenta gratis en MyGala, elige un tema, pon la página en español y agrega la fecha, la misa, la recepción y tu mensaje. Luego comparte el enlace o envía la invitación por WhatsApp.' },
+    { q: '¿Puedo enviar la invitación de XV años por WhatsApp?', a: 'Sí. Diseña tu invitación gratis y envíala por WhatsApp, mensaje de texto o correo, o copia el enlace de tu página y compártelo donde quieras.' },
+    { q: '¿Puedo poner la misa y la fiesta en la misma página?', a: 'Sí. Agrega cada momento al programa del evento, con su hora y su lugar.' },
+    { q: '¿Puedo agradecer a mis padrinos en la página?', a: 'Sí. La sección de patrocinadores muestra a cada padrino con su foto o logo y unas palabras de agradecimiento. Cuesta $5.99 CAD por separado, o viene incluida en Live Party.' },
+    { q: '¿La página puede estar en inglés también?', a: 'Tu página se muestra en el idioma que elijas: español, inglés o francés. Tus propios textos aparecen tal como los escribes, y muchas familias los escriben en los dos idiomas.' },
+    { q: '¿Cuánto cuesta?', a: `Crear tu página, enviar invitaciones y recibir confirmaciones es gratis. Las funciones para la fiesta se venden por separado, desde $5.99, o todas juntas con Live Party, un solo pago de ${ES_PRICE} más impuestos por evento.` },
   ] satisfies Faq[],
 };
 

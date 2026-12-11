@@ -29,8 +29,8 @@ import { NEW_YEARS_SPOTLIGHT } from '@/app/lib/marketing/occasion-spotlight';
 const learnMore = (slug: string) => getEventType(slug)?.learnMoreLabel ?? 'Learn more';
 
 const HOME_SEO = {
-  title: 'MyGala — Event Websites with RSVPs, Invitations & Photos',
-  description: `Create an event website in minutes: RSVPs, guest list, invitations, guest photos, livestream and reminders. Free to start.`,
+  title: 'MyGala — Free Event Website Builder with RSVPs & Invitations',
+  description: `A free event website builder: create a page for your wedding, party or gala in minutes, with RSVPs, invitations, guest photos, livestream and reminders.`,
 };
 
 // The title already leads with the brand, so marketingMetadata adds no " | MyGala".

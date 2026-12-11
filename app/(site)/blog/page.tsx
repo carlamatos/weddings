@@ -1,4 +1,3 @@
-import Link from 'next/link';
 import type { Metadata } from 'next';
 import { BLOG_POSTS, formatPostDate, postPath } from '@/app/lib/marketing/blog';
 import { blogJsonLd, breadcrumbJsonLd, marketingMetadata } from '@/app/lib/marketing/seo';
@@ -8,6 +7,7 @@ import { Breadcrumbs } from '@/app/ui/marketing/breadcrumbs';
 import { FinalCta } from '@/app/ui/marketing/content-blocks';
 import { JsonLd } from '@/app/ui/marketing/json-ld';
 import { previewImage } from '@/app/ui/themes/preview-image';
+import { BlogList, type BlogListCard } from '@/app/ui/marketing/blog-list';
 
 const SEO: SeoMeta = {
   title: 'Blog: Wedding and Event Planning Tips',
@@ -22,6 +22,14 @@ export const metadata: Metadata = { ...BASE, alternates: { ...BASE.alternates, l
 
 export default function BlogIndex() {
   const crumbs = [{ name: 'Home', path: '/' }, { name: 'Blog', path: '/blog' }];
+  const cards: BlogListCard[] = BLOG_POSTS.map((p, i) => ({
+    href: postPath(p),
+    img: previewImage(p.cardImage, '(max-width: 760px) 100vw, 360px', { eager: i < 3 }),
+    meta: `${p.eyebrow} · ${formatPostDate(p.published)}`,
+    title: p.title,
+    summary: p.summary,
+    search: [p.title, p.summary, p.eyebrow, ...(p.seo.keywords ?? [])].join(' '),
+  }));
   return (
     <MarketingShell>
       <JsonLd data={blogJsonLd(SEO, '/blog', BLOG_POSTS.map((p) => ({ title: p.title, path: postPath(p), published: p.published, image: p.cardImage })))} />
@@ -36,18 +44,7 @@ export default function BlogIndex() {
       </header>
       <div className="wrap">
         <section className="mk-related" style={{ paddingTop: 48 }}>
-          <div className="mk-cards">
-            {BLOG_POSTS.map((p) => (
-              <Link key={p.slug} href={postPath(p)} className="mk-card mk-post-card">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img {...previewImage(p.cardImage, '(max-width: 760px) 100vw, 360px', { eager: true })} alt="" className="mk-post-card-img" />
-                <span className="mk-post-meta">{p.eyebrow} · {formatPostDate(p.published)}</span>
-                <h2 className="mk-card-title">{p.title}</h2>
-                <p>{p.summary}</p>
-                <span className="mk-card-more">Read the article →</span>
-              </Link>
-            ))}
-          </div>
+          <BlogList cards={cards} />
         </section>
       </div>
       <FinalCta title="Plan it, then share it in one link" text="Create your free event page with every detail and RSVPs in one place." />

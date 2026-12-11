@@ -10,7 +10,8 @@ import { LIVE_PARTY_EN, LIVE_PARTY_ES } from '@/app/lib/marketing/live-party';
 import { INVITATION_LANDING_PAGES } from '@/app/lib/marketing/invitation-landing';
 import { TRY_INVITATION_PAGES } from '@/app/lib/marketing/try-invitation';
 import { WEDDING_LANDING_FR } from '@/app/lib/marketing/landing';
-import { ES_FEATURES, ES_HOME, ES_PAGES, ES_QUINCE } from '@/app/lib/marketing/es';
+import { ALL_EVENT_PAGES_I18N } from '@/app/lib/marketing/event-pages-i18n';
+import { ES_FEATURES, ES_HOME, ES_PAGES, ES_QUINCE, ES_QUINCEANERA } from '@/app/lib/marketing/es';
 
 // /llms.txt — a plain-language summary of MyGala for AI assistants and LLM
 // crawlers (https://llmstxt.org): what it is, who it's for, the plans and the
@@ -57,6 +58,7 @@ export function GET() {
     '',
     link('All event types and themes', '/events'),
     ...EVENT_TYPES.map((e) => link(e.name, `/events/${e.slug}`, e.seo.description)),
+    link('Event website builder in Canada', '/event-website-builder-canada', 'A Canadian event website builder: free to start, prices in Canadian dollars with no subscription, and pages in English or French.'),
     '',
     '## Invitations and free tools',
     '',
@@ -68,9 +70,11 @@ export function GET() {
     '',
     link(ES_HOME.seo.title, ES_PAGES.home.path, `In Spanish. ${ES_HOME.seo.description}`),
     link(ES_QUINCE.seo.title, ES_PAGES.quince.path, ES_QUINCE.seo.description),
+    link(ES_QUINCEANERA.seo.title, ES_PAGES.quinceanera.path, `In Spanish. ${ES_QUINCEANERA.seo.description}`),
     link(ES_FEATURES.seo.title, ES_PAGES.features.path, ES_FEATURES.seo.description),
     link(LIVE_PARTY_ES.seo.title, LIVE_PARTY_ES.path, LIVE_PARTY_ES.seo.description),
     link(WEDDING_LANDING_FR.seo.title, '/fr/mariage', `In French. ${WEDDING_LANDING_FR.seo.description}`),
+    ...ALL_EVENT_PAGES_I18N.map(({ lang, page }) => link(page.seo.title, page.path, `In ${lang === 'es' ? 'Spanish' : 'French'}. ${page.seo.description}`)),
     '',
     '## Blog',
     '',

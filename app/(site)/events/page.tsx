@@ -43,13 +43,13 @@ export default function EventsIndex() {
             <Link href={appHref('/register')} className="btn-primary">Create your free event page</Link>
           </div>
           <ul className="mk-jump" aria-label="Event types">
-            {EVENT_TYPES.map((t) => <li key={t.slug}><a href={`#${t.slug}`}>{t.name}</a></li>)}
+            {EVENT_TYPES.filter((t) => !t.parent).map((t) => <li key={t.slug}><a href={`#${t.slug}`}>{t.name}</a></li>)}
           </ul>
         </div>
       </header>
 
       <div className="wrap">
-        {EVENT_TYPES.map((type) => (
+        {EVENT_TYPES.filter((t) => !t.parent).map((type) => (
           <section className="mk-event-type" id={type.slug} key={type.slug}>
             <p className="eyebrow">{type.eyebrow}</p>
             <h2 className="mk-h2"><Link href={`/events/${type.slug}`} style={{ color: 'inherit', textDecoration: 'none' }}>{type.name}</Link></h2>
@@ -67,6 +67,14 @@ export default function EventsIndex() {
               ))}
             </div>
             <Link href={`/events/${type.slug}`} className="learn-more-link">{type.learnMoreLabel} →</Link>
+            {EVENT_TYPES.some((c) => c.parent === type.slug) && (
+              <p className="mk-sub" style={{ marginTop: 10 }}>
+                Also:{' '}
+                {EVENT_TYPES.filter((c) => c.parent === type.slug).map((c, i) => (
+                  <span key={c.slug}>{i > 0 && ' · '}<Link href={`/events/${c.slug}`}>{c.name}</Link></span>
+                ))}
+              </p>
+            )}
           </section>
         ))}
       </div>

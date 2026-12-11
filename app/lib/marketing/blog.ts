@@ -69,6 +69,567 @@ function MORE_TOOLS(except: string): ArticleSection {
 
 export const BLOG_POSTS: BlogPost[] = [
   {
+    slug: 'how-to-livestream-a-wedding',
+    seo: {
+      title: 'How to Livestream a Wedding for Guests Who Can’t Be There',
+      description:
+        'How to livestream your wedding ceremony with YouTube, Zoom, Vimeo or Facebook, what you need on the day, and how to put the stream on your wedding website.',
+      keywords: ['how to livestream a wedding', 'wedding livestream', 'stream wedding ceremony online', 'wedding live stream for family', 'YouTube wedding livestream', 'Zoom wedding', 'virtual wedding guests'],
+    },
+    eyebrow: 'Livestream',
+    title: 'How to livestream a wedding for guests who can’t be there',
+    lead:
+      'A grandparent who can’t travel, friends overseas, a cousin with a newborn: some people you love won’t make it to your wedding. A livestream lets them watch the ceremony as it happens. Here’s how to choose a service, what you need on the day, and how to put the stream on your wedding website so guests find it easily.',
+    summary: 'Choose a streaming service, set up on the day, and put the stream on your wedding website.',
+    cardImage: '/images/blog/livestream-how-it-works.jpg',
+    cardAlt: 'A camera streams the ceremony to YouTube, Vimeo or Zoom, and remote guests watch it live on the couple’s event page',
+    published: '2026-12-10',
+    readMinutes: 6,
+    sections: [
+      {
+        blocks: [
+          { type: 'image', src: '/images/blog/livestream-how-it-works.svg', alt: 'A camera streams the ceremony to a service like YouTube, Vimeo or Zoom; you paste its link into MyGala, and remote guests watch the live video on your event page', caption: 'Stream with the service you like, and guests watch on the page they already know.' },
+          { type: 'p', text: 'A wedding livestream doesn’t need a production crew. Most couples stream the ceremony from one phone or camera, and a friend keeps an eye on it. What matters most is that remote guests know where to watch and when to tune in.' },
+        ],
+      },
+      {
+        heading: 'Choose a streaming service',
+        id: 'services',
+        blocks: [
+          { type: 'h3', text: 'YouTube Live' },
+          { type: 'p', text: 'Free, works on any device, and guests don’t need an account. Set the stream to **Unlisted** so only people with the link can find it. **Good to know:** live streaming on a new channel can take up to 24 hours to switch on, and going live from the YouTube phone app needs a channel with some subscribers (50 at the time of writing). With a new channel, go live from a laptop with a webcam instead, and set it all up a week ahead.' },
+          { type: 'h3', text: 'Zoom or Google Meet' },
+          { type: 'p', text: 'Best when you want remote guests to be seen and heard, for example to wave hello after the ceremony. Guests need the meeting link, and some may need to install the app. Free plans have time limits, so check yours before the day.' },
+          { type: 'h3', text: 'Vimeo, Facebook Live or Twitch' },
+          { type: 'p', text: 'Also fine. Facebook only works if the video is public, which most couples don’t want. Vimeo is a good choice if you already have an account.' },
+          { type: 'note', text: 'Not sure? Choose YouTube Live, unlisted. It’s free, the video plays right on your wedding website, and guests can watch the recording afterwards.' },
+        ],
+      },
+      {
+        heading: 'What you need on the day',
+        id: 'on-the-day',
+        blocks: [
+          {
+            type: 'checklist',
+            items: [
+              '**A phone, webcam or camera on a tripod**, pointed at where you’ll stand, at chest height, in landscape.',
+              '**Good sound.** The phone’s microphone picks up the room, not your vows. Ask your officiant or DJ if you can take sound from their microphone, or put a small clip-on mic on the officiant.',
+              '**Internet.** Test the venue Wi-Fi from the exact spot. If it’s weak, use a phone with a strong data signal, and plug it into a charger.',
+              '**A friend in charge.** Someone who starts the stream, watches the chat, and isn’t also a bridesmaid.',
+              '**A test run.** Stream for five minutes from the venue a few days before, and watch it from another phone.',
+            ],
+          },
+        ],
+      },
+      {
+        heading: 'Put the stream on your wedding website',
+        id: 'on-your-page',
+        blocks: [
+          { type: 'p', text: 'Remote guests shouldn’t have to dig through emails for a link on the day. Put the stream on your event page, the same page they used to RSVP. With MyGala’s [Live Stream](/features/livestream) section:' },
+          {
+            type: 'list',
+            items: [
+              '**YouTube, Vimeo, Twitch and Facebook play on your page.** Guests press play without leaving your wedding website.',
+              '**Zoom, Google Meet, Teams and others get a “Watch live” button** that opens the call, because those services don’t allow their calls inside other websites.',
+              '**Add a message above the player,** for example “The ceremony starts at 3:30 PM Eastern”, so guests in other time zones know when to tune in.',
+              '**Paste the link early.** YouTube and most services give you the link when you schedule the stream, so it can be on your page weeks ahead.',
+              '**Switch it off afterwards,** or leave it on so guests can watch the recording.',
+            ],
+          },
+          {
+            type: 'checklist',
+            items: [
+              'Schedule your stream on YouTube, Zoom or another service and copy its link.',
+              'In your MyGala dashboard, choose **Live Stream** and paste the link.',
+              'Choose **Video player on the page** or **A Watch live button**, and add your message.',
+              'Click **Save live stream**, then **Preview page** to check it.',
+            ],
+          },
+          { type: 'note', text: 'Remind remote guests the day before. Mention the stream and the start time in your reminder email’s note, with your page link.' },
+          { type: 'try', text: 'Create a free wedding website and add your live stream', occasion: 'wedding' },
+        ],
+      },
+      {
+        heading: 'What it costs',
+        id: 'cost',
+        blocks: [
+          { type: 'p', text: 'Streaming on YouTube is free. On MyGala, the Live Stream section is **$5.99 CAD on its own**, or included in [MyGala Live Party](/live-party) ($49.99 CAD) with reminder emails, the photo slideshow, Find Your Table and every other paid feature. Both are one-time payments for one event page, for 12 months.' },
+          { type: 'p', text: 'Step-by-step help: [How do I livestream my event?](/help/livestream-your-event)' },
+        ],
+      },
+    ],
+    faqs: [
+      { q: 'What is the easiest way to livestream a wedding?', a: 'Use YouTube Live with the stream set to Unlisted, from one camera or laptop on a tripod. Put the link on your wedding website so remote guests know where to watch.' },
+      { q: 'Can I livestream my wedding on Zoom?', a: 'Yes. Zoom is a good choice when you want remote guests to be seen and heard. On MyGala, a Zoom link shows as a “Watch live” button that opens the meeting.' },
+      { q: 'Does MyGala stream the video?', a: 'No. You stream with YouTube, Zoom, Vimeo, Facebook or another service, and MyGala shows that stream on your event page.' },
+      { q: 'How do I keep my wedding livestream private?', a: 'Set a YouTube stream to Unlisted so it can’t be found by search, and share the link only on your wedding website. For more privacy, add a password to your page, so only guests can open it.' },
+      { q: 'Can guests watch the livestream later?', a: 'With YouTube and Vimeo, the recording stays at the same link after the stream ends, so it keeps playing on your page until you switch the section off.' },
+      { q: 'How much does the Live Stream section cost?', a: 'It’s $5.99 CAD on its own, or included in MyGala Live Party ($49.99 CAD). Both are one-time payments for one event page, for 12 months.' },
+    ],
+    related: ['livestream', 'event-reminder-emails', 'password-protection', 'live-photo-slideshow'],
+    cta: { title: 'Bring everyone to your ceremony', text: 'Create your free wedding website and add your live stream in a minute.' },
+  },
+  {
+    slug: 'wedding-website-password',
+    seo: {
+      title: 'Should Your Wedding Website Have a Password?',
+      description:
+        'What a password on your wedding website protects and what it doesn’t, when it’s worth it, and how guests get in without any fuss.',
+      keywords: ['wedding website password', 'should my wedding website be private', 'password protected wedding website', 'private wedding website', 'wedding website privacy', 'hide wedding website from Google'],
+    },
+    eyebrow: 'Privacy',
+    title: 'Should your wedding website have a password?',
+    lead:
+      'Your wedding website has your names, the date, the venue and maybe your home town. Most couples share the link with no password and it’s fine. For some, a password is worth the extra step. Here’s what a password protects, what it doesn’t, and how to make it painless for guests.',
+    summary: 'What a wedding website password protects, what it doesn’t, and how guests get in.',
+    cardImage: '/images/blog/wedding-website-password.jpg',
+    cardAlt: 'The password printed on the invitation, a private-page screen on a phone, and the wedding page opening',
+    published: '2026-12-10',
+    readMinutes: 5,
+    sections: [
+      {
+        blocks: [
+          { type: 'image', src: '/images/blog/wedding-website-password.svg', alt: 'The password is printed on the invitation next to the link; guests type it once on a private-page screen, and the wedding page opens', caption: 'Print the password next to the link, and guests type it once.' },
+        ],
+      },
+      {
+        heading: 'Without a password, who can see your page?',
+        id: 'without',
+        blocks: [
+          { type: 'p', text: 'Anyone with the link. On MyGala, a new page isn’t listed in search engines unless you choose to show it, so strangers rarely stumble on it. But a link travels: it gets forwarded, posted in a group chat, or shared by a guest on social media, and the preview shows your names and photo.' },
+        ],
+      },
+      {
+        heading: 'When a password is worth it',
+        id: 'when',
+        blocks: [
+          {
+            type: 'list',
+            items: [
+              '**Your wedding is at a private home,** or your page shows your address.',
+              '**You’re public figures,** or one of you works with the public and wants to keep personal life separate.',
+              '**You’re keeping the guest list small** and don’t want people who weren’t invited to see the details.',
+              '**Your page has family photos or children’s photos** you’d rather keep to the people who know you.',
+              '**You’ve had a link shared too widely before,** for example for a birthday or a past event.',
+            ],
+          },
+          { type: 'p', text: 'If none of these apply, you probably don’t need one. A password is one more thing for guests to type, and older guests sometimes find it confusing.' },
+        ],
+      },
+      {
+        heading: 'What a password protects, and what it doesn’t',
+        id: 'what-it-protects',
+        blocks: [
+          { type: 'h3', text: 'It protects' },
+          {
+            type: 'list',
+            items: [
+              '**Everything on your page:** the details, the venue, your story and your photos.',
+              '**Everything guests can do there:** RSVP, share photos, request songs, look up their table and join the potluck. All of it needs the password.',
+              '**Search results and link previews.** A locked page is kept out of search engines, and a shared link shows a general “You’re invited, private event” card instead of your names and photo.',
+            ],
+          },
+          { type: 'h3', text: 'It doesn’t protect' },
+          {
+            type: 'list',
+            items: [
+              '**What guests pass on.** A guest can forward the link and the password together, or take a screenshot. A password keeps out strangers, not determined guests.',
+              '**What you post elsewhere.** If your venue and date are on social media, the password doesn’t hide them.',
+              '**Your invitations.** An invitation you email or text shows the card with your date and venue, as a paper invitation would.',
+            ],
+          },
+          { type: 'note', text: 'Think of a password as a front door lock, not a vault. It stops the wrong people from wandering in, which is all most couples need.' },
+        ],
+      },
+      {
+        heading: 'How guests get in',
+        id: 'how-guests-get-in',
+        blocks: [
+          {
+            type: 'list',
+            items: [
+              '**Put the password next to the link.** When you send invitations from MyGala, the password is included on them for you, so guests have both together.',
+              '**Guests type it once.** The page then stays open on that phone or computer for 30 days.',
+              '**No accounts, no emails.** Guests only type the password, nothing else.',
+              '**Changing it signs everyone out.** If it gets shared too widely, pick a new one, and everyone needs the new password next time.',
+            ],
+          },
+          { type: 'p', text: 'Choose something easy to type and say out loud: a word that means something to you both, like **lilac** or **maple2027**. Avoid characters that look alike, such as **0** and **O**.' },
+          {
+            type: 'checklist',
+            items: [
+              'In your MyGala dashboard, choose **Password**.',
+              'Type a password (at least 4 characters) and switch protection on.',
+              'Send your invitations. The password is included next to your link.',
+            ],
+          },
+          { type: 'try', text: 'Create a free wedding website', occasion: 'wedding' },
+        ],
+      },
+      {
+        heading: 'What it costs',
+        id: 'cost',
+        blocks: [
+          { type: 'p', text: 'On MyGala, Password Protection is **$9.99 CAD on its own**, or included in [MyGala Live Party](/live-party) ($49.99 CAD) with every other paid feature. Both are one-time payments for one event page, for 12 months. It works on your own domain too.' },
+          { type: 'p', text: 'Step-by-step help: [Can I make my page private?](/help/protect-your-page-with-a-password)' },
+        ],
+      },
+    ],
+    faqs: [
+      { q: 'Should my wedding website be password protected?', a: 'Only if you need it: for example if your wedding is at a private home, your page shows your address, or you want to keep the details to invited guests. Otherwise, a page that isn’t listed in search engines is private enough for most couples.' },
+      { q: 'Can people find my wedding website on Google?', a: 'On MyGala, not unless you choose to show your page in search. A password-protected page is always kept out of search engines.' },
+      { q: 'Do guests need to make an account?', a: 'No. Guests only type the password you shared. There’s no sign-up and no email.' },
+      { q: 'Do guests have to type the password every time?', a: 'No. Once they enter it, the page stays open on that device for 30 days, unless you change the password.' },
+      { q: 'How do I give guests the password?', a: 'Put it next to your link on your invitations. Invitations sent from MyGala include it for you.' },
+      { q: 'How much does password protection cost?', a: 'On MyGala it’s $9.99 CAD on its own, or included in MyGala Live Party ($49.99 CAD). Both are one-time payments for one event page, for 12 months.' },
+    ],
+    related: ['password-protection', 'custom-domain', 'invitations', 'livestream'],
+    cta: { title: 'Share your wedding only with your guests', text: 'Create your free wedding website, and add a password when you’re ready.' },
+  },
+  {
+    slug: 'wedding-reminder-emails',
+    seo: {
+      title: 'Wedding Reminder Emails: What to Send and When',
+      description:
+        'A simple timeline for wedding emails: save the dates, invitations, RSVP nudges, reminders a week and a day before, and thank you cards, with what to write in each.',
+      keywords: ['wedding reminder email', 'when to send wedding reminders', 'wedding email timeline', 'RSVP reminder wording', 'wedding guest reminder', 'when to send wedding invitations', 'wedding day before reminder'],
+    },
+    eyebrow: 'Guests',
+    title: 'Wedding reminder emails: what to send and when',
+    lead:
+      'Between the save the date and the thank you card, your guests hear from you five or six times. Send too little and people forget to RSVP or show up at the wrong time. Send too much and they stop reading. Here’s a simple timeline, what to put in each message, and which ones can go out on their own.',
+    summary: 'A timeline of wedding emails, from save the date to thank you, and what to write in each.',
+    cardImage: '/images/blog/wedding-email-timeline.jpg',
+    cardAlt: 'A timeline: save the date, invitation, RSVP deadline, a nudge, reminders a week and a day before, and a thank you card',
+    published: '2026-12-10',
+    readMinutes: 6,
+    sections: [
+      {
+        blocks: [
+          { type: 'image', src: '/images/blog/wedding-email-timeline.svg', alt: 'Save the date 6 to 8 months before, invitation 6 to 8 weeks before, RSVP deadline 3 to 4 weeks before, a nudge to guests with no reply, reminders a week and a day before, and a thank you card within 3 months after the wedding', caption: 'The whole timeline at a glance. Add a few weeks to each for a destination wedding.' },
+        ],
+      },
+      {
+        heading: 'The timeline',
+        id: 'timeline',
+        blocks: [
+          { type: 'h3', text: '1. Save the date: 6 to 8 months before' },
+          { type: 'p', text: 'Just the essentials: your names, the date and the city, and “invitation to follow”. For a destination wedding or a holiday weekend, send it 8 to 12 months ahead so guests can book travel.' },
+          { type: 'h3', text: '2. Invitation: 6 to 8 weeks before' },
+          { type: 'p', text: 'The full details and how to RSVP, with your deadline. Three months ahead for a destination wedding.' },
+          { type: 'h3', text: '3. RSVP deadline: 3 to 4 weeks before' },
+          { type: 'p', text: 'Early enough to give your caterer final numbers and finish the seating chart. Not sure which date? Try the free [RSVP deadline calculator](/rsvp-deadline-calculator).' },
+          { type: 'h3', text: '4. A nudge for guests who haven’t replied' },
+          { type: 'p', text: 'A few days before the deadline, a short, friendly note to only the guests you haven’t heard from. Keep it light: “We’d love to know if you can make it. Please reply by Friday.”' },
+          { type: 'h3', text: '5. Reminder: 1 week before' },
+          { type: 'p', text: 'The practical things guests need now: start time, address, parking, the dress code, the weather plan, and the livestream link for anyone watching from home.' },
+          { type: 'h3', text: '6. Reminder: 1 day before' },
+          { type: 'p', text: 'Short and warm: the time, the address and “see you tomorrow”. This is the one most guests actually open on the day.' },
+          { type: 'h3', text: '7. Thank you card: within 3 months after' },
+          { type: 'p', text: 'Thank guests for coming and for their gift. Add a link to the photos guests shared, so they can relive the day.' },
+        ],
+      },
+      {
+        heading: 'What to write in a reminder',
+        id: 'what-to-write',
+        blocks: [
+          { type: 'p', text: 'Guests skim. Put the most useful line first, and keep the rest short.' },
+          {
+            type: 'list',
+            items: [
+              '**When:** “The ceremony starts at 3:00 PM sharp. Please arrive by 2:30.”',
+              '**Where:** the venue’s name and address, and which entrance if it’s not obvious.',
+              '**Getting there:** parking, shuttles, or the closest subway station.',
+              '**What to bring or wear:** “The ceremony is outdoors on grass: block heels and a warm layer.”',
+              '**One link** back to your wedding website for everything else.',
+            ],
+          },
+          { type: 'note', text: 'Don’t repeat your whole invitation. A reminder that’s five lines long gets read; one that’s fifty lines long doesn’t.' },
+        ],
+      },
+      {
+        heading: 'How to send them with MyGala',
+        id: 'with-mygala',
+        blocks: [
+          { type: 'h3', text: 'Save the dates, invitations and thank you cards' },
+          { type: 'p', text: 'Design them in **Invitations**: choose a save the date, an invitation or a thank you card, change the words, and send by email, text or WhatsApp. You can send now or schedule them for later. To nudge guests who haven’t replied, filter by **No reply yet** and email them again. This is all free.' },
+          { type: 'h3', text: 'Reminders before the event' },
+          { type: 'p', text: 'With [Event Reminders](/features/event-reminder-emails), you pick when reminders go out (1 month, 3 weeks, 2 weeks, 1 week, 3 days or 1 day before), write one note, and MyGala sends each one on the right day:' },
+          {
+            type: 'list',
+            items: [
+              '**Only guests who said yes** and asked for updates get them. Guests who declined don’t.',
+              '**Each email has the date, time and venue,** your note, and a button back to your page.',
+              '**In your page’s language:** English, French or Spanish.',
+              '**If your date changes,** the reminders still to come move with it.',
+              '**Every reminder has a one-click unsubscribe link.**',
+            ],
+          },
+          {
+            type: 'checklist',
+            items: [
+              'Collect RSVPs on your MyGala page. Guests who leave **receive event updates** ticked join your reminder list.',
+              'Choose **Reminders** in your dashboard and tick when they should go out.',
+              'Write your note (parking, dress code, livestream time) and check the preview.',
+              'Save. Each reminder goes out on its own.',
+            ],
+          },
+          { type: 'try', text: 'Create a free wedding website and send your invitations', occasion: 'wedding' },
+        ],
+      },
+      {
+        heading: 'What it costs',
+        id: 'cost',
+        blocks: [
+          { type: 'p', text: 'Sending save the dates, invitations and thank you cards is free on MyGala. Automatic reminders are **$9.99 CAD on their own**, or included in [MyGala Live Party](/live-party) ($49.99 CAD) with every other paid feature. Both are one-time payments for one event page, for 12 months.' },
+          { type: 'p', text: 'Step-by-step help: [How do I send reminder emails?](/help/send-reminder-emails) and [How do I send my invitations?](/help/send-invitations)' },
+        ],
+      },
+    ],
+    faqs: [
+      { q: 'When should I send a wedding reminder?', a: 'One week before and one day before work best. The week-before reminder covers travel, parking and dress code; the day-before one is a short “see you tomorrow” with the time and address.' },
+      { q: 'How do I remind guests to RSVP without being rude?', a: 'Send a short, friendly note a few days before your deadline, only to guests who haven’t replied. On MyGala, filter your guests by “No reply yet” and email them again.' },
+      { q: 'When should wedding invitations go out?', a: 'Six to eight weeks before the wedding, with save the dates six to eight months before. For a destination wedding, add a few months to each.' },
+      { q: 'Who receives MyGala’s automatic reminders?', a: 'Guests who RSVP’d yes with an email address and left “receive event updates” ticked. Guests who declined don’t get them.' },
+      { q: 'Can reminders be in French or Spanish?', a: 'Yes. Reminders are sent in your page’s language: English, French or Spanish.' },
+      { q: 'How much do reminder emails cost?', a: 'Invitations, save the dates and thank you cards are free. Automatic reminders are $9.99 CAD on their own, or included in MyGala Live Party ($49.99 CAD), one-time for 12 months.' },
+    ],
+    related: ['event-reminder-emails', 'invitations', 'rsvp-timeline-reminders', 'livestream'],
+    cta: { title: 'Let reminders go out on their own', text: 'Create your free wedding website, collect RSVPs, and send every message from one place.' },
+  },
+  {
+    slug: 'wedding-website-custom-domain',
+    seo: {
+      title: 'How to Use Your Own Domain for Your Wedding Website',
+      description:
+        'How to give your wedding website its own address, like anaandleo.com: choosing a name, buying it, the two DNS records to add, and what it costs.',
+      keywords: ['wedding website custom domain', 'wedding website domain name', 'how to connect a domain to a wedding website', 'wedding domain ideas', 'buy a domain for wedding website', 'wedding website URL'],
+    },
+    eyebrow: 'Your address',
+    title: 'How to use your own domain for your wedding website',
+    lead:
+      'A wedding website at anaandleo.com is easier to remember, easier to say out loud and looks lovely on a paper invitation. Setting one up takes about fifteen minutes and costs less than a box of envelopes. Here’s how to pick a good name, buy it, and connect it.',
+    summary: 'Pick a domain name, buy it, add two DNS records, and your wedding website has its own address.',
+    cardImage: '/images/blog/custom-domain-how-it-works.jpg',
+    cardAlt: 'Buy a domain like anaandleo.com, add two DNS records, and the wedding website opens at that address',
+    published: '2026-12-10',
+    readMinutes: 5,
+    sections: [
+      {
+        blocks: [
+          { type: 'image', src: '/images/blog/custom-domain-how-it-works.svg', alt: 'Buy a domain like anaandleo.com at any registrar, add an A record and a CNAME record from your dashboard, and guests see your wedding website at your own address with HTTPS', caption: 'Three steps, and most of the waiting is done by the internet.' },
+        ],
+      },
+      {
+        heading: 'Do you need your own domain?',
+        id: 'do-you-need-one',
+        blocks: [
+          { type: 'p', text: 'No. Your MyGala page already has a link like **mygala.ca/ana-and-leo**, and it works perfectly. A domain of your own is a nice extra when:' },
+          {
+            type: 'list',
+            items: [
+              '**You’re printing invitations,** and guests will type the address instead of tapping a link.',
+              '**Guests will hear it** in a speech or a phone call, and need to remember it.',
+              '**You want it to feel like yours,** with your names and nothing else.',
+            ],
+          },
+        ],
+      },
+      {
+        heading: 'Choosing a good name',
+        id: 'choosing',
+        blocks: [
+          {
+            type: 'list',
+            items: [
+              '**Your names:** anaandleo.com, ana-leo.com, or leoandana.com if that’s taken.',
+              '**Your future name:** thegarcias.com or garciawedding.com.',
+              '**Add the year** if your names are taken: anaandleo2027.com.',
+              '**Avoid** hyphens if you can, and numbers that sound like words (“4” for “for”), because they’re hard to say out loud.',
+              '**.com is easiest to remember.** .ca, .love or .wedding work too, but guests may type .com by habit.',
+            ],
+          },
+          { type: 'note', text: 'Read the name aloud to a friend and ask them to type it. If they get it right the first time, it’s a good name.' },
+        ],
+      },
+      {
+        heading: 'Buy the domain',
+        id: 'buy',
+        blocks: [
+          { type: 'p', text: 'Buy it at any domain registrar, such as Namecheap, GoDaddy, Cloudflare or a Canadian registrar. Most names cost about **$10 to $20 a year**. You own it, not MyGala, and you can keep it as long as you renew it, for example to share photos after the wedding.' },
+          { type: 'p', text: 'Skip the extras the registrar offers at checkout (email hosting, website builders, SEO packages). You only need the domain itself.' },
+        ],
+      },
+      {
+        heading: 'Connect it to your wedding website',
+        id: 'connect',
+        blocks: [
+          { type: 'p', text: 'Connecting a domain means telling it where your website lives. You do this with two **DNS records**, little lines of settings at your registrar. MyGala shows you exactly what to type.' },
+          {
+            type: 'checklist',
+            items: [
+              'In your MyGala dashboard, choose **Domain** and type your domain.',
+              'At your registrar, open the **DNS settings** for your domain.',
+              'Add an **A record** for **@** with the IP address shown in MyGala.',
+              'Add a **CNAME record** for **www** with the address shown in MyGala.',
+              'Wait for **Active** in your dashboard. Most domains are ready within an hour, but it can take up to 48 hours.',
+            ],
+          },
+          { type: 'p', text: 'Once it’s active, your page opens at your domain with HTTPS (the padlock in the address bar), at no extra cost. Your share links, link previews and table QR codes switch to your domain, and your mygala.ca link keeps working too.' },
+          { type: 'note', text: 'If your registrar already has records for @ or www (often a “parked” page), delete those first, or your domain will keep showing the registrar’s page.' },
+          { type: 'try', text: 'Create a free wedding website', occasion: 'wedding' },
+        ],
+      },
+      {
+        heading: 'What it costs',
+        id: 'cost',
+        blocks: [
+          { type: 'p', text: 'The domain itself is about $10 to $20 a year from your registrar. On MyGala, connecting it is **$9.99 CAD on its own**, or included in [MyGala Live Party](/live-party) ($49.99 CAD) with every other paid feature. Both are one-time payments for one event page, for 12 months. If they end, your page stays online at its mygala.ca address.' },
+          { type: 'p', text: 'Step-by-step help: [Can I use my own domain?](/help/use-your-own-domain)' },
+        ],
+      },
+    ],
+    faqs: [
+      { q: 'How do I get a custom domain for my wedding website?', a: 'Buy a domain at any registrar, then add the two DNS records your wedding website gives you: an A record for @ and a CNAME record for www. On MyGala, your dashboard shows both and tells you when the domain is active.' },
+      { q: 'How much does a wedding website domain cost?', a: 'Usually $10 to $20 a year at a registrar. Connecting it on MyGala is $9.99 CAD on its own, or included in MyGala Live Party ($49.99 CAD).' },
+      { q: 'Do I have to buy the domain from MyGala?', a: 'No. Buy it from any registrar. You keep full ownership of it.' },
+      { q: 'How long does it take for my domain to work?', a: 'Usually minutes to an hour after you add the DNS records, but DNS changes can take up to 48 hours.' },
+      { q: 'Is HTTPS included?', a: 'Yes. MyGala sets up a free SSL certificate for your domain once the records are verified.' },
+      { q: 'What happens to my mygala.ca link?', a: 'It keeps working. Guests who already have it can still use it.' },
+    ],
+    related: ['custom-domain', 'password-protection', 'invitations', 'event-templates'],
+    cta: { title: 'Give your wedding its own address', text: 'Create your free wedding website, then connect your domain in minutes.' },
+  },
+  {
+    slug: 'thank-sponsors-at-your-event',
+    seo: {
+      title: 'How to Thank Sponsors at Your Gala, Quinceañera or Fundraiser',
+      description:
+        'Ways to thank the sponsors and padrinos of your gala, quinceañera or fundraiser: before, during and after the event, with ideas for your event page.',
+      keywords: ['how to thank sponsors at an event', 'quinceañera padrinos', 'thank you to sponsors', 'gala sponsors recognition', 'fundraiser sponsor thank you', 'sponsor logos on event website', 'event sponsors page'],
+    },
+    eyebrow: 'Sponsors',
+    title: 'How to thank sponsors at your gala, quinceañera or fundraiser',
+    lead:
+      'Behind many big celebrations are people who chipped in: padrinos who gave the cake or the dress at a quinceañera, local businesses who sponsored a gala, a company that covered the bar at a fundraiser. Thanking them well, and in public, means a lot to them. Here’s how to do it before, during and after your event.',
+    summary: 'Ways to thank sponsors and padrinos before, during and after your event, including on your event page.',
+    cardImage: '/images/blog/sponsors-section.jpg',
+    cardAlt: 'An event page section titled Our sponsors with four cards: a bakery logo, a photo of an aunt and uncle, a florist logo and a DJ logo',
+    published: '2026-12-10',
+    readMinutes: 5,
+    sections: [
+      {
+        blocks: [
+          { type: 'image', src: '/images/blog/sponsors-section.svg', alt: 'An event page section titled Our sponsors with four cards: a bakery logo, a photo of an aunt and uncle who gave the dress, a florist logo and a DJ logo, each with a short thank-you', caption: 'A logo or a photo for each sponsor, and a line about what they gave.' },
+          { type: 'p', text: 'Sponsors and padrinos give because they care about you or your cause. What they want in return is simple: to be seen, and to feel appreciated. The good news is that it costs very little to do both.' },
+        ],
+      },
+      {
+        heading: 'Who counts as a sponsor?',
+        id: 'who',
+        blocks: [
+          {
+            type: 'list',
+            items: [
+              '**At a quinceañera:** padrinos and madrinas who give the dress, the cake, the last doll, the tiara, the music or the photographer.',
+              '**At a wedding:** padrinos in many Latin American and Filipino traditions, or family who covered part of the day.',
+              '**At a gala or fundraiser:** businesses who sponsor a table, donate auction prizes or cover the venue.',
+              '**At a school or community event:** local shops, the parents’ committee, a church or a club.',
+            ],
+          },
+        ],
+      },
+      {
+        heading: 'Before the event',
+        id: 'before',
+        blocks: [
+          {
+            type: 'list',
+            items: [
+              '**Put them on your event page.** Guests look at it many times before the day, so sponsors are seen far more than on a printed program.',
+              '**Say what they gave.** “Panadería Sol, for the cake” means more than a logo on its own.',
+              '**Ask before you post.** Some family padrinos prefer not to be named. Businesses usually want their logo, so ask for a good copy.',
+            ],
+          },
+        ],
+      },
+      {
+        heading: 'At the event',
+        id: 'during',
+        blocks: [
+          {
+            type: 'list',
+            items: [
+              '**A thank-you in the speeches.** Name each sponsor, or each group, out loud. At a quinceañera, padrinos are often called up during the ceremony or the presentation.',
+              '**Signs where their gift is.** A small card by the cake or the flowers: “The cake, with love from Panadería Sol.”',
+              '**A sponsor slide on the screen.** If there’s a screen at the venue, show your sponsors’ logos between the speeches.',
+              '**A seat of honour** for family padrinos.',
+            ],
+          },
+        ],
+      },
+      {
+        heading: 'After the event',
+        id: 'after',
+        blocks: [
+          {
+            type: 'list',
+            items: [
+              '**A personal thank you card** within a few weeks, ideally with a photo of their gift at the party.',
+              '**Keep them on your page** for a while after, so guests who look back at the photos see them too.',
+              '**Tag them** when you share photos, if they’re a business and they’d like it.',
+            ],
+          },
+          { type: 'note', text: 'For a business sponsor, a short note with the number of guests and a photo of their logo at the event is the best thank-you you can send. It helps them justify sponsoring again next year.' },
+        ],
+      },
+      {
+        heading: 'Add a sponsors section to your event page',
+        id: 'on-your-page',
+        blocks: [
+          { type: 'p', text: 'MyGala’s **Sponsors** section shows each sponsor on its own card, on the same page guests use to RSVP:' },
+          {
+            type: 'list',
+            items: [
+              '**A logo or a photo** for each sponsor, with a short description of up to 280 characters.',
+              '**Logos with a see-through background** can sit on a colour you choose; photos can fill the whole space.',
+              '**Up to 30 sponsors,** in the order you choose.',
+              '**Your own title,** like “Nuestros padrinos” or “Thank you to our sponsors”. The page can be in English, Spanish or French.',
+            ],
+          },
+          {
+            type: 'checklist',
+            items: [
+              'In your MyGala dashboard, choose **Sponsors** and click **Add a sponsor**.',
+              'Upload their logo or a photo, and write what they gave.',
+              'Put them in order with the arrows, and switch the section on.',
+              'Open your page to check it, and rename the section in the page editor if you like.',
+            ],
+          },
+          { type: 'try', text: 'Create a free event page for your celebration', occasion: 'celebration' },
+        ],
+      },
+      {
+        heading: 'What it costs',
+        id: 'cost',
+        blocks: [
+          { type: 'p', text: 'Creating your event page is free. The Sponsors section is **$5.99 CAD on its own**, or included in [MyGala Live Party](/live-party) ($49.99 CAD) with the photo slideshow, song requests and every other paid feature. Both are one-time payments for one event page, for 12 months.' },
+          { type: 'p', text: 'Step-by-step help: [How do I thank sponsors on my page?](/help/add-sponsors)' },
+        ],
+      },
+    ],
+    faqs: [
+      { q: 'How do you thank sponsors at an event?', a: 'Name them on your event page before the day, thank them in the speeches, put small signs by what they gave, and send a personal thank you card afterwards, ideally with a photo.' },
+      { q: 'What do padrinos do at a quinceañera?', a: 'Padrinos and madrinas are family and friends who give or pay for part of the celebration, such as the dress, the cake, the tiara, the last doll or the music. They’re often thanked by name during the celebration.' },
+      { q: 'Should I ask before listing a sponsor?', a: 'Yes. Businesses usually want their logo shown, so ask them for a good copy. Some family padrinos prefer not to be named in public.' },
+      { q: 'How many sponsors can I add on MyGala?', a: 'Up to 30, each with a logo or photo and a short description.' },
+      { q: 'Can my sponsors section be in Spanish?', a: 'Yes. Your event page can be in English, Spanish or French, and you can give the section your own title, like “Nuestros padrinos”.' },
+      { q: 'How much does the Sponsors section cost?', a: 'It’s $5.99 CAD on its own, or included in MyGala Live Party ($49.99 CAD). Both are one-time payments for one event page, for 12 months.' },
+    ],
+    related: ['live-photo-slideshow', 'custom-sections', 'invitations', 'event-page-translations'],
+    cta: { title: 'Give your sponsors the thank-you they deserve', text: 'Create your free event page and add your sponsors in a few minutes.' },
+  },
+  {
     slug: 'qr-code-seating-chart',
     seo: {
       title: 'QR Code Seating Chart: How Guests Find Their Table',
